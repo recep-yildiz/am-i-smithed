@@ -9,7 +9,7 @@ Yapay zekâ ajanlarına yapılan saldırılar da buna benziyor. İşe yarar gör
 **am-i-smithed** bilinen saldırıların bıraktığı izleri arar, ne bulduğunu söyler ve ne yapman gerektiğini doğru sırayla anlatır.
 
 ```sh
-npx github:recep-yildiz/am-i-smithed
+npx am-i-smithed
 ```
 
 <p align="center"><img src="assets/demo-tr.svg" alt="Örnek çıktı: LeaderboardCoup saldırısının iki izi ve yapılacaklar" width="100%"></p>
@@ -33,12 +33,14 @@ Elinde hangisi varsa onu kullan. Kalıcı bir şey kurman gerekmez.
 
 | Sende olan | Komut |
 |---|---|
-| npm | `npx github:recep-yildiz/am-i-smithed` |
-| pnpm | `pnpm dlx github:recep-yildiz/am-i-smithed` |
+| npm | `npx am-i-smithed` |
+| pnpm | `pnpm dlx am-i-smithed` |
+| Yarn 2+ | `yarn dlx am-i-smithed` |
+| Bun | `bunx am-i-smithed` |
 | Homebrew, Scoop | [Komutlar burada](docs/INSTALL.md) |
 | Hiçbiri | Sistemine uygun programı [Releases](../../releases) sayfasından indir |
 
-npm ve pnpm için [Node.js](https://nodejs.org) 16 ya da üstü gerekir. Homebrew, Scoop ve indirilen programlar başka bir şey istemez.
+npm, pnpm ve Yarn için [Node.js](https://nodejs.org) 16 ya da üstü gerekir. Homebrew, Scoop ve indirilen programlar başka bir şey istemez.
 
 | Sistem | İndirilebilenler |
 |---|---|

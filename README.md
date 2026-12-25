@@ -9,7 +9,7 @@ Attacks on AI coding agents work much the same way. A helpful looking skill or a
 **am-i-smithed** looks for the traces that known attacks leave behind, tells you what it found, and explains what to do next in the right order.
 
 ```sh
-npx github:recep-yildiz/am-i-smithed
+npx am-i-smithed
 ```
 
 <p align="center"><img src="assets/demo-en.svg" alt="Sample output: two traces of the LeaderboardCoup campaign and the steps to take" width="100%"></p>
@@ -33,12 +33,14 @@ Pick whichever you already have. Nothing needs to be installed permanently.
 
 | You have | Command |
 |---|---|
-| npm | `npx github:recep-yildiz/am-i-smithed` |
-| pnpm | `pnpm dlx github:recep-yildiz/am-i-smithed` |
+| npm | `npx am-i-smithed` |
+| pnpm | `pnpm dlx am-i-smithed` |
+| Yarn 2+ | `yarn dlx am-i-smithed` |
+| Bun | `bunx am-i-smithed` |
 | Homebrew, Scoop | [The commands are here](docs/INSTALL.md) |
 | None of these | Download the program for your system from [Releases](../../releases) |
 
-npm and pnpm need [Node.js](https://nodejs.org) 16 or newer. Homebrew, Scoop and the downloads need nothing else.
+npm, pnpm and Yarn need [Node.js](https://nodejs.org) 16 or newer. Homebrew, Scoop and the downloads need nothing else.
 
 | System | Downloads |
 |---|---|
