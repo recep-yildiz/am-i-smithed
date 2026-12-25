@@ -85,9 +85,10 @@ jobs:
           iex "& {$(irm https://get.scoop.sh)} -RunAsAdmin"
           $env:PATH = "$HOME\scoop\shims;$env:PATH"
           node scripts/packages.js http://127.0.0.1:8123
+          Copy-Item bucket/am-i-smithed.json dist
           $server = Start-Process python -ArgumentList '-m','http.server','8123','--bind','127.0.0.1','--directory','dist' -PassThru
           Start-Sleep 3
-          scoop install bucket/am-i-smithed.json
+          scoop install http://127.0.0.1:8123/am-i-smithed.json
           am-i-smithed --version
           $code = $LASTEXITCODE
           Stop-Process $server
