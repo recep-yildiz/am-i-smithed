@@ -58,6 +58,6 @@ The rules: read only, no network, no dependencies, and never report "safe".
 ## Release
 
 1. Set the new version in `package.json` and merge it.
-2. Push a matching tag, for example `v0.2.0`.
+2. Publish a release with a matching new tag, for example `v0.2.0`, or push the tag yourself.
 
-The `release` workflow builds every program, tries them on Linux, Alpine, macOS and Windows, installs them with Homebrew and Scoop, and only then publishes. Do not edit `Formula/` and `bucket/` by hand.
+The `release` workflow builds every program, tries them on Linux, Alpine, macOS and Windows, installs them with Homebrew and Scoop, and only then adds them to the release. Do not edit `Formula/` and `bucket/` by hand.
