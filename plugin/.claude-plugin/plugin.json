@@ -1,0 +1,7 @@
+{
+  "name": "am-i-smithed",
+  "version": "0.3.0",
+  "description": "Checks the skills, agents, MCP servers, hooks and plugins you use against known malicious ones.",
+  "author": { "name": "am-i-smithed contributors" },
+  "license": "MIT"
+}

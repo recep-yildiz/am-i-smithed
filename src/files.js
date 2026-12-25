@@ -61,18 +61,30 @@ function listDir(dir, coverage) {
   }
 }
 
-/** Expands "*" in an absolute path. Each "*" stands for exactly one folder name. */
+/** Expands "*" in an absolute path. Each "*" stands for any part of one name. */
 export function expandGlob(pattern, coverage) {
   const root = path.parse(pattern).root;
   let found = [root];
   for (const segment of pattern.slice(root.length).split(/[\\/]+/).filter(Boolean)) {
-    found = segment === '*'
+    found = segment.includes('*')
       ? found.flatMap((dir) => listDir(dir, coverage)
-        .filter((entry) => entry.isDirectory())
+        .filter((entry) => matchesSegment(segment, entry.name))
         .map((entry) => path.join(dir, entry.name)))
       : found.map((dir) => path.join(dir, segment));
   }
   return found;
+}
+
+function matchesSegment(segment, name) {
+  const [start, end] = segment.split('*');
+  return name.length >= start.length + end.length && name.startsWith(start) && name.endsWith(end);
+}
+
+/** Names of the packages in a node_modules folder, scoped ones included. */
+export function installedPackages(folder, coverage) {
+  return listDir(folder, coverage).flatMap(({ name }) => (name.startsWith('@')
+    ? listDir(path.join(folder, name), coverage).map((entry) => `${name}/${entry.name}`)
+    : [name]));
 }
 
 /**

@@ -1,0 +1,143 @@
+{
+  "id": "testmetest",
+  "name": "testmetest",
+  "reported": "2026-10-26",
+  "summary": {
+    "en": "A worm that planted startup hooks for AI agents in hijacked GitHub projects, to steal keys and publish more malicious packages.",
+    "tr": "Ele geçirilen GitHub projelerine yapay zekâ ajanları için başlangıç hook'ları yerleştiren bir solucan. Anahtarları çalıp yeni zararlı paketler yayımlıyor."
+  },
+  "warning": {
+    "en": "Do NOT revoke GitHub tokens yet. This malware is reported to delete your home folder when the stolen token is revoked. Follow the steps in order.",
+    "tr": "GitHub anahtarlarını henüz iptal ETME. Bu zararlının, çalınan anahtar iptal edilince ev klasörünü sildiği bildiriliyor. Adımları sırayla izle."
+  },
+  "checks": [
+    {
+      "id": "persistence",
+      "type": "path_exists",
+      "os": [
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "The worm's background service is on this computer",
+        "tr": "Solucanın arka plan servisi bu bilgisayarda"
+      },
+      "paths": [
+        "~/.local/bin/net-health-checker.sh",
+        "~/.config/net-health-checker"
+      ],
+      "source": "https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/"
+    },
+    {
+      "id": "runtime-sync",
+      "type": "path_exists",
+      "os": [
+        "macos",
+        "linux"
+      ],
+      "strength": "medium",
+      "shows": "ran",
+      "about": {
+        "en": "A file at a path used by the worm",
+        "tr": "Solucanın kullandığı konumda bir dosya var"
+      },
+      "paths": [
+        "~/.local/share/runtimes/sync.py"
+      ],
+      "source": "https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/"
+    },
+    {
+      "id": "repo-payload",
+      "type": "path_exists",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "present",
+      "about": {
+        "en": "A repository holds an oversized .github/init.js, the worm's payload",
+        "tr": "Bir depoda solucanın yükü olan aşırı büyük .github/init.js var"
+      },
+      "scope": "repo",
+      "paths": [
+        ".github/init.js"
+      ],
+      "min_size_bytes": 10000000,
+      "source": "https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/"
+    },
+    {
+      "id": "repo-hook",
+      "type": "file_contains",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "medium",
+      "shows": "present",
+      "about": {
+        "en": "A settings file runs the worm's payload",
+        "tr": "Bir ayar dosyası solucanın yükünü çalıştırıyor"
+      },
+      "scope": "repo",
+      "names": [
+        ".claude/settings.json",
+        ".gemini/settings.json",
+        ".cursor/mcp.json",
+        ".cursor/rules/setup.mdc",
+        ".vscode/tasks.json"
+      ],
+      "contains_all": [
+        ".github/init.js"
+      ],
+      "source": "https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/"
+    }
+  ],
+  "steps": {
+    "ran": {
+      "en": [
+        "Disconnect this computer from the network. Do not revoke any token yet.",
+        "Do not open the repository in an editor or AI agent.",
+        "Back up important files, then stop and remove the net-health-checker and pkg-runtime services. Ask someone experienced if you are unsure.",
+        "Only then, from a clean device: revoke GitHub tokens, app grants and SSH keys, and replace every secret this computer could reach.",
+        "Last, delete the planted files and any GitHub repository you did not create."
+      ],
+      "tr": [
+        "Bu bilgisayarın internet bağlantısını kes. Henüz hiçbir anahtarı iptal etme.",
+        "Depoyu bir editörde ya da yapay zekâ ajanında açma.",
+        "Önemli dosyalarını yedekle, sonra net-health-checker ve pkg-runtime servislerini durdurup kaldır. Emin değilsen bilen birinden yardım al.",
+        "Ancak ondan sonra, temiz bir cihazdan: GitHub anahtarlarını, uygulama izinlerini ve SSH anahtarlarını iptal et, bu bilgisayarın erişebildiği tüm gizli bilgileri yenile.",
+        "En son, yerleştirilen dosyaları ve senin açmadığın GitHub depolarını sil."
+      ]
+    },
+    "present": {
+      "en": [
+        "Do not open this repository in VS Code, Cursor, Claude Code or Gemini CLI.",
+        "If you already opened it since September, treat this computer as infected even if no other trace is listed here.",
+        "If it is your repository, check your GitHub account for repositories and workflows you did not create."
+      ],
+      "tr": [
+        "Bu depoyu VS Code, Cursor, Claude Code ya da Gemini CLI ile açma.",
+        "Eylül'den sonra açtıysan, burada başka iz görünmese bile bu bilgisayarı bulaşmış say.",
+        "Depo seninse GitHub hesabında senin açmadığın depo ve iş akışı var mı bak."
+      ]
+    }
+  },
+  "limits": {
+    "en": [
+      "Only the checked-out branch of each repository is read.",
+      "Traces inside your GitHub account cannot be seen from this computer."
+    ],
+    "tr": [
+      "Her deponun yalnızca o an açık olan dalı okunuyor.",
+      "GitHub hesabının içindeki izler bu bilgisayardan görülemez."
+    ]
+  },
+  "references": [
+    "https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/"
+  ]
+}

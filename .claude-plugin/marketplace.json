@@ -1,0 +1,12 @@
+{
+  "name": "am-i-smithed",
+  "description": "Is my AI agent compromised?",
+  "owner": { "name": "am-i-smithed contributors" },
+  "plugins": [
+    {
+      "name": "am-i-smithed",
+      "source": "./plugin",
+      "description": "Checks the skills, agents, MCP servers, hooks and plugins you use against known malicious ones."
+    }
+  ]
+}

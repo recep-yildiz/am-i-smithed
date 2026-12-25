@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readCampaigns } from '../src/campaigns.js';
 import { main } from '../src/cli.js';
 import { printable } from '../src/render.js';
 import { fakeComputer } from './helpers.js';
@@ -40,7 +41,7 @@ test('never claims that the computer is safe', (t) => {
 test('JSON output is valid', (t) => {
   const report = JSON.parse(call(fakeComputer(t), '--json').text);
   assert.equal(report.verdict, 'none');
-  assert.equal(report.campaigns.length, 2);
+  assert.equal(report.campaigns.length, readCampaigns().length);
 });
 
 test('terminal control characters in file names are removed', () => {
@@ -52,7 +53,7 @@ test('the tool only reads: no network, no programs, no writes', () => {
   for (const name of fs.readdirSync(src)) {
     const code = fs.readFileSync(path.join(src, name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const modules = [...code.matchAll(/from '(node:[^']+)'/g)].map((match) => match[1]);
-    for (const module of modules) assert.ok(['node:fs', 'node:os', 'node:path', 'node:crypto', 'node:url'].includes(module), `${name}: ${module}`);
+    for (const module of modules) assert.ok(['node:fs', 'node:os', 'node:path', 'node:crypto', 'node:url', 'node:zlib'].includes(module), `${name}: ${module}`);
     assert.doesNotMatch(code, /\bfetch\(|\bimport\(|\beval\(|fs\.(write|append|rm|unlink|rename|copy|mkdir|chmod|create|open|truncate|symlink|link)/, name);
   }
 });

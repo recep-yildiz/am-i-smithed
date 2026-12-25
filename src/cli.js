@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readCampaigns } from './campaigns.js';
+import { readPackageList } from './packages.js';
 import { currentMachine } from './places.js';
-import { render } from './render.js';
+import { render, stepsFor } from './render.js';
 import { scan } from './scan.js';
 import { LANGUAGES, TEXT, detectLanguage } from './text.js';
 
@@ -38,11 +39,15 @@ function readVersion() {
  * The standalone builds pass in their campaigns and version, because they have no
  * files next to them to read.
  */
+/** "none" would read like a clean bill of health, so the JSON output spells it out. */
+const ITEM_STATUS = { found: 'match', suspicious: 'suspicious', look: 'weak_match', none: 'no_known_record' };
+
 export function main(args, {
   stdout = process.stdout,
   stderr = process.stderr,
   machine = currentMachine(),
   loadCampaigns = readCampaigns,
+  loadPackages = readPackageList,
   version = readVersion,
 } = {}) {
   try {
@@ -60,11 +65,17 @@ export function main(args, {
       for (const c of campaigns) stdout.write(`${c.name} (${c.reported})\n  ${c.summary[options.lang]}\n  ${c.references[0]}\n`);
       return 0;
     }
-    const report = scan({ campaigns, machine, folders: options.folders });
+    const report = scan({ campaigns, machine, folders: options.folders, loadPackages });
     if (options.json) {
       stdout.write(`${JSON.stringify({
         verdict: report.verdict,
-        campaigns: report.results.map(({ campaign, findings }) => ({ id: campaign.id, findings })),
+        items: report.items.map((item) => ({ ...item, status: ITEM_STATUS[item.status] })),
+        campaigns: report.results.map(({ campaign, findings }) => ({
+          id: campaign.id,
+          warning: findings.length > 0 ? campaign.warning : undefined,
+          steps: findings.length > 0 ? stepsFor(campaign, findings) : undefined,
+          findings: findings.map(({ item, ...finding }) => ({ ...finding, item: item && { kind: item.kind, name: item.name } })),
+        })),
         coverage: report.coverage,
       }, null, 2)}\n`);
     } else {

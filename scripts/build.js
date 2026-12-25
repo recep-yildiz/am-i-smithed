@@ -53,9 +53,11 @@ function writeEntry() {
   const entries = names.map((name, index) => `  '${name}': file${index},`);
   const entry = path.join(DIST, 'entry.js');
   fs.writeFileSync(entry, `${imports.join('\n')}
+import packageList from '../data/malicious-packages.txt.gz' with { type: 'file' };
 import pkg from '../package.json' with { type: 'json' };
 import { withSources } from '../src/campaigns.js';
 import { main } from '../src/cli.js';
+import { readPackageList } from '../src/packages.js';
 
 const files = {
 ${entries.join('\n')}
@@ -64,7 +66,11 @@ const loadCampaigns = () => Object.keys(files)
   .filter((name) => name.endsWith('.json'))
   .map((name) => withSources(files[name], (text) => files[text]));
 
-process.exitCode = main(process.argv.slice(2), { loadCampaigns, version: () => pkg.version });
+process.exitCode = main(process.argv.slice(2), {
+  loadCampaigns,
+  loadPackages: () => readPackageList(packageList),
+  version: () => pkg.version,
+});
 `);
   return entry;
 }

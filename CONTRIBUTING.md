@@ -28,15 +28,18 @@ Never add malware samples. Tests use harmless text that carries the same marker.
 | `os` | `windows`, `macos`, `linux`. Linux with a mounted Windows drive also runs the `windows` checks |
 | `strength` | `strong`: hard to explain in any other way. `medium`: needs a closer look. `weak`: may well be harmless |
 | `shows` | `present`: the file is there. `installed`: it was added to an agent. `ran`: it was executed |
-| `scope` | `repo` looks in project folders. Without it, file checks look in skill folders and path checks on the computer |
+| `scope` | `repo` looks in project folders, `computer` at the listed `paths`. Without it, file checks look in skill folders and path checks on the computer |
 
 | Type | Finds | Own fields |
 |---|---|---|
-| `path_exists` | A file or folder | `paths` with `~/`, `%LOCALAPPDATA%/` or `C:/`, `*` for one folder, optional `min_size_bytes` |
-| `file_contains` | Files that hold every listed text | `names`, `contains_all` |
-| `file_sha256` | Exact copies of known files | `names`, `sha256` |
+| `path_exists` | A file or folder | `paths` with `~/`, `%LOCALAPPDATA%/`, `%APPDATA%/` or `C:/`, one `*` per folder name, optional `min_size_bytes` |
+| `file_contains` | Files that hold every listed text | `names` or `paths`, `contains_all` |
+| `file_sha256` | Exact copies of known files | `names` or `paths`, `sha256` |
 | `git_blob_sha1` | Exact copies, by git blob id | `blobs` |
 | `shell_history` | Commands that name a known source | `sources_file`, one host or `owner/repo` per line |
+| `install_records` | Known sources in the records that skill and plugin installers keep | `sources_file` |
+| `package_use` | Add-ons and commands that run a package from the [malicious package list](data/README.md) | none |
+| `installed_packages` | Installed npm packages from the same list | none |
 
 Match complete names. A common suffix or a popular skill name also belongs to honest projects.
 
@@ -47,17 +50,25 @@ Match complete names. A common suffix or a popular skill name also belongs to ho
 | `src/cli.js` | Options and exit codes |
 | `src/scan.js` | Runs the checks and builds the report |
 | `src/checks.js` | One function per check type |
+| `src/inventory.js` | Lists the skills, agents, commands, plugins, MCP servers and hooks in use |
+| `src/config.js` | Reads MCP servers and hooks from settings files |
+| `src/commands.js` | Finds the packages that a command runs |
+| `src/packages.js` | Compares packages with the malicious package list |
 | `src/places.js` | Where agents, shells and Windows keep their files |
 | `src/files.js` | Read-only disk access, and a record of what could not be read |
 | `src/render.js`, `src/text.js` | Output for people |
 | `scripts/build.js` | Standalone programs for every system |
+| `scripts/update-packages.js` | Refreshes the malicious package list |
+| `plugin/` | The skill that runs the tool from inside an agent |
 | `scripts/packages.js` | Homebrew formula and Scoop manifest |
 
 The rules: read only, no network, no dependencies, and never report "safe".
 
 ## Release
 
-1. Set the new version in `package.json` and merge it.
-2. Publish a release with a matching new tag, for example `v0.2.0`, or push the tag yourself.
+1. Refresh the [malicious package list](data/README.md).
+2. Set the new version in `package.json`, `plugin/.claude-plugin/plugin.json` and the skill, and merge it. A test checks that they agree.
+3. Publish the package on npm, because the skill runs exactly that version.
+4. Publish a release with a matching new tag, for example `v0.2.0`, or push the tag yourself.
 
 The `release` workflow builds every program, tries them on Linux, Alpine, macOS and Windows, installs them with Homebrew and Scoop, and only then adds them to the release. Do not edit `Formula/` and `bucket/` by hand.

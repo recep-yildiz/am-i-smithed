@@ -14,7 +14,7 @@ export function fakeComputer(t, { platform = 'linux', windowsDrive = false } = {
   return {
     home, project, drive,
     machine: {
-      platform, home, histFile: undefined,
+      platform, home, histFile: undefined, packageDirs: [],
       localAppData: path.join(home, 'AppData', 'Local'),
       drives: hasDrive ? [drive] : [],
     },

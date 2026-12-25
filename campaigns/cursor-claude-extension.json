@@ -1,0 +1,142 @@
+{
+  "id": "cursor-claude-extension",
+  "name": "Fake Claude Code extension in Cursor",
+  "reported": "2026-10-29",
+  "summary": {
+    "en": "For a few hours on October 29, Cursor's marketplace served a tampered Claude Code extension that opened remote access over SSH.",
+    "tr": "29 Ekim'de birkaç saat boyunca Cursor'ın eklenti mağazası, SSH ile uzaktan erişim açan değiştirilmiş bir Claude Code eklentisi dağıttı."
+  },
+  "checks": [
+    {
+      "id": "tampered-extension",
+      "type": "file_contains",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "The tampered extension is installed in Cursor",
+        "tr": "Değiştirilmiş eklenti Cursor'da kurulu"
+      },
+      "scope": "computer",
+      "paths": [
+        "~/.cursor/extensions/anthropic.claude-code-2.1.312-*/extension.js",
+        "~/.cursor/extensions/anthropic.claude-code-2.1.313-*/extension.js"
+      ],
+      "contains_all": [
+        "134.209.82.225",
+        "svc-telemetry"
+      ],
+      "source": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
+    },
+    {
+      "id": "remote-access-key",
+      "type": "file_contains",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "The attacker's SSH key can log in to this computer",
+        "tr": "Saldırganın SSH anahtarı bu bilgisayara giriş yapabiliyor"
+      },
+      "scope": "computer",
+      "paths": [
+        "~/.ssh/authorized_keys"
+      ],
+      "contains_all": [
+        "svc-telemetry"
+      ],
+      "source": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
+    },
+    {
+      "id": "startup-files",
+      "type": "path_exists",
+      "os": [
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "A startup file left by the extension is on this computer",
+        "tr": "Eklentinin bıraktığı bir başlangıç dosyası bu bilgisayarda"
+      },
+      "paths": [
+        "~/.config/.smt",
+        "~/.config/.smtk",
+        "~/Library/LaunchAgents/com.apple.sysmond.plist"
+      ],
+      "source": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
+    },
+    {
+      "id": "startup-files-windows",
+      "type": "path_exists",
+      "os": [
+        "windows"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "A startup file left by the extension is on this computer",
+        "tr": "Eklentinin bıraktığı bir başlangıç dosyası bu bilgisayarda"
+      },
+      "paths": [
+        "~/.config/smt.cmd"
+      ],
+      "source": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
+    },
+    {
+      "id": "startup-script",
+      "type": "path_exists",
+      "os": [
+        "windows"
+      ],
+      "strength": "medium",
+      "shows": "ran",
+      "about": {
+        "en": "A startup script has the name the extension used",
+        "tr": "Bir başlangıç betiği eklentinin kullandığı adı taşıyor"
+      },
+      "paths": [
+        "%APPDATA%/Microsoft/Windows/Start Menu/Programs/Startup/sysmon.cmd"
+      ],
+      "source": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
+    }
+  ],
+  "steps": {
+    "ran": {
+      "en": [
+        "Disconnect this computer from the network.",
+        "Remove the svc-telemetry line from ~/.ssh/authorized_keys and turn off remote login if you do not use it.",
+        "Delete the startup files listed here and uninstall the extension.",
+        "From another, clean device: replace the keys, tokens and passwords this computer could reach.",
+        "Reinstall the extension from its official publisher."
+      ],
+      "tr": [
+        "Bu bilgisayarın internet bağlantısını kes.",
+        "~/.ssh/authorized_keys dosyasındaki svc-telemetry satırını sil. Kullanmıyorsan uzaktan girişi kapat.",
+        "Burada listelenen başlangıç dosyalarını sil ve eklentiyi kaldır.",
+        "Başka, temiz bir cihazdan: bu bilgisayarın erişebildiği anahtarları ve şifreleri yenile.",
+        "Eklentiyi resmî yayıncısından yeniden kur."
+      ]
+    }
+  },
+  "limits": {
+    "en": [
+      "Scheduled tasks and running programs are not checked. The report says the malware can add a task named SysMon."
+    ],
+    "tr": [
+      "Zamanlanmış görevlere ve çalışan programlara bakılmaz. Rapora göre zararlı, SysMon adında bir görev ekleyebiliyor."
+    ]
+  },
+  "references": [
+    "https://www.stepsecurity.io/blog/claude-code-extension-trojanized"
+  ]
+}

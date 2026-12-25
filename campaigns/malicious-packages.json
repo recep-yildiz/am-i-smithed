@@ -1,0 +1,85 @@
+{
+  "id": "malicious-packages",
+  "name": "Malicious packages",
+  "reported": "2026-12-25",
+  "summary": {
+    "en": "npm and PyPI packages recorded as malicious in the public OSV database. MCP servers and hooks are often started from such packages.",
+    "tr": "Herkese açık OSV veritabanında zararlı diye kayıtlı npm ve PyPI paketleri. MCP sunucuları ve hook'lar çoğu zaman bu tür paketlerden çalışır."
+  },
+  "checks": [
+    {
+      "id": "package-in-use",
+      "type": "package_use",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "Something here runs a package recorded as malicious",
+        "tr": "Buradaki bir şey, zararlı diye kayıtlı bir paketi çalıştırıyor"
+      },
+      "source": "https://github.com/ossf/malicious-packages"
+    },
+    {
+      "id": "package-installed",
+      "type": "installed_packages",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "A package recorded as malicious is installed",
+        "tr": "Zararlı diye kayıtlı bir paket kurulu"
+      },
+      "source": "https://github.com/ossf/malicious-packages"
+    }
+  ],
+  "steps": {
+    "ran": {
+      "en": [
+        "Disconnect this computer from the network. Such packages usually run as soon as they are installed.",
+        "Open the source link to see what the package does.",
+        "From another, clean device: replace the keys, tokens and passwords this computer could reach.",
+        "Remove the package and whatever starts it. If the record says the computer is fully compromised, reinstall the system."
+      ],
+      "tr": [
+        "Bu bilgisayarın internet bağlantısını kes. Bu tür paketler çoğunlukla kurulur kurulmaz çalışır.",
+        "Paketin ne yaptığını görmek için kaynak bağlantısını aç.",
+        "Başka, temiz bir cihazdan: bu bilgisayarın erişebildiği anahtarları ve şifreleri yenile.",
+        "Paketi ve onu başlatan ayarı kaldır. Kayıtta bilgisayarın tamamen ele geçirildiği yazıyorsa sistemi yeniden kur."
+      ]
+    },
+    "installed": {
+      "en": [
+        "Turn off the MCP server, hook or skill that runs the package, and do not start the agent before that.",
+        "Open the source link and compare the version you used with the recorded ones.",
+        "If it ever ran, treat this computer as compromised: from a clean device, replace the keys and passwords it could reach."
+      ],
+      "tr": [
+        "Paketi çalıştıran MCP sunucusunu, hook'u ya da skill'i kapat. Bunu yapmadan ajanı başlatma.",
+        "Kaynak bağlantısını aç ve kullandığın sürümü kayıtlı sürümlerle karşılaştır.",
+        "Bir kez bile çalıştıysa bilgisayarı ele geçirilmiş say: erişebildiği anahtarları ve şifreleri temiz bir cihazdan yenile."
+      ]
+    }
+  },
+  "limits": {
+    "en": [
+      "The package list is as old as this version of the tool.",
+      "A weak match means that only some versions were malicious, and the version you use is not known."
+    ],
+    "tr": [
+      "Paket listesi, aracın bu sürümü kadar güncel.",
+      "Zayıf eşleşme, yalnızca bazı sürümlerin zararlı olduğu ve senin sürümünün bilinmediği anlamına gelir."
+    ]
+  },
+  "references": [
+    "https://github.com/ossf/malicious-packages",
+    "https://osv.dev"
+  ]
+}

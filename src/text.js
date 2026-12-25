@@ -20,6 +20,13 @@ export const TEXT = {
     source: 'source',
     line: 'line',
     clean: 'no known traces',
+    inventory: 'What your agents use',
+    kind: { skill: 'skill', agent: 'agent', command: 'command', plugin: 'plugin', mcp: 'MCP server', hook: 'hook' },
+    kinds: { skill: 'skills', agent: 'agents', command: 'commands', plugin: 'plugins', mcp: 'MCP servers', hook: 'hooks' },
+    status: { found: 'matches a known malicious one', suspicious: 'resembles a known malicious one', look: 'weak match, take a look', none: 'no known record' },
+    nothingUsed: 'No skills, agents, commands, plugins, MCP servers or hooks were found.',
+    others: (n) => `and ${n} more`,
+    usedBy: 'used by',
     coverage: 'What was checked',
     counts: (c) => [
       `skill folders: ${c.skillFolders.length}`, `command history files: ${c.historyFiles}`,
@@ -32,7 +39,9 @@ export const TEXT = {
       'Skills your agent installed by itself may not appear in command history.'],
     help: `Usage: am-i-smithed [folder ...] [options]
 
-Looks for traces of known attacks on AI coding agents. It only reads files:
+Checks the skills, agents, MCP servers, hooks and plugins your AI agents use
+against known malicious ones, and looks for traces of known attacks. It only
+reads files:
 nothing is changed, run or sent anywhere.
 
   folder            projects to check as well (default: the current folder)
@@ -40,7 +49,7 @@ nothing is changed, run or sent anywhere.
 Options:
   --lang en|tr      output language
   --json            machine-readable output
-  --red-pill        show the limits of every campaign too
+  --red-pill        list every add-on by name, and every limit
   --list            list the known attacks
   --no-color        plain text
   -v, --version     show the version
@@ -64,6 +73,13 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     source: 'kaynak',
     line: 'satır',
     clean: 'bilinen iz yok',
+    inventory: 'Ajanlarının kullandıkları',
+    kind: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', hook: 'hook' },
+    kinds: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', hook: 'hook' },
+    status: { found: 'bilinen bir zararlıyla eşleşiyor', suspicious: 'bilinen bir zararlıya benziyor', look: 'zayıf eşleşme, bir bak', none: 'bilinen kayıt yok' },
+    nothingUsed: 'Skill, ajan, komut, eklenti, MCP sunucusu ya da hook bulunamadı.',
+    others: (n) => `ve ${n} tane daha`,
+    usedBy: 'kullanan',
     coverage: 'Nelere bakıldı',
     counts: (c) => [
       `skill klasörü: ${c.skillFolders.length}`, `komut geçmişi dosyası: ${c.historyFiles}`,
@@ -76,15 +92,16 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
       'Ajanının kendi kendine kurduğu skill\'ler komut geçmişinde görünmeyebilir.'],
     help: `Kullanım: am-i-smithed [klasör ...] [seçenekler]
 
-Yapay zekâ ajanlarına yönelik bilinen saldırıların izlerini arar. Yalnızca dosya
-okur: hiçbir şeyi değiştirmez, çalıştırmaz ve hiçbir yere göndermez.
+Yapay zekâ ajanlarının kullandığı skill, ajan, MCP sunucusu, hook ve eklentileri
+bilinen zararlılarla karşılaştırır, bilinen saldırıların izlerini arar. Yalnızca
+dosya okur: hiçbir şeyi değiştirmez, çalıştırmaz ve hiçbir yere göndermez.
 
   klasör            ayrıca bakılacak projeler (varsayılan: bulunduğun klasör)
 
 Seçenekler:
   --lang en|tr      çıktı dili
   --json            programların okuyabileceği çıktı
-  --red-pill        her saldırı için aracın sınırlarını da göster
+  --red-pill        her eklentiyi adıyla, her sınırı da göster
   --list            bilinen saldırıları listele
   --no-color        renksiz çıktı
   -v, --version     sürümü göster

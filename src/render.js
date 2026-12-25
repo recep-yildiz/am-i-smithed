@@ -17,21 +17,25 @@ export function render(report, { lang, color, home, showLimits }) {
 
   out.push(`  ${paint('bold', paint(VERDICT_COLOR[report.verdict], t.verdict[report.verdict]))}`, '');
 
+  out.push(...renderInventory(report.items, { t, paint, showAll: showLimits }), '');
+
   for (const { campaign, findings } of report.results) {
     if (findings.length === 0) {
-      out.push(`  ${paint('green', '○')} ${campaign.name}  ${paint('dim', t.clean)}`, '');
+      out.push(`  ${paint('green', '○')} ${campaign.name}  ${paint('dim', t.clean)}`);
       continue;
     }
-    out.push(`  ${paint('red', '●')} ${paint('bold', campaign.name)}`, `    ${campaign.summary[lang]}`, '');
+    out.push('', `  ${paint('red', '●')} ${paint('bold', campaign.name)}`, `    ${campaign.summary[lang]}`, '');
     const serious = findings.some((finding) => finding.strength !== 'weak');
     if (campaign.warning && serious) out.push(`    ${paint('bold', paint('red', `! ${campaign.warning[lang]}`))}`, '');
 
     for (const finding of findings.slice(0, MAX_SHOWN)) {
       const [mark, style] = MARK[finding.strength];
-      const line = finding.line ? `, ${t.line} ${finding.line}: ${printable(finding.detail)}` : '';
+      const line = finding.line ? `, ${t.line} ${finding.line}` : '';
+      const detail = finding.detail ? `: ${printable(finding.detail)}` : '';
+      const user = finding.item ? ` (${t.usedBy} ${t.kind[finding.item.kind]}: ${printable(finding.item.name)})` : '';
       out.push(`    ${paint(style, mark)} ${finding.about[lang]} (${t.strength[finding.strength]})`);
-      out.push(`      ${show(finding.file)}${line}`);
-      out.push(paint('dim', `      ${t.source}: ${finding.source}`));
+      out.push(`      ${show(finding.file)}${line}${detail}${user}`);
+      out.push(paint('dim', `      ${t.source}: ${finding.link ?? finding.source}`));
     }
     if (findings.length > MAX_SHOWN) out.push(`    ${t.more(findings.length - MAX_SHOWN)}`);
 
@@ -43,7 +47,7 @@ export function render(report, { lang, color, home, showLimits }) {
   }
 
   const coverage = { ...report.coverage, folders: report.coverage.folders.map(show) };
-  out.push(`  ${paint('bold', t.coverage)}`, ...t.counts(coverage).map((text) => `    ${text}`));
+  out.push('', `  ${paint('bold', t.coverage)}`, ...t.counts(coverage).map((text) => `    ${text}`));
   if (coverage.skipped.length > 0) {
     out.push(paint('yellow', `    ${t.skipped(coverage.skipped.length)}`));
     for (const { file, reason } of coverage.skipped.slice(0, 3)) out.push(paint('dim', `      ${show(file)} (${reason})`));
@@ -58,9 +62,24 @@ export function render(report, { lang, color, home, showLimits }) {
   return `${out.join('\n')}\n`;
 }
 
+/** Every add-on gets an answer. Matches come first, the rest is grouped by kind. */
+function renderInventory(items, { t, paint, showAll }) {
+  if (items.length === 0) return [`  ${paint('bold', t.inventory)}`, `    ${paint('dim', t.nothingUsed)}`];
+  const matches = items.filter((item) => item.status !== 'none')
+    .map((item) => `    ${paint(VERDICT_COLOR[item.status], '✖')} ${t.kind[item.kind]}: ${paint('bold', printable(item.name))}, ${t.status[item.status]}`);
+  const groups = Object.keys(t.kinds).flatMap((kind) => {
+    const names = [...new Set(items.filter((item) => item.kind === kind && item.status === 'none').map((item) => printable(item.name)))];
+    if (names.length === 0) return [];
+    const shown = showAll ? names : names.slice(0, MAX_SHOWN);
+    const rest = names.length > shown.length ? `, ${t.others(names.length - shown.length)}` : '';
+    return [`    ${paint('green', '○')} ${t.kinds[kind]} (${names.length}): ${t.status.none}`, paint('dim', `      ${shown.join(', ')}${rest}`)];
+  });
+  return [`  ${paint('bold', t.inventory)}`, ...matches, ...groups];
+}
+
 /** Picks the steps for the most serious stage: it ran, it was installed, or it is only present. */
 export function stepsFor(campaign, findings) {
   const serious = findings.filter((finding) => finding.strength !== 'weak');
   const stage = ['ran', 'installed', 'present'].find((name) => serious.some((finding) => finding.shows === name));
-  return campaign.steps[stage];
+  return campaign.steps[stage] ?? null;
 }

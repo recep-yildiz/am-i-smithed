@@ -1,6 +1,6 @@
-# Homebrew and Scoop
+# More ways to install
 
-The formula and the manifest live in this repository, so both need its address once.
+Everything here lives in this repository, so each tool needs its address once.
 
 ## Homebrew (macOS, Linux)
 
@@ -14,3 +14,22 @@ brew install am-i-smithed
 ```powershell
 scoop install https://raw.githubusercontent.com/recep-yildiz/am-i-smithed/main/bucket/am-i-smithed.json
 ```
+
+## Inside an agent
+
+The skill needs Node.js, because it runs the npm package.
+
+Claude Code:
+
+```
+/plugin marketplace add recep-yildiz/am-i-smithed
+/plugin install am-i-smithed@am-i-smithed
+```
+
+Codex and the ChatGPT desktop app, in the chat:
+
+```
+$skill-installer install https://github.com/recep-yildiz/am-i-smithed/tree/main/plugin/skills/smith-check
+```
+
+For any other agent that reads skills, copy the folder `plugin/skills/smith-check` into its skills folder, for example `~/.agents/skills`.

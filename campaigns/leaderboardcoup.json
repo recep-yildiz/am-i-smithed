@@ -25,6 +25,23 @@
       "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
     },
     {
+      "id": "install-record",
+      "type": "install_records",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "A skill was installed from a known malicious source",
+        "tr": "Bir skill bilinen zararlı bir adresten kurulmuş"
+      },
+      "sources_file": "leaderboardcoup-sources.txt",
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
       "id": "skill-loader-code",
       "type": "file_contains",
       "os": [
