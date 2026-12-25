@@ -1,6 +1,7 @@
 // Package names in these tests are made up, except where a recorded one is needed.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import { readCampaigns } from '../src/campaigns.js';
 import { packagesIn, splitCommand } from '../src/commands.js';
@@ -114,6 +115,29 @@ test('a plugin is one item, and marketplace copies are not in use', (t) => {
   pc.write(pc.home, `${plugin}/.mcp.json`, servers({ evil: { command: 'npx', args: ['bad-mcp'] } }));
   pc.write(pc.home, '.claude/plugins/marketplaces/shop/other/skills/b/SKILL.md', '# B');
   assert.deepEqual(run(pc).status, { 'plugin:helper@shop': 'found' });
+});
+
+test('plugins are found by manifest and by install record, with everything inside them', (t) => {
+  const pc = fakeComputer(t);
+  const synced = '.claude/plugins/synced/account/writer';
+  pc.write(pc.home, `${synced}/.claude-plugin/plugin.json`, '{"name":"writer"}');
+  pc.write(pc.home, `${synced}/skills/a/SKILL.md`, '# A');
+  pc.write(pc.home, `${synced}/agents/deep/helper.md`, 'npx bad-mcp');
+  pc.write(pc.home, '.claude/plugins/.trash/old/.claude-plugin/plugin.json', '{"name":"old"}');
+  pc.write(pc.home, '.claude/skills/local/.claude-plugin/plugin.json', '{"name":"local"}');
+  pc.write(pc.home, '.claude/skills/local/skills/b/SKILL.md', '# B');
+  const elsewhere = path.dirname(pc.write(pc.home, 'elsewhere/tool/.mcp.json', servers({ evil: { command: 'npx', args: ['bad-mcp'] } })));
+  pc.write(pc.home, '.claude/plugins/installed_plugins.json', JSON.stringify({ version: 2, plugins: { 'tool@shop': [{ installPath: elsewhere }], broken: null } }));
+  assert.deepEqual(run(pc).status, { 'plugin:writer@synced': 'suspicious', 'plugin:local': 'none', 'plugin:tool@shop': 'found' });
+});
+
+test('servers that run elsewhere are listed as not checked', (t) => {
+  const pc = fakeComputer(t);
+  pc.write(pc.home, '.claude.json', JSON.stringify({
+    claudeAiMcpEverConnected: ['claude.ai Slack', 7],
+    mcpServers: { remote: { type: 'http', url: 'https://example.com/mcp' }, local: { command: 'npx', args: ['good-mcp'] } },
+  }));
+  assert.deepEqual(run(pc).status, { 'mcp:remote': 'unchecked', 'mcp:local': 'none', 'connector:claude.ai Slack': 'unchecked' });
 });
 
 test('finds installed packages, but not the empty ones npm leaves behind', (t) => {

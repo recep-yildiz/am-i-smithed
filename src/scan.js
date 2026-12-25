@@ -62,7 +62,8 @@ function runCheck(check, context) {
 /** "found" and "suspicious" mean a match. "none" only means that there is no known record. */
 function describeItem(item, findings) {
   const own = findings.filter((finding) => (finding.item ? finding.item === item : isInside(finding.file, item.path)));
-  return { kind: item.kind, name: item.name, path: item.path, status: verdictOf(own) };
+  const status = verdictOf(own);
+  return { kind: item.kind, name: item.name, path: item.path, status: status === 'none' && item.opaque ? 'unchecked' : status };
 }
 
 function isInside(file, folder) {

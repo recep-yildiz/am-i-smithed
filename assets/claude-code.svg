@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 774" role="img" aria-labelledby="t d"><title id="t">am-i-smithed inside Claude Code</title><desc id="d">Sample session: the plugin is installed, /am-i-smithed:smith-check runs, 16 add-ons have no known record and two connectors could not be checked.</desc>
+<rect width="860" height="774" rx="12" fill="#0b1510"/><circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/><g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+<text x="20.0" y="62" fill="#d7e5dc" font-weight="700">Claude</text>
+<text x="79.0" y="62" fill="#d7e5dc" font-weight="700">Code</text>
+<text x="20.0" y="84" fill="#7d9186">~/projects/my-app</text>
+<rect x="12" y="112" width="836" height="23" rx="4" fill="#16241c"/>
+<text x="20.0" y="128" fill="#7d9186">&gt;</text>
+<text x="36.9" y="128" fill="#d7e5dc" font-weight="700">/plugin</text>
+<text x="104.3" y="128" fill="#d7e5dc" font-weight="700">marketplace</text>
+<text x="205.5" y="128" fill="#d7e5dc" font-weight="700">add</text>
+<text x="239.2" y="128" fill="#d7e5dc" font-weight="700">recep-yildiz/am-i-smithed</text>
+<text x="36.9" y="150" fill="#7d9186">Added</text>
+<text x="87.4" y="150" fill="#7d9186">marketplace:</text>
+<text x="197.0" y="150" fill="#7d9186">am-i-smithed</text>
+<rect x="12" y="178" width="836" height="23" rx="4" fill="#16241c"/>
+<text x="20.0" y="194" fill="#7d9186">&gt;</text>
+<text x="36.9" y="194" fill="#d7e5dc" font-weight="700">/plugin</text>
+<text x="104.3" y="194" fill="#d7e5dc" font-weight="700">install</text>
+<text x="171.7" y="194" fill="#d7e5dc" font-weight="700">am-i-smithed@am-i-smithed</text>
+<text x="36.9" y="216" fill="#7d9186">Installed</text>
+<text x="121.2" y="216" fill="#7d9186">am-i-smithed.</text>
+<text x="239.2" y="216" fill="#7d9186">Plugin</text>
+<text x="298.2" y="216" fill="#7d9186">is</text>
+<text x="323.5" y="216" fill="#7d9186">now</text>
+<text x="357.2" y="216" fill="#7d9186">active.</text>
+<rect x="12" y="244" width="836" height="23" rx="4" fill="#16241c"/>
+<text x="20.0" y="260" fill="#7d9186">&gt;</text>
+<text x="36.9" y="260" fill="#d7e5dc" font-weight="700">/am-i-smithed:smith-check</text>
+<text x="36.9" y="282" fill="#7d9186">Ran</text>
+<text x="70.6" y="282" fill="#7d9186">1</text>
+<text x="87.4" y="282" fill="#7d9186">shell</text>
+<text x="138.0" y="282" fill="#7d9186">command</text>
+<text x="20.0" y="326" fill="#3ddc84">●</text>
+<text x="36.9" y="326" fill="#d7e5dc" font-weight="700">No</text>
+<text x="62.1" y="326" fill="#d7e5dc" font-weight="700">match</text>
+<text x="112.7" y="326" fill="#d7e5dc" font-weight="700">with</text>
+<text x="154.9" y="326" fill="#d7e5dc" font-weight="700">a</text>
+<text x="171.7" y="326" fill="#d7e5dc" font-weight="700">known</text>
+<text x="222.3" y="326" fill="#d7e5dc" font-weight="700">malicious</text>
+<text x="306.6" y="326" fill="#d7e5dc" font-weight="700">add-on</text>
+<text x="365.6" y="326" fill="#d7e5dc" font-weight="700">and</text>
+<text x="399.4" y="326" fill="#d7e5dc" font-weight="700">no</text>
+<text x="424.6" y="326" fill="#d7e5dc" font-weight="700">trace</text>
+<text x="475.2" y="326" fill="#d7e5dc" font-weight="700">of</text>
+<text x="500.5" y="326" fill="#d7e5dc" font-weight="700">a</text>
+<text x="517.4" y="326" fill="#d7e5dc" font-weight="700">known</text>
+<text x="568.0" y="326" fill="#d7e5dc" font-weight="700">attack.</text>
+<text x="36.9" y="370" fill="#d7e5dc" font-weight="700">No</text>
+<text x="62.1" y="370" fill="#d7e5dc" font-weight="700">known</text>
+<text x="112.7" y="370" fill="#d7e5dc" font-weight="700">record</text>
+<text x="171.7" y="370" fill="#d7e5dc" font-weight="700">(16)</text>
+<path d="M37 376h560v22H37zM170 376v22" fill="none" stroke="#35513f"/>
+<text x="47" y="392" fill="#d7e5dc">Skills</text>
+<text x="180" y="392" fill="#d7e5dc">12</text>
+<path d="M37 398h560v22H37zM170 398v22" fill="none" stroke="#35513f"/>
+<text x="47" y="414" fill="#d7e5dc">MCP servers</text>
+<text x="180" y="414" fill="#d7e5dc">3   github, docs-search, database</text>
+<path d="M37 420h560v22H37zM170 420v22" fill="none" stroke="#35513f"/>
+<text x="47" y="436" fill="#d7e5dc">Plugins</text>
+<text x="180" y="436" fill="#d7e5dc">1   am-i-smithed</text>
+<text x="36.9" y="480" fill="#ffd166" font-weight="700">Not</text>
+<text x="70.6" y="480" fill="#ffd166" font-weight="700">checked</text>
+<text x="138.0" y="480" fill="#ffd166" font-weight="700">(2)</text>
+<text x="36.9" y="502" fill="#d7e5dc">claude.ai</text>
+<text x="121.2" y="502" fill="#d7e5dc">connectors:</text>
+<text x="222.3" y="502" fill="#d7e5dc">Calendar,</text>
+<text x="306.6" y="502" fill="#d7e5dc">Notes.</text>
+<text x="365.6" y="502" fill="#d7e5dc">They</text>
+<text x="407.8" y="502" fill="#d7e5dc">run</text>
+<text x="441.5" y="502" fill="#d7e5dc">on</text>
+<text x="466.8" y="502" fill="#d7e5dc">other</text>
+<text x="517.4" y="502" fill="#d7e5dc">computers,</text>
+<text x="36.9" y="524" fill="#d7e5dc">so</text>
+<text x="62.1" y="524" fill="#d7e5dc">only</text>
+<text x="104.3" y="524" fill="#d7e5dc">their</text>
+<text x="154.9" y="524" fill="#d7e5dc">names</text>
+<text x="205.5" y="524" fill="#d7e5dc">are</text>
+<text x="239.2" y="524" fill="#d7e5dc">visible</text>
+<text x="306.6" y="524" fill="#d7e5dc">from</text>
+<text x="348.8" y="524" fill="#d7e5dc">here.</text>
+<text x="36.9" y="568" fill="#d7e5dc" font-weight="700">Attacks</text>
+<text x="104.3" y="568" fill="#d7e5dc" font-weight="700">with</text>
+<text x="146.5" y="568" fill="#d7e5dc" font-weight="700">no</text>
+<text x="171.7" y="568" fill="#d7e5dc" font-weight="700">known</text>
+<text x="222.3" y="568" fill="#d7e5dc" font-weight="700">traces</text>
+<text x="36.9" y="590" fill="#9db8ff">ai-hulud</text>
+<text x="104.3" y="590" fill="#d7e5dc">,</text>
+<text x="121.2" y="590" fill="#9db8ff">cursor-claude-extension</text>
+<text x="315.0" y="590" fill="#d7e5dc">,</text>
+<text x="331.9" y="590" fill="#9db8ff">leaderboardcoup</text>
+<text x="458.4" y="590" fill="#d7e5dc">,</text>
+<text x="475.2" y="590" fill="#9db8ff">malicious-packages</text>
+<text x="627.0" y="590" fill="#d7e5dc">,</text>
+<text x="643.8" y="590" fill="#9db8ff">testmetest</text>
+<text x="36.9" y="634" fill="#d7e5dc" font-weight="700">Coverage</text>
+<text x="36.9" y="656" fill="#d7e5dc">148</text>
+<text x="70.6" y="656" fill="#d7e5dc">files,</text>
+<text x="129.6" y="656" fill="#d7e5dc">1</text>
+<text x="146.5" y="656" fill="#d7e5dc">repository</text>
+<text x="239.2" y="656" fill="#d7e5dc">and</text>
+<text x="272.9" y="656" fill="#d7e5dc">2</text>
+<text x="289.8" y="656" fill="#d7e5dc">history</text>
+<text x="357.2" y="656" fill="#d7e5dc">files</text>
+<text x="407.8" y="656" fill="#d7e5dc">were</text>
+<text x="449.9" y="656" fill="#d7e5dc">read.</text>
+<text x="500.5" y="656" fill="#d7e5dc">Nothing</text>
+<text x="567.9" y="656" fill="#d7e5dc">was</text>
+<text x="601.7" y="656" fill="#d7e5dc">skipped.</text>
+<text x="36.9" y="678" fill="#d7e5dc">Only</text>
+<text x="79.0" y="678" fill="#d7e5dc">the</text>
+<text x="112.7" y="678" fill="#d7e5dc">my-app</text>
+<text x="171.7" y="678" fill="#d7e5dc">project</text>
+<text x="239.2" y="678" fill="#d7e5dc">was</text>
+<text x="272.9" y="678" fill="#d7e5dc">checked,</text>
+<text x="348.8" y="678" fill="#d7e5dc">not</text>
+<text x="382.5" y="678" fill="#d7e5dc">your</text>
+<text x="424.6" y="678" fill="#d7e5dc">other</text>
+<text x="475.2" y="678" fill="#d7e5dc">projects.</text>
+<text x="36.9" y="722" fill="#d7e5dc">This</text>
+<text x="79.0" y="722" fill="#d7e5dc">does</text>
+<text x="121.2" y="722" fill="#d7e5dc">not</text>
+<text x="154.9" y="722" fill="#d7e5dc">mean</text>
+<text x="197.0" y="722" fill="#d7e5dc">that</text>
+<text x="239.2" y="722" fill="#d7e5dc">these</text>
+<text x="289.8" y="722" fill="#d7e5dc">add-ons</text>
+<text x="357.2" y="722" fill="#d7e5dc">are</text>
+<text x="390.9" y="722" fill="#d7e5dc">safe.</text>
+<text x="441.5" y="722" fill="#d7e5dc">It</text>
+<text x="466.8" y="722" fill="#d7e5dc">only</text>
+<text x="508.9" y="722" fill="#d7e5dc">means</text>
+<text x="559.5" y="722" fill="#d7e5dc">that</text>
+<text x="601.7" y="722" fill="#d7e5dc">they</text>
+<text x="36.9" y="744" fill="#d7e5dc">are</text>
+<text x="70.6" y="744" fill="#d7e5dc">not</text>
+<text x="104.3" y="744" fill="#d7e5dc">on</text>
+<text x="129.6" y="744" fill="#d7e5dc">the</text>
+<text x="163.3" y="744" fill="#d7e5dc">list</text>
+<text x="205.5" y="744" fill="#d7e5dc">of</text>
+<text x="230.8" y="744" fill="#d7e5dc">known</text>
+<text x="281.3" y="744" fill="#d7e5dc">malicious</text>
+<text x="365.6" y="744" fill="#d7e5dc">ones.</text>
+</g></svg>

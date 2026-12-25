@@ -21,10 +21,10 @@ npx am-i-smithed
 | Skill'ler | Dosyaları, ajana çalıştırmasını söylediği paketler ve nereden kurulduğu |
 | MCP sunucuları, hook'lar | Başlattıkları npm ya da PyPI paketi |
 | Ajanlar, komutlar | Ajana çalıştırmasını söyledikleri paketler |
-| Eklentiler | Eklentinin içindeki yukarıdakilerin hepsi |
+| Eklentiler | Eklentinin içindeki yukarıdakilerin hepsi. claude.ai hesabından gelen eklentiler de dahil |
 | Kurulu npm paketleri | Genel, `npx` ve proje paketlerinin adı ve sürümü |
 
-Nereden geldiği fark etmez: skills.sh, aitmpl.com, bir eklenti mağazası ya da bir arkadaşın. Her biri iki cevaptan birini alır: eşleşme ya da **bilinen kayıt yok**. Puan yoktur ve "bilinen kayıt yok" güvenli demek değildir.
+Nereden geldiği fark etmez: skills.sh, aitmpl.com, bir eklenti mağazası ya da bir arkadaşın. Her biri için cevap ya eşleşmedir ya da **bilinen kayıt yok**. Puan yoktur ve "bilinen kayıt yok" güvenli demek değildir. Uzak MCP sunucuları ve claude.ai bağlayıcıları **kontrol edilemedi** diye listelenir, çünkü bilgisayarında yalnızca adları ya da adresleri vardır.
 
 Paketler, herkese açık [OSV](https://osv.dev) kayıtlarının araçla gelen kopyasıyla karşılaştırılır: yaklaşık 226.000 npm ve 12.000 PyPI paketi. Bu kopya, çalıştırdığın sürüm kadar günceldir.
 
@@ -114,7 +114,8 @@ Kaynak kod ağ, program çalıştırma ya da dosya yazma işlevleri kullanmaya b
 "Güvendesin" diye bir sonuç bilerek yok.
 
 - Yalnızca yukarıdaki saldırıları ve listesindeki paketleri tanır. Yeni ya da henüz bildirilmemiş bir zararlıyı kaçırır.
-- Uzak bir MCP sunucusu başkasının bilgisayarında çalışır. Araç onu listeler ama içine bakamaz.
+- Uzak bir MCP sunucusu ya da claude.ai bağlayıcısı başkasının bilgisayarında çalışır. Araç adını gösterebilir ama içine bakamaz.
+- Ajan programının kendi içinde gelen eklentiler ayrı dosyalar değil, programın parçasıdır. Bu yüzden listelenmez.
 - npm ve PyPI paketlerini tanır. Docker imajlarını ve indirilen programları tanımaz.
 - LeaderboardCoup yükleyicisi çalıştıktan sonra yerine temiz bir dosya bırakıyor. Araç yayımlanmış olanları tanır, ama başkaları olabilir.
 - Her projenin yalnızca o an açık olan dalını okur.

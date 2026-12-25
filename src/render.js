@@ -65,15 +65,20 @@ export function render(report, { lang, color, home, showLimits }) {
 /** Every add-on gets an answer. Matches come first, the rest is grouped by kind. */
 function renderInventory(items, { t, paint, showAll }) {
   if (items.length === 0) return [`  ${paint('bold', t.inventory)}`, `    ${paint('dim', t.nothingUsed)}`];
-  const matches = items.filter((item) => item.status !== 'none')
+  const matches = items.filter((item) => VERDICT_COLOR[item.status] && item.status !== 'none')
     .map((item) => `    ${paint(VERDICT_COLOR[item.status], '✖')} ${t.kind[item.kind]}: ${paint('bold', printable(item.name))}, ${t.status[item.status]}`);
-  const groups = Object.keys(t.kinds).flatMap((kind) => {
-    const names = [...new Set(items.filter((item) => item.kind === kind && item.status === 'none').map((item) => printable(item.name)))];
+  const group = (kind, status, mark) => {
+    const names = [...new Set(items.filter((item) => item.kind === kind && item.status === status).map((item) => printable(item.name)))];
     if (names.length === 0) return [];
     const shown = showAll ? names : names.slice(0, MAX_SHOWN);
     const rest = names.length > shown.length ? `, ${t.others(names.length - shown.length)}` : '';
-    return [`    ${paint('green', '○')} ${t.kinds[kind]} (${names.length}): ${t.status.none}`, paint('dim', `      ${shown.join(', ')}${rest}`)];
-  });
+    return [`    ${mark} ${t.kinds[kind]} (${names.length}): ${t.status[status]}`, paint('dim', `      ${shown.join(', ')}${rest}`)];
+  };
+  const kinds = Object.keys(t.kinds);
+  const groups = [
+    ...kinds.flatMap((kind) => group(kind, 'none', paint('green', '○'))),
+    ...kinds.flatMap((kind) => group(kind, 'unchecked', paint('yellow', '?'))),
+  ];
   return [`  ${paint('bold', t.inventory)}`, ...matches, ...groups];
 }
 

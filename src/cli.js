@@ -40,7 +40,7 @@ function readVersion() {
  * files next to them to read.
  */
 /** "none" would read like a clean bill of health, so the JSON output spells it out. */
-const ITEM_STATUS = { found: 'match', suspicious: 'suspicious', look: 'weak_match', none: 'no_known_record' };
+const ITEM_STATUS = { found: 'match', suspicious: 'suspicious', look: 'weak_match', none: 'no_known_record', unchecked: 'not_checked' };
 
 export function main(args, {
   stdout = process.stdout,

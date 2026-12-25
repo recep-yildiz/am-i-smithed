@@ -21,10 +21,10 @@ npx am-i-smithed
 | Skills | Their files, the packages they tell the agent to run, and where they were installed from |
 | MCP servers, hooks | The npm or PyPI package they start |
 | Agents, commands | The packages they tell the agent to run |
-| Plugins | Everything above, inside the plugin |
+| Plugins | Everything above, inside the plugin. Plugins synced from a claude.ai account are included |
 | Installed npm packages | Name and version, for global, `npx` and project packages |
 
-It does not matter where an add-on came from: skills.sh, aitmpl.com, a plugin marketplace or a colleague. Each one gets one of two answers, a match or **no known record**. There are no scores, and "no known record" does not mean safe.
+It does not matter where an add-on came from: skills.sh, aitmpl.com, a plugin marketplace or a colleague. Each one gets a match or **no known record**. There are no scores, and "no known record" does not mean safe. Remote MCP servers and claude.ai connectors are listed as **not checked**, because only their name or address is on your computer.
 
 Packages are compared with a bundled copy of the public [OSV](https://osv.dev) records: about 226,000 npm and 12,000 PyPI packages. The copy is as old as the version of the tool you run.
 
@@ -114,7 +114,8 @@ A test in this repository fails if the source starts to use network, process or 
 There is no "you are safe" result, on purpose.
 
 - It knows the attacks listed above and the packages in its list, and nothing else. A new or unreported malicious skill will be missed.
-- A remote MCP server runs on somebody else's computer. The tool shows it but cannot look inside.
+- A remote MCP server or a claude.ai connector runs on somebody else's computer. The tool can name it but cannot look inside.
+- Plugins that are built into an agent program are part of that program, not separate files, so they are not listed.
 - npm and PyPI packages are recognised. Docker images and downloaded programs are not.
 - The LeaderboardCoup loader replaces itself with a clean file after it runs. The tool recognises the replacements that were published, but there may be others.
 - It reads the branch that is checked out in each project, not the others.

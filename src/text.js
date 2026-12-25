@@ -21,9 +21,9 @@ export const TEXT = {
     line: 'line',
     clean: 'no known traces',
     inventory: 'What your agents use',
-    kind: { skill: 'skill', agent: 'agent', command: 'command', plugin: 'plugin', mcp: 'MCP server', hook: 'hook' },
-    kinds: { skill: 'skills', agent: 'agents', command: 'commands', plugin: 'plugins', mcp: 'MCP servers', hook: 'hooks' },
-    status: { found: 'matches a known malicious one', suspicious: 'resembles a known malicious one', look: 'weak match, take a look', none: 'no known record' },
+    kind: { skill: 'skill', agent: 'agent', command: 'command', plugin: 'plugin', mcp: 'MCP server', connector: 'claude.ai connector', hook: 'hook' },
+    kinds: { skill: 'skills', agent: 'agents', command: 'commands', plugin: 'plugins', mcp: 'MCP servers', connector: 'claude.ai connectors', hook: 'hooks' },
+    status: { found: 'matches a known malicious one', suspicious: 'resembles a known malicious one', look: 'weak match, take a look', none: 'no known record', unchecked: 'not checked, only the name or address is visible from here' },
     nothingUsed: 'No skills, agents, commands, plugins, MCP servers or hooks were found.',
     others: (n) => `and ${n} more`,
     usedBy: 'used by',
@@ -36,13 +36,14 @@ export const TEXT = {
     more: (n) => `and ${n} more (use --json to see all)`,
     limits: 'What this cannot tell you',
     generalLimits: ['Only the attacks listed above are known to this tool. New ones will be missed.',
-      'Skills your agent installed by itself may not appear in command history.'],
+      'Skills your agent installed by itself may not appear in command history.',
+      'Plugins that are built into an agent program are not listed, because they are part of the program and not separate files.',
+      'Connectors added in claude.ai or ChatGPT run on other computers. Only the ones Claude Code has used can be named here.'],
     help: `Usage: am-i-smithed [folder ...] [options]
 
 Checks the skills, agents, MCP servers, hooks and plugins your AI agents use
 against known malicious ones, and looks for traces of known attacks. It only
-reads files:
-nothing is changed, run or sent anywhere.
+reads files: nothing is changed, run or sent anywhere.
 
   folder            projects to check as well (default: the current folder)
 
@@ -74,9 +75,9 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     line: 'satır',
     clean: 'bilinen iz yok',
     inventory: 'Ajanlarının kullandıkları',
-    kind: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', hook: 'hook' },
-    kinds: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', hook: 'hook' },
-    status: { found: 'bilinen bir zararlıyla eşleşiyor', suspicious: 'bilinen bir zararlıya benziyor', look: 'zayıf eşleşme, bir bak', none: 'bilinen kayıt yok' },
+    kind: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', connector: 'claude.ai bağlayıcısı', hook: 'hook' },
+    kinds: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', connector: 'claude.ai bağlayıcısı', hook: 'hook' },
+    status: { found: 'bilinen bir zararlıyla eşleşiyor', suspicious: 'bilinen bir zararlıya benziyor', look: 'zayıf eşleşme, bir bak', none: 'bilinen kayıt yok', unchecked: 'kontrol edilemedi, buradan yalnızca adı ya da adresi görünüyor' },
     nothingUsed: 'Skill, ajan, komut, eklenti, MCP sunucusu ya da hook bulunamadı.',
     others: (n) => `ve ${n} tane daha`,
     usedBy: 'kullanan',
@@ -89,7 +90,9 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     more: (n) => `ve ${n} tane daha (tümü için --json)`,
     limits: 'Bu araç neyi bilemez',
     generalLimits: ['Araç yalnızca yukarıdaki saldırıları tanır. Yenilerini kaçırır.',
-      'Ajanının kendi kendine kurduğu skill\'ler komut geçmişinde görünmeyebilir.'],
+      'Ajanının kendi kendine kurduğu skill\'ler komut geçmişinde görünmeyebilir.',
+      'Ajan programının kendi içinde gelen eklentiler listelenmez. Ayrı dosyalar değil, programın parçasıdırlar.',
+      'claude.ai ya da ChatGPT hesabına eklenen bağlayıcılar başka bilgisayarlarda çalışır. Burada yalnızca Claude Code\'un kullandıklarının adı görünebilir.'],
     help: `Kullanım: am-i-smithed [klasör ...] [seçenekler]
 
 Yapay zekâ ajanlarının kullandığı skill, ajan, MCP sunucusu, hook ve eklentileri

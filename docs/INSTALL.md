@@ -26,6 +26,10 @@ Claude Code:
 /plugin install am-i-smithed@am-i-smithed
 ```
 
+Then type `/am-i-smithed:smith-check`. The answer looks like this (sample data):
+
+<p align="center"><img src="../assets/claude-code.svg" alt="Sample Claude Code session: the plugin is installed, the check runs, 16 add-ons have no known record and two connectors could not be checked" width="100%"></p>
+
 Codex and the ChatGPT desktop app, in the chat:
 
 ```

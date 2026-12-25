@@ -41,6 +41,10 @@ const APP_DATA_DIRS = ['Library/Application Support', '.config', 'AppData/Roamin
 /** Records of where skills and plugins were installed from. */
 const SOURCE_FILES = ['.agents/.skill-lock.json', 'skills-lock.json', '.claude/plugins/known_marketplaces.json'];
 
+/** What Claude Code remembers about installed plugins and about the account. */
+const PLUGIN_RECORDS = ['.claude/plugins/installed_plugins.json'];
+const ACCOUNT_FILES = ['.claude.json'];
+
 /** Where npm and npx keep packages outside of projects. */
 const GLOBAL_PACKAGE_DIRS = [
   '.npm/_npx/*/node_modules', 'AppData/Local/npm-cache/_npx/*/node_modules', 'AppData/Roaming/npm/node_modules',
@@ -124,6 +128,14 @@ export function configFiles(machine, projects) {
 
 export function sourceFiles(machine, projects) {
   return inEveryBase(machine, projects, SOURCE_FILES);
+}
+
+export function pluginRecords(machine) {
+  return inEveryBase(machine, [], PLUGIN_RECORDS);
+}
+
+export function accountFiles(machine) {
+  return inEveryBase(machine, [], ACCOUNT_FILES);
 }
 
 export function packageDirs(machine, projects) {
