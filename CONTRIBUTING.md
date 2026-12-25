@@ -50,5 +50,14 @@ Match complete names. A common suffix or a popular skill name also belongs to ho
 | `src/places.js` | Where agents, shells and Windows keep their files |
 | `src/files.js` | Read-only disk access, and a record of what could not be read |
 | `src/render.js`, `src/text.js` | Output for people |
+| `scripts/build.js` | Standalone programs for every system |
+| `scripts/packages.js` | Homebrew formula and Scoop manifest |
 
 The rules: read only, no network, no dependencies, and never report "safe".
+
+## Release
+
+1. Set the new version in `package.json` and merge it.
+2. Push a matching tag, for example `v0.2.0`.
+
+The `release` workflow builds every program, tries them on Linux, Alpine, macOS and Windows, installs them with Homebrew and Scoop, and only then publishes. Do not edit `Formula/` and `bucket/` by hand.

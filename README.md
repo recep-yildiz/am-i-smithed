@@ -27,14 +27,33 @@ Every trace links to the research that published it: [JFrog](https://research.jf
 
 The usual advice after an attack is to revoke your tokens at once. With AI-Hulud that can backfire: it installs a monitor that is reported to delete your home folder when the stolen token stops working. The tool shows that warning before anything else.
 
+## Install
+
+Pick whichever you already have. Nothing needs to be installed permanently.
+
+| You have | Command |
+|---|---|
+| npm | `npx github:recep-yildiz/am-i-smithed` |
+| pnpm | `pnpm dlx github:recep-yildiz/am-i-smithed` |
+| Homebrew | `brew tap recep-yildiz/am-i-smithed https://github.com/recep-yildiz/am-i-smithed`<br>`brew install am-i-smithed` |
+| Scoop | `scoop install https://raw.githubusercontent.com/recep-yildiz/am-i-smithed/main/bucket/am-i-smithed.json` |
+| None of these | Download the program for your system from [Releases](https://github.com/recep-yildiz/am-i-smithed/releases) |
+
+npm and pnpm need [Node.js](https://nodejs.org) 16 or newer. Homebrew, Scoop and the downloads need nothing else.
+
+| System | Downloads |
+|---|---|
+| Windows | x64 |
+| macOS | Apple silicon, Intel |
+| Linux | x64, arm64, and `musl` builds for Alpine (`apk add libstdc++` first) |
+
+The downloads are not signed with a paid certificate yet, so Windows or macOS may ask before running them. Compare the file with `SHA256SUMS` on the release page. There is no "pipe this script into your shell" installer, because that is the habit these attacks rely on.
+
 ## Use
 
-It needs [Node.js](https://nodejs.org) 18 or newer.
-
 ```sh
-npx github:recep-yildiz/am-i-smithed                # this computer and the current folder
-npx github:recep-yildiz/am-i-smithed ~/projects     # every git project in a folder as well
-npm install -g github:recep-yildiz/am-i-smithed     # install the am-i-smithed command
+am-i-smithed                # this computer and the current folder
+am-i-smithed ~/projects     # every git project in a folder as well
 ```
 
 | Option | Result |

@@ -27,14 +27,33 @@ Her iz, onu yayımlayan araştırmaya bağlı: [JFrog](https://research.jfrog.co
 
 Bir saldırıdan sonra ilk öneri genelde anahtarları hemen iptal etmektir. AI-Hulud'da bu ters tepebilir: çalınan anahtar geçersiz olunca ev klasörünü sildiği bildirilen bir izleyici kuruyor. Araç bu uyarıyı her şeyden önce gösterir.
 
+## Kurulum
+
+Elinde hangisi varsa onu kullan. Kalıcı bir şey kurman gerekmez.
+
+| Sende olan | Komut |
+|---|---|
+| npm | `npx github:recep-yildiz/am-i-smithed` |
+| pnpm | `pnpm dlx github:recep-yildiz/am-i-smithed` |
+| Homebrew | `brew tap recep-yildiz/am-i-smithed https://github.com/recep-yildiz/am-i-smithed`<br>`brew install am-i-smithed` |
+| Scoop | `scoop install https://raw.githubusercontent.com/recep-yildiz/am-i-smithed/main/bucket/am-i-smithed.json` |
+| Hiçbiri | Sistemine uygun programı [Releases](https://github.com/recep-yildiz/am-i-smithed/releases) sayfasından indir |
+
+npm ve pnpm için [Node.js](https://nodejs.org) 16 ya da üstü gerekir. Homebrew, Scoop ve indirilen programlar başka bir şey istemez.
+
+| Sistem | İndirilebilenler |
+|---|---|
+| Windows | x64 |
+| macOS | Apple silicon, Intel |
+| Linux | x64, arm64 ve Alpine için `musl` sürümleri (önce `apk add libstdc++`) |
+
+İndirilen programlar henüz ücretli bir sertifikayla imzalı değil, bu yüzden Windows ya da macOS çalıştırmadan önce sorabilir. Dosyayı sürüm sayfasındaki `SHA256SUMS` ile karşılaştır. "Bu betiği kabuğuna yapıştır" türünde bir kurulum bilerek yok, çünkü bu saldırılar tam da bu alışkanlığa güveniyor.
+
 ## Kullanım
 
-[Node.js](https://nodejs.org) 18 ya da üstü gerekir.
-
 ```sh
-npx github:recep-yildiz/am-i-smithed                # bu bilgisayar ve bulunduğun klasör
-npx github:recep-yildiz/am-i-smithed ~/projeler     # bir klasördeki tüm git projeleri de
-npm install -g github:recep-yildiz/am-i-smithed     # am-i-smithed komutunu kur
+am-i-smithed                # bu bilgisayar ve bulunduğun klasör
+am-i-smithed ~/projeler     # bir klasördeki tüm git projeleri de
 ```
 
 | Seçenek | Sonuç |
