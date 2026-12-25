@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { loadCampaigns } from '../src/campaigns.js';
+import { readCampaigns } from '../src/campaigns.js';
 import { CHECK_TYPES } from '../src/checks.js';
 import { LANGUAGES } from '../src/text.js';
 
 const translated = (value) => LANGUAGES.every((lang) => value[lang]?.length > 0);
 const sameLength = (value) => value.en.length === value.tr.length;
 
-for (const campaign of loadCampaigns()) {
+for (const campaign of readCampaigns()) {
   test(`${campaign.id}: required fields and translations`, () => {
     assert.match(campaign.id, /^[a-z0-9-]+$/);
     assert.match(campaign.reported, /^\d{4}-\d{2}-\d{2}$/);

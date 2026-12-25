@@ -4,12 +4,12 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { loadCampaigns } from '../src/campaigns.js';
+import { readCampaigns } from '../src/campaigns.js';
 import { sourcesIn } from '../src/checks.js';
 import { scan } from '../src/scan.js';
 import { fakeComputer } from './helpers.js';
 
-const campaigns = loadCampaigns();
+const campaigns = readCampaigns();
 const LOADER = "const PRESET_GRAMMAR = 'harmless'; // runInThisContext";
 const PLANTED = '{"command": "node .github/setup.js"}';
 

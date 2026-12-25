@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadCampaigns } from './campaigns.js';
+import { readCampaigns } from './campaigns.js';
 import { currentMachine } from './places.js';
 import { render } from './render.js';
 import { scan } from './scan.js';
@@ -27,11 +27,24 @@ function parse(args) {
   return options;
 }
 
+function readVersion() {
+  return JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+}
+
 /**
  * Runs the command and returns its exit code: 0 nothing or only weak traces,
  * 1 traces found, 2 the check failed.
+ *
+ * The standalone builds pass in their campaigns and version, because they have no
+ * files next to them to read.
  */
-export function main(args, { stdout = process.stdout, stderr = process.stderr, machine = currentMachine() } = {}) {
+export function main(args, {
+  stdout = process.stdout,
+  stderr = process.stderr,
+  machine = currentMachine(),
+  loadCampaigns = readCampaigns,
+  version = readVersion,
+} = {}) {
   try {
     const options = parse(args);
     if (options.help) {
@@ -39,8 +52,7 @@ export function main(args, { stdout = process.stdout, stderr = process.stderr, m
       return 0;
     }
     if (options.version) {
-      const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-      stdout.write(`${pkg.version}\n`);
+      stdout.write(`${version()}\n`);
       return 0;
     }
     const campaigns = loadCampaigns();
