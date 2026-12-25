@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="am-i-smithed: Yapay zekâ ajanım ele geçirildi mi?" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="am-i-smithed: Yapay zekâ ajanım ele geçirildi mi? Beş robot sırayla kontrol ediliyor, dördüncüsü zararlı diye işaretleniyor." width="100%"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 

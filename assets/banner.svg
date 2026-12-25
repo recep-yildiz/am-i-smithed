@@ -1,584 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="t d"><title id="t">am-i-smithed</title><desc id="d">Five friendly robots are turned, one after another, into copies wearing dark glasses. Green code rains behind them.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d"><title id="t">am-i-smithed</title><desc id="d">Green letters rain down while five robots are checked one by one. Four get a green check mark. The fourth is revealed as a copy in dark glasses and marked with a red dashed square.</desc>
 <style>
-.r text{font:16px monospace;fill:#1f9d55}.r .h{fill:#b6ffce}
-.r g{animation:fall linear infinite}@keyframes fall{from{transform:translateY(-380px)}to{transform:translateY(380px)}}
-.r .l{animation:none}.l text{text-anchor:middle;animation:drop 9s linear infinite}@keyframes drop{0%{opacity:0;fill:#b6ffce}2%{opacity:1;fill:#b6ffce}7%{opacity:1;fill:#1f9d55}85%,100%{opacity:0;fill:#1f9d55}}
-.s{opacity:0;animation:smith 12s infinite}@keyframes smith{0%{opacity:0}3%,72%{opacity:1}76%,100%{opacity:0}}
-.n{font:700 64px ui-monospace,Menlo,Consolas,monospace;fill:#eafff1}.q{font:24px ui-monospace,Menlo,Consolas,monospace;fill:#7ee2a0}
+.r text{font:17px monospace;text-anchor:middle}
+.n{font:700 60px ui-monospace,Menlo,Consolas,monospace;fill:#eafff1;text-anchor:middle}.q{font:20px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}
+.a{animation:14s linear infinite}.t{opacity:0}
 .c{animation:b 1.1s steps(2) infinite}@keyframes b{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.r g,.l text,.s,.c{animation:none}.k{opacity:1}}
+@keyframes w0{0.0%,10.0%{opacity:0}10.9%,17.9%{opacity:1}18.7%,100.0%{opacity:0}}
+@keyframes l0{0.0%,10.0%{opacity:0;transform:translateY(-28px)}10.6%{opacity:1;transform:translateY(-28px)}17.3%{opacity:1;transform:translateY(106px)}17.9%,100.0%{opacity:0;transform:translateY(106px)}}
+@keyframes v0{0.0%,17.9%{opacity:0;transform:scale(1.7)}19.6%,95.0%{opacity:1;transform:scale(1)}97.9%,100.0%{opacity:0;transform:scale(1)}}
+@keyframes w1{0.0%,20.7%{opacity:0}21.6%,28.6%{opacity:1}29.4%,100.0%{opacity:0}}
+@keyframes l1{0.0%,20.7%{opacity:0;transform:translateY(-28px)}21.3%{opacity:1;transform:translateY(-28px)}28.0%{opacity:1;transform:translateY(106px)}28.6%,100.0%{opacity:0;transform:translateY(106px)}}
+@keyframes v1{0.0%,28.6%{opacity:0;transform:scale(1.7)}30.4%,95.0%{opacity:1;transform:scale(1)}97.9%,100.0%{opacity:0;transform:scale(1)}}
+@keyframes w2{0.0%,31.4%{opacity:0}32.3%,39.3%{opacity:1}40.1%,100.0%{opacity:0}}
+@keyframes l2{0.0%,31.4%{opacity:0;transform:translateY(-28px)}32.0%{opacity:1;transform:translateY(-28px)}38.7%{opacity:1;transform:translateY(106px)}39.3%,100.0%{opacity:0;transform:translateY(106px)}}
+@keyframes v2{0.0%,39.3%{opacity:0;transform:scale(1.7)}41.1%,95.0%{opacity:1;transform:scale(1)}97.9%,100.0%{opacity:0;transform:scale(1)}}
+@keyframes w3{0.0%,42.1%{opacity:0}43.0%,50.0%{opacity:1}50.9%,100.0%{opacity:0}}
+@keyframes l3{0.0%,42.1%{opacity:0;transform:translateY(-28px)}42.7%{opacity:1;transform:translateY(-28px)}49.4%{opacity:1;transform:translateY(106px)}50.0%,100.0%{opacity:0;transform:translateY(106px)}}
+@keyframes v3{0.0%,50.0%{opacity:0;transform:scale(1.7)}51.8%,95.0%{opacity:1;transform:scale(1)}97.9%,100.0%{opacity:0;transform:scale(1)}}
+@keyframes sm{0.0%,50.0%{opacity:0}51.4%,95.0%{opacity:1}97.9%,100.0%{opacity:0}}
+@keyframes w4{0.0%,52.9%{opacity:0}53.7%,60.7%{opacity:1}61.6%,100.0%{opacity:0}}
+@keyframes l4{0.0%,52.9%{opacity:0;transform:translateY(-28px)}53.4%{opacity:1;transform:translateY(-28px)}60.1%{opacity:1;transform:translateY(106px)}60.7%,100.0%{opacity:0;transform:translateY(106px)}}
+@keyframes v4{0.0%,60.7%{opacity:0;transform:scale(1.7)}62.5%,95.0%{opacity:1;transform:scale(1)}97.9%,100.0%{opacity:0;transform:scale(1)}}
+@keyframes st0{0.0%,0.7%{opacity:0}1.6%,9.3%{opacity:1}10.1%,100.0%{opacity:0}}
+@keyframes c0{0.0%,10.0%{opacity:0}10.9%,17.1%{opacity:1}18.0%,100.0%{opacity:0}}
+@keyframes r0{0.0%,17.9%{opacity:0}18.7%,20.0%{opacity:1}20.9%,100.0%{opacity:0}}
+@keyframes c1{0.0%,20.7%{opacity:0}21.6%,27.9%{opacity:1}28.7%,100.0%{opacity:0}}
+@keyframes r1{0.0%,28.6%{opacity:0}29.4%,30.7%{opacity:1}31.6%,100.0%{opacity:0}}
+@keyframes c2{0.0%,31.4%{opacity:0}32.3%,38.6%{opacity:1}39.4%,100.0%{opacity:0}}
+@keyframes r2{0.0%,39.3%{opacity:0}40.1%,41.4%{opacity:1}42.3%,100.0%{opacity:0}}
+@keyframes c3{0.0%,42.1%{opacity:0}43.0%,49.3%{opacity:1}50.1%,100.0%{opacity:0}}
+@keyframes r3{0.0%,50.0%{opacity:0}50.9%,52.1%{opacity:1}53.0%,100.0%{opacity:0}}
+@keyframes c4{0.0%,52.9%{opacity:0}53.7%,60.0%{opacity:1}60.9%,100.0%{opacity:0}}
+@keyframes r4{0.0%,60.7%{opacity:0}61.6%,62.9%{opacity:1}63.7%,100.0%{opacity:0}}
+@keyframes fin{0.0%,63.6%{opacity:0}64.4%,95.0%{opacity:1}95.9%,100.0%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.a,.c{animation:none}.r text{fill:#1f9d55;opacity:.4}}
 </style>
-<clipPath id="f"><rect width="1200" height="360" rx="18"/></clipPath><g clip-path="url(#f)"><rect width="1200" height="360" fill="#06110b"/><g class="r" opacity=".95">
-<g class="l">
-<text x="21" y="34" opacity="0.06" style="animation-delay:-9.0s">イ</text>
-<text x="21" y="54" opacity="0.12" style="animation-delay:-8.8s">ル</text>
-<text x="21" y="74" opacity="0.19" style="animation-delay:-8.6s">デ</text>
-<text x="21" y="94" opacity="0.25" style="animation-delay:-8.4s">ィ</text>
-<text x="21" y="114" opacity="0.31" style="animation-delay:-8.2s">ズ</text>
-<text x="21" y="154" opacity="0.44" style="animation-delay:-7.8s">レ</text>
-<text x="21" y="174" opacity="0.50" style="animation-delay:-7.6s">ジ</text>
-<text x="21" y="194" opacity="0.56" style="animation-delay:-7.4s">ェ</text>
-<text x="21" y="214" opacity="0.62" style="animation-delay:-7.2s">ッ</text>
-<text x="21" y="234" opacity="0.69" style="animation-delay:-7.0s">プ</text>
-<text x="21" y="274" opacity="0.81" style="animation-delay:-6.6s">1</text>
-<text x="21" y="294" opacity="0.88" style="animation-delay:-6.4s">4</text>
-<text x="21" y="314" opacity="0.94" style="animation-delay:-6.2s">5</text>
-<text x="21" y="334" opacity="1.00" class="h" style="animation-delay:-6.0s">3</text>
+<defs><clipPath id="f"><rect width="1200" height="420" rx="18"/></clipPath>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-300" y2="0"><stop offset="0" stop-color="#1f9d55" stop-opacity="0"/><stop offset=".55" stop-color="#1f9d55" stop-opacity=".55"/><stop offset=".92" stop-color="#3ddc84"/><stop offset=".95" stop-color="#d6ffe4"/><stop offset="1" stop-color="#d6ffe4"/><stop offset="1" stop-color="#d6ffe4" stop-opacity="0"/></linearGradient>
+<linearGradient id="g0" href="#g" y1="-520"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 960" dur="8.0s" begin="-0.0s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g1" href="#g" y1="-265"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 705" dur="7.4s" begin="-6.3s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g2" href="#g" y1="-160"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 600" dur="6.2s" begin="-2.4s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g3" href="#g" y1="-301"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 741" dur="7.3s" begin="-3.8s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g4" href="#g" y1="-157"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 597" dur="3.8s" begin="-2.9s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g5" href="#g" y1="-200"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 640" dur="7.0s" begin="-1.9s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g6" href="#g" y1="-264"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 704" dur="5.8s" begin="-5.7s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g7" href="#g" y1="-175"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 615" dur="3.7s" begin="-0.5s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g8" href="#g" y1="-266"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 706" dur="4.1s" begin="-2.4s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g9" href="#g" y1="-273"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 713" dur="6.2s" begin="-2.6s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g10" href="#g" y1="-208"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 648" dur="5.7s" begin="-3.7s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g11" href="#g" y1="-296"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 736" dur="7.9s" begin="-0.7s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g12" href="#g" y1="-312"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 752" dur="3.8s" begin="-0.3s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g13" href="#g" y1="-169"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 609" dur="7.4s" begin="-3.1s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g14" href="#g" y1="-234"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 674" dur="5.2s" begin="-3.9s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g15" href="#g" y1="-307"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 747" dur="6.5s" begin="-3.1s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g16" href="#g" y1="-200"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 640" dur="6.4s" begin="-5.1s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g17" href="#g" y1="-270"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 710" dur="4.7s" begin="-1.0s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g18" href="#g" y1="-296"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 736" dur="5.1s" begin="-3.3s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g19" href="#g" y1="-313"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 753" dur="7.1s" begin="-6.8s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g20" href="#g" y1="-283"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 723" dur="5.8s" begin="-5.7s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g21" href="#g" y1="-237"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 677" dur="5.6s" begin="-3.6s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g22" href="#g" y1="-159"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 599" dur="5.5s" begin="-3.0s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g23" href="#g" y1="-262"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 702" dur="7.8s" begin="-3.8s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g24" href="#g" y1="-306"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 746" dur="4.4s" begin="-3.8s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g25" href="#g" y1="-294"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 734" dur="4.0s" begin="-0.4s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g26" href="#g" y1="-308"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 748" dur="3.6s" begin="-0.9s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g27" href="#g" y1="-181"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 621" dur="7.3s" begin="-4.6s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g28" href="#g" y1="-205"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 645" dur="7.3s" begin="-4.5s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g29" href="#g" y1="-249"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 689" dur="3.9s" begin="-3.3s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g30" href="#g" y1="-237"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 677" dur="5.8s" begin="-4.0s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g31" href="#g" y1="-222"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 662" dur="7.7s" begin="-0.7s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g32" href="#g" y1="-329"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 769" dur="3.7s" begin="-0.7s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g33" href="#g" y1="-198"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 638" dur="5.8s" begin="-5.7s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g34" href="#g" y1="-197"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 637" dur="3.8s" begin="-1.3s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g35" href="#g" y1="-249"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 689" dur="5.8s" begin="-2.9s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g36" href="#g" y1="-315"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 755" dur="5.2s" begin="-0.5s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g37" href="#g" y1="-248"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 688" dur="7.7s" begin="-1.2s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g38" href="#g" y1="-317"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 757" dur="4.7s" begin="-4.4s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g39" href="#g" y1="-162"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 602" dur="6.1s" begin="-4.4s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g40" href="#g" y1="-162"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 602" dur="6.3s" begin="-2.9s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g41" href="#g" y1="-285"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 725" dur="7.2s" begin="-1.0s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g42" href="#g" y1="-198"><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 638" dur="6.3s" begin="-4.8s" repeatCount="indefinite"/></linearGradient>
+</defs>
+<g clip-path="url(#f)"><rect width="1200" height="420" fill="#06110b"/>
+<g class="r">
+<text x="21" fill="url(#g0)"><tspan x="21" y="34">イ</tspan><tspan x="21" y="56">ル</tspan><tspan x="21" y="78">デ</tspan><tspan x="21" y="100">ィ</tspan><tspan x="21" y="122">ズ</tspan><tspan x="21" y="166">レ</tspan><tspan x="21" y="188">ジ</tspan><tspan x="21" y="210">ェ</tspan><tspan x="21" y="232">ッ</tspan><tspan x="21" y="254">プ</tspan><tspan x="21" y="298">1</tspan><tspan x="21" y="320">4</tspan><tspan x="21" y="342">5</tspan><tspan x="21" y="364">3</tspan></text>
+<text x="49" fill="url(#g1)"><tspan x="49" y="34">マ</tspan><tspan x="49" y="56">ホ</tspan><tspan x="49" y="78">メ</tspan><tspan x="49" y="100">レ</tspan><tspan x="49" y="122">ス</tspan><tspan x="49" y="144">シ</tspan><tspan x="49" y="166">メ</tspan><tspan x="49" y="188">ミ</tspan><tspan x="49" y="210">1</tspan><tspan x="49" y="232">0</tspan><tspan x="49" y="254">シ</tspan><tspan x="49" y="276">キ</tspan><tspan x="49" y="298">ホ</tspan><tspan x="49" y="320">ト</tspan><tspan x="49" y="342">コ</tspan><tspan x="49" y="364">カ</tspan><tspan x="49" y="386">ラ</tspan><tspan x="49" y="408">5</tspan><tspan x="49" y="430">1</tspan></text>
+<text x="77" fill="url(#g2)"><tspan x="77" y="34">ホ</tspan><tspan x="77" y="56">2</tspan><tspan x="77" y="78">8</tspan><tspan x="77" y="100">0</tspan><tspan x="77" y="122">2</tspan><tspan x="77" y="144">サ</tspan><tspan x="77" y="166">0</tspan><tspan x="77" y="188">ア</tspan><tspan x="77" y="210">モ</tspan><tspan x="77" y="232">オ</tspan><tspan x="77" y="254">エ</tspan><tspan x="77" y="276">ウ</tspan><tspan x="77" y="298">ス</tspan><tspan x="77" y="320">タ</tspan><tspan x="77" y="342">ロ</tspan><tspan x="77" y="364">イ</tspan><tspan x="77" y="386">マ</tspan><tspan x="77" y="408">ナ</tspan><tspan x="77" y="430">ホ</tspan></text>
+<text x="105" fill="url(#g3)"><tspan x="105" y="34">1</tspan><tspan x="105" y="56">テ</tspan><tspan x="105" y="78">ム</tspan><tspan x="105" y="100">ア</tspan><tspan x="105" y="122">3</tspan><tspan x="105" y="144">カ</tspan><tspan x="105" y="166">マ</tspan><tspan x="105" y="188">2</tspan><tspan x="105" y="210">ツ</tspan><tspan x="105" y="232">フ</tspan><tspan x="105" y="254">リ</tspan><tspan x="105" y="276">カ</tspan><tspan x="105" y="298">6</tspan><tspan x="105" y="320">チ</tspan><tspan x="105" y="342">ナ</tspan><tspan x="105" y="364">9</tspan><tspan x="105" y="386">ソ</tspan><tspan x="105" y="408">メ</tspan><tspan x="105" y="430">テ</tspan></text>
+<text x="133" fill="url(#g4)"><tspan x="133" y="34">ヒ</tspan><tspan x="133" y="56">キ</tspan><tspan x="133" y="78">テ</tspan><tspan x="133" y="100">ハ</tspan><tspan x="133" y="122">オ</tspan><tspan x="133" y="144">イ</tspan><tspan x="133" y="166">4</tspan><tspan x="133" y="188">ア</tspan><tspan x="133" y="210">セ</tspan><tspan x="133" y="232">セ</tspan><tspan x="133" y="254">エ</tspan><tspan x="133" y="276">ミ</tspan><tspan x="133" y="298">ハ</tspan><tspan x="133" y="320">6</tspan><tspan x="133" y="342">ヒ</tspan><tspan x="133" y="364">フ</tspan><tspan x="133" y="386">オ</tspan><tspan x="133" y="408">ル</tspan><tspan x="133" y="430">1</tspan></text>
+<text x="161" fill="url(#g5)"><tspan x="161" y="34">カ</tspan><tspan x="161" y="56">ト</tspan><tspan x="161" y="78">ニ</tspan><tspan x="161" y="100">ア</tspan><tspan x="161" y="122">フ</tspan><tspan x="161" y="144">9</tspan><tspan x="161" y="166">ク</tspan><tspan x="161" y="188">ケ</tspan><tspan x="161" y="210">タ</tspan><tspan x="161" y="232">6</tspan><tspan x="161" y="254">キ</tspan><tspan x="161" y="276">ア</tspan><tspan x="161" y="298">エ</tspan><tspan x="161" y="320">マ</tspan><tspan x="161" y="342">ム</tspan><tspan x="161" y="364">シ</tspan><tspan x="161" y="386">4</tspan><tspan x="161" y="408">リ</tspan><tspan x="161" y="430">ス</tspan></text>
+<text x="189" fill="url(#g6)"><tspan x="189" y="34">ケ</tspan><tspan x="189" y="56">フ</tspan><tspan x="189" y="78">2</tspan><tspan x="189" y="100">ハ</tspan><tspan x="189" y="122">ク</tspan><tspan x="189" y="144">ヒ</tspan><tspan x="189" y="166">フ</tspan><tspan x="189" y="188">セ</tspan><tspan x="189" y="210">ア</tspan><tspan x="189" y="232">ツ</tspan><tspan x="189" y="254">レ</tspan><tspan x="189" y="276">ト</tspan><tspan x="189" y="298">イ</tspan><tspan x="189" y="320">セ</tspan><tspan x="189" y="342">シ</tspan><tspan x="189" y="364">ヒ</tspan><tspan x="189" y="386">ロ</tspan><tspan x="189" y="408">2</tspan><tspan x="189" y="430">ル</tspan></text>
+<text x="217" fill="url(#g7)"><tspan x="217" y="34">ホ</tspan><tspan x="217" y="56">チ</tspan><tspan x="217" y="78">ア</tspan><tspan x="217" y="100">0</tspan><tspan x="217" y="122">ニ</tspan><tspan x="217" y="144">テ</tspan><tspan x="217" y="166">ハ</tspan><tspan x="217" y="188">オ</tspan><tspan x="217" y="210">オ</tspan><tspan x="217" y="232">カ</tspan><tspan x="217" y="254">セ</tspan><tspan x="217" y="276">レ</tspan><tspan x="217" y="298">1</tspan><tspan x="217" y="320">タ</tspan><tspan x="217" y="342">ア</tspan><tspan x="217" y="364">ロ</tspan><tspan x="217" y="386">ネ</tspan><tspan x="217" y="408">ネ</tspan><tspan x="217" y="430">0</tspan></text>
+<text x="245" fill="url(#g8)"><tspan x="245" y="34">ル</tspan><tspan x="245" y="56">ケ</tspan><tspan x="245" y="78">ハ</tspan><tspan x="245" y="100">シ</tspan><tspan x="245" y="122">1</tspan><tspan x="245" y="144">コ</tspan><tspan x="245" y="166">ト</tspan><tspan x="245" y="188">ソ</tspan><tspan x="245" y="210">0</tspan><tspan x="245" y="232">タ</tspan><tspan x="245" y="254">7</tspan><tspan x="245" y="276">ス</tspan><tspan x="245" y="298">サ</tspan><tspan x="245" y="320">8</tspan><tspan x="245" y="342">1</tspan><tspan x="245" y="364">リ</tspan><tspan x="245" y="386">ス</tspan><tspan x="245" y="408">4</tspan><tspan x="245" y="430">ハ</tspan></text>
+<text x="273" fill="url(#g9)"><tspan x="273" y="34">キ</tspan><tspan x="273" y="56">キ</tspan><tspan x="273" y="78">ウ</tspan><tspan x="273" y="100">メ</tspan><tspan x="273" y="122">チ</tspan><tspan x="273" y="144">タ</tspan><tspan x="273" y="166">8</tspan><tspan x="273" y="188">6</tspan><tspan x="273" y="210">ヒ</tspan><tspan x="273" y="232">チ</tspan><tspan x="273" y="254">フ</tspan><tspan x="273" y="276">ロ</tspan><tspan x="273" y="298">ム</tspan><tspan x="273" y="320">テ</tspan><tspan x="273" y="342">モ</tspan><tspan x="273" y="364">シ</tspan><tspan x="273" y="386">7</tspan><tspan x="273" y="408">オ</tspan><tspan x="273" y="430">ケ</tspan></text>
+<text x="301" fill="url(#g10)"><tspan x="301" y="34">0</tspan><tspan x="301" y="56">0</tspan><tspan x="301" y="78">オ</tspan><tspan x="301" y="100">ツ</tspan><tspan x="301" y="122">セ</tspan><tspan x="301" y="144">セ</tspan><tspan x="301" y="166">8</tspan><tspan x="301" y="188">イ</tspan><tspan x="301" y="210">オ</tspan><tspan x="301" y="232">ツ</tspan><tspan x="301" y="254">フ</tspan><tspan x="301" y="276">ホ</tspan><tspan x="301" y="298">タ</tspan><tspan x="301" y="320">エ</tspan><tspan x="301" y="342">ウ</tspan><tspan x="301" y="364">シ</tspan><tspan x="301" y="386">テ</tspan><tspan x="301" y="408">ネ</tspan><tspan x="301" y="430">モ</tspan></text>
+<text x="329" fill="url(#g11)"><tspan x="329" y="34">ケ</tspan><tspan x="329" y="56">ホ</tspan><tspan x="329" y="78">ニ</tspan><tspan x="329" y="100">3</tspan><tspan x="329" y="122">7</tspan><tspan x="329" y="144">5</tspan><tspan x="329" y="166">モ</tspan><tspan x="329" y="188">レ</tspan><tspan x="329" y="210">ケ</tspan><tspan x="329" y="232">レ</tspan><tspan x="329" y="254">ウ</tspan><tspan x="329" y="276">イ</tspan><tspan x="329" y="298">ミ</tspan><tspan x="329" y="320">ヌ</tspan><tspan x="329" y="342">5</tspan><tspan x="329" y="364">ト</tspan><tspan x="329" y="386">ウ</tspan><tspan x="329" y="408">イ</tspan><tspan x="329" y="430">ロ</tspan></text>
+<text x="357" fill="url(#g12)"><tspan x="357" y="34">ト</tspan><tspan x="357" y="56">ナ</tspan><tspan x="357" y="78">ケ</tspan><tspan x="357" y="100">オ</tspan><tspan x="357" y="122">オ</tspan><tspan x="357" y="144">ホ</tspan><tspan x="357" y="166">ラ</tspan><tspan x="357" y="188">ネ</tspan><tspan x="357" y="210">8</tspan><tspan x="357" y="232">ウ</tspan><tspan x="357" y="254">8</tspan><tspan x="357" y="276">8</tspan><tspan x="357" y="298">6</tspan><tspan x="357" y="320">ケ</tspan><tspan x="357" y="342">ニ</tspan><tspan x="357" y="364">ヌ</tspan><tspan x="357" y="386">カ</tspan><tspan x="357" y="408">4</tspan><tspan x="357" y="430">ミ</tspan></text>
+<text x="385" fill="url(#g13)"><tspan x="385" y="34">イ</tspan><tspan x="385" y="56">ム</tspan><tspan x="385" y="78">ル</tspan><tspan x="385" y="100">ア</tspan><tspan x="385" y="122">0</tspan><tspan x="385" y="144">3</tspan><tspan x="385" y="166">ハ</tspan><tspan x="385" y="188">ハ</tspan><tspan x="385" y="210">レ</tspan><tspan x="385" y="232">ア</tspan><tspan x="385" y="254">ロ</tspan><tspan x="385" y="276">オ</tspan><tspan x="385" y="298">カ</tspan><tspan x="385" y="320">カ</tspan><tspan x="385" y="342">1</tspan><tspan x="385" y="364">ク</tspan><tspan x="385" y="386">チ</tspan><tspan x="385" y="408">フ</tspan><tspan x="385" y="430">7</tspan></text>
+<text x="413" fill="url(#g14)"><tspan x="413" y="34">レ</tspan><tspan x="413" y="56">マ</tspan><tspan x="413" y="78">ホ</tspan><tspan x="413" y="100">マ</tspan><tspan x="413" y="122">ラ</tspan><tspan x="413" y="144">カ</tspan><tspan x="413" y="166">モ</tspan><tspan x="413" y="188">9</tspan><tspan x="413" y="210">メ</tspan><tspan x="413" y="232">イ</tspan><tspan x="413" y="254">ト</tspan><tspan x="413" y="276">ロ</tspan><tspan x="413" y="298">カ</tspan><tspan x="413" y="320">ミ</tspan><tspan x="413" y="342">イ</tspan><tspan x="413" y="364">ソ</tspan><tspan x="413" y="386">5</tspan><tspan x="413" y="408">ク</tspan><tspan x="413" y="430">ム</tspan></text>
+<text x="441" fill="url(#g15)"><tspan x="441" y="34">ア</tspan><tspan x="441" y="56">ネ</tspan><tspan x="441" y="78">ト</tspan><tspan x="441" y="100">コ</tspan><tspan x="441" y="122">4</tspan><tspan x="441" y="144">0</tspan><tspan x="441" y="166">ス</tspan><tspan x="441" y="188">モ</tspan><tspan x="441" y="210">サ</tspan><tspan x="441" y="232">9</tspan><tspan x="441" y="254">ニ</tspan><tspan x="441" y="276">3</tspan><tspan x="441" y="298">ホ</tspan><tspan x="441" y="320">ム</tspan><tspan x="441" y="342">タ</tspan><tspan x="441" y="364">ナ</tspan><tspan x="441" y="386">ヒ</tspan><tspan x="441" y="408">3</tspan><tspan x="441" y="430">チ</tspan></text>
+<text x="469" fill="url(#g16)"><tspan x="469" y="34">9</tspan><tspan x="469" y="56">ス</tspan><tspan x="469" y="78">セ</tspan><tspan x="469" y="100">ハ</tspan><tspan x="469" y="122">ソ</tspan><tspan x="469" y="144">レ</tspan><tspan x="469" y="166">ナ</tspan><tspan x="469" y="188">セ</tspan><tspan x="469" y="210">ケ</tspan><tspan x="469" y="232">ケ</tspan><tspan x="469" y="254">ム</tspan><tspan x="469" y="276">ヌ</tspan><tspan x="469" y="298">ウ</tspan><tspan x="469" y="320">6</tspan><tspan x="469" y="342">オ</tspan><tspan x="469" y="364">ツ</tspan><tspan x="469" y="386">サ</tspan><tspan x="469" y="408">ク</tspan><tspan x="469" y="430">ホ</tspan></text>
+<text x="497" fill="url(#g17)"><tspan x="497" y="34">フ</tspan><tspan x="497" y="56">ハ</tspan><tspan x="497" y="78">1</tspan><tspan x="497" y="100">モ</tspan><tspan x="497" y="122">ム</tspan><tspan x="497" y="144">4</tspan><tspan x="497" y="166">ナ</tspan><tspan x="497" y="188">6</tspan><tspan x="497" y="210">0</tspan><tspan x="497" y="232">ホ</tspan><tspan x="497" y="254">ナ</tspan><tspan x="497" y="276">オ</tspan><tspan x="497" y="298">ウ</tspan><tspan x="497" y="320">ツ</tspan><tspan x="497" y="342">ロ</tspan><tspan x="497" y="364">ウ</tspan><tspan x="497" y="386">4</tspan><tspan x="497" y="408">6</tspan><tspan x="497" y="430">ツ</tspan></text>
+<text x="525" fill="url(#g18)"><tspan x="525" y="34">ル</tspan><tspan x="525" y="56">イ</tspan><tspan x="525" y="78">2</tspan><tspan x="525" y="100">ケ</tspan><tspan x="525" y="122">ヒ</tspan><tspan x="525" y="144">マ</tspan><tspan x="525" y="166">ス</tspan><tspan x="525" y="188">イ</tspan><tspan x="525" y="210">ツ</tspan><tspan x="525" y="232">タ</tspan><tspan x="525" y="254">コ</tspan><tspan x="525" y="276">エ</tspan><tspan x="525" y="298">1</tspan><tspan x="525" y="320">ク</tspan><tspan x="525" y="342">ホ</tspan><tspan x="525" y="364">キ</tspan><tspan x="525" y="386">1</tspan><tspan x="525" y="408">ラ</tspan><tspan x="525" y="430">2</tspan></text>
+<text x="553" fill="url(#g19)"><tspan x="553" y="34">4</tspan><tspan x="553" y="56">ス</tspan><tspan x="553" y="78">ス</tspan><tspan x="553" y="100">ミ</tspan><tspan x="553" y="122">チ</tspan><tspan x="553" y="144">シ</tspan><tspan x="553" y="166">6</tspan><tspan x="553" y="188">ア</tspan><tspan x="553" y="210">9</tspan><tspan x="553" y="232">ミ</tspan><tspan x="553" y="254">ラ</tspan><tspan x="553" y="276">6</tspan><tspan x="553" y="298">ウ</tspan><tspan x="553" y="320">シ</tspan><tspan x="553" y="342">ソ</tspan><tspan x="553" y="364">ツ</tspan><tspan x="553" y="386">ヌ</tspan><tspan x="553" y="408">ラ</tspan><tspan x="553" y="430">5</tspan></text>
+<text x="581" fill="url(#g20)"><tspan x="581" y="34">サ</tspan><tspan x="581" y="56">ヒ</tspan><tspan x="581" y="78">5</tspan><tspan x="581" y="100">ソ</tspan><tspan x="581" y="122">カ</tspan><tspan x="581" y="144">フ</tspan><tspan x="581" y="166">7</tspan><tspan x="581" y="188">ハ</tspan><tspan x="581" y="210">ケ</tspan><tspan x="581" y="232">ホ</tspan><tspan x="581" y="254">マ</tspan><tspan x="581" y="276">ス</tspan><tspan x="581" y="298">1</tspan><tspan x="581" y="320">ア</tspan><tspan x="581" y="342">ハ</tspan><tspan x="581" y="364">リ</tspan><tspan x="581" y="386">ル</tspan><tspan x="581" y="408">2</tspan><tspan x="581" y="430">メ</tspan></text>
+<text x="609" fill="url(#g21)"><tspan x="609" y="34">セ</tspan><tspan x="609" y="56">キ</tspan><tspan x="609" y="78">7</tspan><tspan x="609" y="100">2</tspan><tspan x="609" y="122">6</tspan><tspan x="609" y="144">ク</tspan><tspan x="609" y="166">セ</tspan><tspan x="609" y="188">タ</tspan><tspan x="609" y="210">ハ</tspan><tspan x="609" y="232">カ</tspan><tspan x="609" y="254">ト</tspan><tspan x="609" y="276">ラ</tspan><tspan x="609" y="298">ナ</tspan><tspan x="609" y="320">チ</tspan><tspan x="609" y="342">6</tspan><tspan x="609" y="364">イ</tspan><tspan x="609" y="386">ヌ</tspan><tspan x="609" y="408">メ</tspan><tspan x="609" y="430">カ</tspan></text>
+<text x="637" fill="url(#g22)"><tspan x="637" y="34">ツ</tspan><tspan x="637" y="56">ム</tspan><tspan x="637" y="78">イ</tspan><tspan x="637" y="100">セ</tspan><tspan x="637" y="122">オ</tspan><tspan x="637" y="144">ヘ</tspan><tspan x="637" y="166">ウ</tspan><tspan x="637" y="188">シ</tspan><tspan x="637" y="210">ラ</tspan><tspan x="637" y="232">ニ</tspan><tspan x="637" y="254">4</tspan><tspan x="637" y="276">ケ</tspan><tspan x="637" y="298">ミ</tspan><tspan x="637" y="320">コ</tspan><tspan x="637" y="342">モ</tspan><tspan x="637" y="364">7</tspan><tspan x="637" y="386">モ</tspan><tspan x="637" y="408">4</tspan><tspan x="637" y="430">5</tspan></text>
+<text x="665" fill="url(#g23)"><tspan x="665" y="34">5</tspan><tspan x="665" y="56">カ</tspan><tspan x="665" y="78">9</tspan><tspan x="665" y="100">ソ</tspan><tspan x="665" y="122">ホ</tspan><tspan x="665" y="144">モ</tspan><tspan x="665" y="166">リ</tspan><tspan x="665" y="188">テ</tspan><tspan x="665" y="210">7</tspan><tspan x="665" y="232">リ</tspan><tspan x="665" y="254">1</tspan><tspan x="665" y="276">サ</tspan><tspan x="665" y="298">モ</tspan><tspan x="665" y="320">メ</tspan><tspan x="665" y="342">リ</tspan><tspan x="665" y="364">チ</tspan><tspan x="665" y="386">ト</tspan><tspan x="665" y="408">3</tspan><tspan x="665" y="430">ハ</tspan></text>
+<text x="693" fill="url(#g24)"><tspan x="693" y="34">ラ</tspan><tspan x="693" y="56">モ</tspan><tspan x="693" y="78">ツ</tspan><tspan x="693" y="100">ル</tspan><tspan x="693" y="122">ム</tspan><tspan x="693" y="144">ス</tspan><tspan x="693" y="166">フ</tspan><tspan x="693" y="188">ラ</tspan><tspan x="693" y="210">ク</tspan><tspan x="693" y="232">メ</tspan><tspan x="693" y="254">ア</tspan><tspan x="693" y="276">ロ</tspan><tspan x="693" y="298">ハ</tspan><tspan x="693" y="320">イ</tspan><tspan x="693" y="342">ラ</tspan><tspan x="693" y="364">ウ</tspan><tspan x="693" y="386">モ</tspan><tspan x="693" y="408">ヒ</tspan><tspan x="693" y="430">ラ</tspan></text>
+<text x="721" fill="url(#g25)"><tspan x="721" y="34">サ</tspan><tspan x="721" y="56">オ</tspan><tspan x="721" y="78">ラ</tspan><tspan x="721" y="100">マ</tspan><tspan x="721" y="122">フ</tspan><tspan x="721" y="144">ヒ</tspan><tspan x="721" y="166">ツ</tspan><tspan x="721" y="188">タ</tspan><tspan x="721" y="210">ミ</tspan><tspan x="721" y="232">ム</tspan><tspan x="721" y="254">ケ</tspan><tspan x="721" y="276">ニ</tspan><tspan x="721" y="298">ヘ</tspan><tspan x="721" y="320">ミ</tspan><tspan x="721" y="342">モ</tspan><tspan x="721" y="364">ナ</tspan><tspan x="721" y="386">キ</tspan><tspan x="721" y="408">ス</tspan><tspan x="721" y="430">フ</tspan></text>
+<text x="749" fill="url(#g26)"><tspan x="749" y="34">5</tspan><tspan x="749" y="56">イ</tspan><tspan x="749" y="78">ウ</tspan><tspan x="749" y="100">ス</tspan><tspan x="749" y="122">コ</tspan><tspan x="749" y="144">ソ</tspan><tspan x="749" y="166">ア</tspan><tspan x="749" y="188">4</tspan><tspan x="749" y="210">テ</tspan><tspan x="749" y="232">ナ</tspan><tspan x="749" y="254">7</tspan><tspan x="749" y="276">ヌ</tspan><tspan x="749" y="298">タ</tspan><tspan x="749" y="320">0</tspan><tspan x="749" y="342">ム</tspan><tspan x="749" y="364">キ</tspan><tspan x="749" y="386">ム</tspan><tspan x="749" y="408">7</tspan><tspan x="749" y="430">レ</tspan></text>
+<text x="777" fill="url(#g27)"><tspan x="777" y="34">6</tspan><tspan x="777" y="56">ス</tspan><tspan x="777" y="78">5</tspan><tspan x="777" y="100">モ</tspan><tspan x="777" y="122">ヘ</tspan><tspan x="777" y="144">イ</tspan><tspan x="777" y="166">ハ</tspan><tspan x="777" y="188">1</tspan><tspan x="777" y="210">フ</tspan><tspan x="777" y="232">モ</tspan><tspan x="777" y="254">0</tspan><tspan x="777" y="276">サ</tspan><tspan x="777" y="298">ラ</tspan><tspan x="777" y="320">セ</tspan><tspan x="777" y="342">1</tspan><tspan x="777" y="364">ラ</tspan><tspan x="777" y="386">1</tspan><tspan x="777" y="408">セ</tspan><tspan x="777" y="430">モ</tspan></text>
+<text x="805" fill="url(#g28)"><tspan x="805" y="34">ケ</tspan><tspan x="805" y="56">ソ</tspan><tspan x="805" y="78">8</tspan><tspan x="805" y="100">1</tspan><tspan x="805" y="122">ヌ</tspan><tspan x="805" y="144">シ</tspan><tspan x="805" y="166">ナ</tspan><tspan x="805" y="188">ロ</tspan><tspan x="805" y="210">ナ</tspan><tspan x="805" y="232">ス</tspan><tspan x="805" y="254">セ</tspan><tspan x="805" y="276">ス</tspan><tspan x="805" y="298">キ</tspan><tspan x="805" y="320">ケ</tspan><tspan x="805" y="342">タ</tspan><tspan x="805" y="364">ケ</tspan><tspan x="805" y="386">7</tspan><tspan x="805" y="408">カ</tspan><tspan x="805" y="430">チ</tspan></text>
+<text x="833" fill="url(#g29)"><tspan x="833" y="34">フ</tspan><tspan x="833" y="56">ラ</tspan><tspan x="833" y="78">6</tspan><tspan x="833" y="100">ケ</tspan><tspan x="833" y="122">ス</tspan><tspan x="833" y="144">ヒ</tspan><tspan x="833" y="166">1</tspan><tspan x="833" y="188">4</tspan><tspan x="833" y="210">イ</tspan><tspan x="833" y="232">キ</tspan><tspan x="833" y="254">ス</tspan><tspan x="833" y="276">ル</tspan><tspan x="833" y="298">4</tspan><tspan x="833" y="320">ヌ</tspan><tspan x="833" y="342">ネ</tspan><tspan x="833" y="364">ク</tspan><tspan x="833" y="386">6</tspan><tspan x="833" y="408">メ</tspan><tspan x="833" y="430">1</tspan></text>
+<text x="861" fill="url(#g30)"><tspan x="861" y="34">ス</tspan><tspan x="861" y="56">オ</tspan><tspan x="861" y="78">ミ</tspan><tspan x="861" y="100">キ</tspan><tspan x="861" y="122">イ</tspan><tspan x="861" y="144">ウ</tspan><tspan x="861" y="166">9</tspan><tspan x="861" y="188">リ</tspan><tspan x="861" y="210">0</tspan><tspan x="861" y="232">メ</tspan><tspan x="861" y="254">ル</tspan><tspan x="861" y="276">ミ</tspan><tspan x="861" y="298">コ</tspan><tspan x="861" y="320">ス</tspan><tspan x="861" y="342">シ</tspan><tspan x="861" y="364">ク</tspan><tspan x="861" y="386">セ</tspan><tspan x="861" y="408">シ</tspan><tspan x="861" y="430">サ</tspan></text>
+<text x="889" fill="url(#g31)"><tspan x="889" y="34">エ</tspan><tspan x="889" y="56">ケ</tspan><tspan x="889" y="78">4</tspan><tspan x="889" y="100">マ</tspan><tspan x="889" y="122">オ</tspan><tspan x="889" y="144">9</tspan><tspan x="889" y="166">キ</tspan><tspan x="889" y="188">ナ</tspan><tspan x="889" y="210">ヒ</tspan><tspan x="889" y="232">マ</tspan><tspan x="889" y="254">ヘ</tspan><tspan x="889" y="276">メ</tspan><tspan x="889" y="298">ヌ</tspan><tspan x="889" y="320">ヘ</tspan><tspan x="889" y="342">セ</tspan><tspan x="889" y="364">ロ</tspan><tspan x="889" y="386">ネ</tspan><tspan x="889" y="408">ア</tspan><tspan x="889" y="430">1</tspan></text>
+<text x="917" fill="url(#g32)"><tspan x="917" y="34">フ</tspan><tspan x="917" y="56">マ</tspan><tspan x="917" y="78">ネ</tspan><tspan x="917" y="100">8</tspan><tspan x="917" y="122">ネ</tspan><tspan x="917" y="144">ヒ</tspan><tspan x="917" y="166">ス</tspan><tspan x="917" y="188">ロ</tspan><tspan x="917" y="210">サ</tspan><tspan x="917" y="232">キ</tspan><tspan x="917" y="254">メ</tspan><tspan x="917" y="276">ア</tspan><tspan x="917" y="298">ナ</tspan><tspan x="917" y="320">カ</tspan><tspan x="917" y="342">6</tspan><tspan x="917" y="364">1</tspan><tspan x="917" y="386">ヒ</tspan><tspan x="917" y="408">ル</tspan><tspan x="917" y="430">ロ</tspan></text>
+<text x="945" fill="url(#g33)"><tspan x="945" y="34">9</tspan><tspan x="945" y="56">チ</tspan><tspan x="945" y="78">ツ</tspan><tspan x="945" y="100">ク</tspan><tspan x="945" y="122">8</tspan><tspan x="945" y="144">8</tspan><tspan x="945" y="166">サ</tspan><tspan x="945" y="188">ヒ</tspan><tspan x="945" y="210">ケ</tspan><tspan x="945" y="232">ニ</tspan><tspan x="945" y="254">ラ</tspan><tspan x="945" y="276">5</tspan><tspan x="945" y="298">ネ</tspan><tspan x="945" y="320">ヘ</tspan><tspan x="945" y="342">9</tspan><tspan x="945" y="364">シ</tspan><tspan x="945" y="386">ヒ</tspan><tspan x="945" y="408">セ</tspan><tspan x="945" y="430">7</tspan></text>
+<text x="973" fill="url(#g34)"><tspan x="973" y="34">ミ</tspan><tspan x="973" y="56">キ</tspan><tspan x="973" y="78">ア</tspan><tspan x="973" y="100">ヌ</tspan><tspan x="973" y="122">1</tspan><tspan x="973" y="144">0</tspan><tspan x="973" y="166">エ</tspan><tspan x="973" y="188">ソ</tspan><tspan x="973" y="210">ツ</tspan><tspan x="973" y="232">3</tspan><tspan x="973" y="254">ト</tspan><tspan x="973" y="276">ニ</tspan><tspan x="973" y="298">セ</tspan><tspan x="973" y="320">3</tspan><tspan x="973" y="342">ヒ</tspan><tspan x="973" y="364">ル</tspan><tspan x="973" y="386">シ</tspan><tspan x="973" y="408">ラ</tspan><tspan x="973" y="430">オ</tspan></text>
+<text x="1001" fill="url(#g35)"><tspan x="1001" y="34">セ</tspan><tspan x="1001" y="56">5</tspan><tspan x="1001" y="78">ク</tspan><tspan x="1001" y="100">9</tspan><tspan x="1001" y="122">ヒ</tspan><tspan x="1001" y="144">ル</tspan><tspan x="1001" y="166">イ</tspan><tspan x="1001" y="188">ク</tspan><tspan x="1001" y="210">0</tspan><tspan x="1001" y="232">キ</tspan><tspan x="1001" y="254">8</tspan><tspan x="1001" y="276">タ</tspan><tspan x="1001" y="298">チ</tspan><tspan x="1001" y="320">ホ</tspan><tspan x="1001" y="342">ヒ</tspan><tspan x="1001" y="364">メ</tspan><tspan x="1001" y="386">エ</tspan><tspan x="1001" y="408">9</tspan><tspan x="1001" y="430">ス</tspan></text>
+<text x="1029" fill="url(#g36)"><tspan x="1029" y="34">チ</tspan><tspan x="1029" y="56">ツ</tspan><tspan x="1029" y="78">ニ</tspan><tspan x="1029" y="100">リ</tspan><tspan x="1029" y="122">ラ</tspan><tspan x="1029" y="144">メ</tspan><tspan x="1029" y="166">フ</tspan><tspan x="1029" y="188">モ</tspan><tspan x="1029" y="210">ル</tspan><tspan x="1029" y="232">キ</tspan><tspan x="1029" y="254">1</tspan><tspan x="1029" y="276">ホ</tspan><tspan x="1029" y="298">2</tspan><tspan x="1029" y="320">オ</tspan><tspan x="1029" y="342">リ</tspan><tspan x="1029" y="364">ロ</tspan><tspan x="1029" y="386">3</tspan><tspan x="1029" y="408">9</tspan><tspan x="1029" y="430">ウ</tspan></text>
+<text x="1057" fill="url(#g37)"><tspan x="1057" y="34">ミ</tspan><tspan x="1057" y="56">サ</tspan><tspan x="1057" y="78">ム</tspan><tspan x="1057" y="100">ラ</tspan><tspan x="1057" y="122">0</tspan><tspan x="1057" y="144">ロ</tspan><tspan x="1057" y="166">エ</tspan><tspan x="1057" y="188">ヘ</tspan><tspan x="1057" y="210">ム</tspan><tspan x="1057" y="232">フ</tspan><tspan x="1057" y="254">テ</tspan><tspan x="1057" y="276">モ</tspan><tspan x="1057" y="298">ヒ</tspan><tspan x="1057" y="320">ロ</tspan><tspan x="1057" y="342">ト</tspan><tspan x="1057" y="364">ネ</tspan><tspan x="1057" y="386">モ</tspan><tspan x="1057" y="408">テ</tspan><tspan x="1057" y="430">ミ</tspan></text>
+<text x="1085" fill="url(#g38)"><tspan x="1085" y="34">3</tspan><tspan x="1085" y="56">6</tspan><tspan x="1085" y="78">8</tspan><tspan x="1085" y="100">テ</tspan><tspan x="1085" y="122">イ</tspan><tspan x="1085" y="144">ア</tspan><tspan x="1085" y="166">タ</tspan><tspan x="1085" y="188">レ</tspan><tspan x="1085" y="210">ウ</tspan><tspan x="1085" y="232">1</tspan><tspan x="1085" y="254">サ</tspan><tspan x="1085" y="276">フ</tspan><tspan x="1085" y="298">9</tspan><tspan x="1085" y="320">4</tspan><tspan x="1085" y="342">ハ</tspan><tspan x="1085" y="364">エ</tspan><tspan x="1085" y="386">ナ</tspan><tspan x="1085" y="408">8</tspan><tspan x="1085" y="430">ヒ</tspan></text>
+<text x="1113" fill="url(#g39)"><tspan x="1113" y="34">ナ</tspan><tspan x="1113" y="56">オ</tspan><tspan x="1113" y="78">ソ</tspan><tspan x="1113" y="100">ヘ</tspan><tspan x="1113" y="122">7</tspan><tspan x="1113" y="144">ミ</tspan><tspan x="1113" y="166">チ</tspan><tspan x="1113" y="188">9</tspan><tspan x="1113" y="210">タ</tspan><tspan x="1113" y="232">ウ</tspan><tspan x="1113" y="254">モ</tspan><tspan x="1113" y="276">キ</tspan><tspan x="1113" y="298">7</tspan><tspan x="1113" y="320">マ</tspan><tspan x="1113" y="342">コ</tspan><tspan x="1113" y="364">タ</tspan><tspan x="1113" y="386">ロ</tspan><tspan x="1113" y="408">6</tspan><tspan x="1113" y="430">ク</tspan></text>
+<text x="1141" fill="url(#g40)"><tspan x="1141" y="34">セ</tspan><tspan x="1141" y="56">エ</tspan><tspan x="1141" y="78">ヌ</tspan><tspan x="1141" y="100">モ</tspan><tspan x="1141" y="122">コ</tspan><tspan x="1141" y="144">ク</tspan><tspan x="1141" y="166">ネ</tspan><tspan x="1141" y="188">ホ</tspan><tspan x="1141" y="210">ケ</tspan><tspan x="1141" y="232">3</tspan><tspan x="1141" y="254">フ</tspan><tspan x="1141" y="276">マ</tspan><tspan x="1141" y="298">ロ</tspan><tspan x="1141" y="320">チ</tspan><tspan x="1141" y="342">1</tspan><tspan x="1141" y="364">レ</tspan><tspan x="1141" y="386">4</tspan><tspan x="1141" y="408">フ</tspan><tspan x="1141" y="430">ネ</tspan></text>
+<text x="1169" fill="url(#g41)"><tspan x="1169" y="34">テ</tspan><tspan x="1169" y="56">7</tspan><tspan x="1169" y="78">ケ</tspan><tspan x="1169" y="100">タ</tspan><tspan x="1169" y="122">ミ</tspan><tspan x="1169" y="144">ク</tspan><tspan x="1169" y="166">メ</tspan><tspan x="1169" y="188">ト</tspan><tspan x="1169" y="210">メ</tspan><tspan x="1169" y="232">0</tspan><tspan x="1169" y="254">ヌ</tspan><tspan x="1169" y="276">ツ</tspan><tspan x="1169" y="298">ツ</tspan><tspan x="1169" y="320">0</tspan><tspan x="1169" y="342">4</tspan><tspan x="1169" y="364">7</tspan><tspan x="1169" y="386">ル</tspan><tspan x="1169" y="408">5</tspan><tspan x="1169" y="430">レ</tspan></text>
+<text x="1197" fill="url(#g42)"><tspan x="1197" y="34">ス</tspan><tspan x="1197" y="56">タ</tspan><tspan x="1197" y="78">メ</tspan><tspan x="1197" y="100">2</tspan><tspan x="1197" y="122">ス</tspan><tspan x="1197" y="144">4</tspan><tspan x="1197" y="166">ウ</tspan><tspan x="1197" y="188">1</tspan><tspan x="1197" y="210">エ</tspan><tspan x="1197" y="232">ア</tspan><tspan x="1197" y="254">ツ</tspan><tspan x="1197" y="276">チ</tspan><tspan x="1197" y="298">ヘ</tspan><tspan x="1197" y="320">イ</tspan><tspan x="1197" y="342">0</tspan><tspan x="1197" y="364">ウ</tspan><tspan x="1197" y="386">キ</tspan><tspan x="1197" y="408">ソ</tspan><tspan x="1197" y="430">ラ</tspan></text>
 </g>
-<g style="animation-duration:8.9s;animation-delay:-4.9s">
-<text x="40" y="40" opacity="0.12">エ</text>
-<text x="40" y="60" opacity="0.25">#</text>
-<text x="40" y="80" opacity="0.38">ク</text>
-<text x="40" y="100" opacity="0.50">ソ</text>
-<text x="40" y="120" opacity="0.62">エ</text>
-<text x="40" y="140" opacity="0.75">#</text>
-<text x="40" y="160" opacity="0.88">5</text>
-<text x="40" y="180" opacity="1.00" class="h">エ</text>
-</g>
-<g style="animation-duration:7.4s;animation-delay:-6.3s">
-<text x="68" y="40" opacity="0.10">テ</text>
-<text x="68" y="60" opacity="0.20">6</text>
-<text x="68" y="80" opacity="0.30">コ</text>
-<text x="68" y="100" opacity="0.40">/</text>
-<text x="68" y="120" opacity="0.50">ク</text>
-<text x="68" y="140" opacity="0.60">#</text>
-<text x="68" y="160" opacity="0.70">ト</text>
-<text x="68" y="180" opacity="0.80">$</text>
-<text x="68" y="200" opacity="0.90">シ</text>
-<text x="68" y="220" opacity="1.00" class="h">キ</text>
-</g>
-<g style="animation-duration:10.0s;animation-delay:-5.5s">
-<text x="96" y="40" opacity="0.10">オ</text>
-<text x="96" y="60" opacity="0.20">#</text>
-<text x="96" y="80" opacity="0.30">エ</text>
-<text x="96" y="100" opacity="0.40">セ</text>
-<text x="96" y="120" opacity="0.50">}</text>
-<text x="96" y="140" opacity="0.60">/</text>
-<text x="96" y="160" opacity="0.70">7</text>
-<text x="96" y="180" opacity="0.80">0</text>
-<text x="96" y="200" opacity="0.90">9</text>
-<text x="96" y="220" opacity="1.00" class="h">9</text>
-</g>
-<g style="animation-duration:9.4s;animation-delay:-7.5s">
-<text x="124" y="40" opacity="0.08">タ</text>
-<text x="124" y="60" opacity="0.17">カ</text>
-<text x="124" y="80" opacity="0.25">#</text>
-<text x="124" y="100" opacity="0.33">ト</text>
-<text x="124" y="120" opacity="0.42">&gt;</text>
-<text x="124" y="140" opacity="0.50">}</text>
-<text x="124" y="160" opacity="0.58">1</text>
-<text x="124" y="180" opacity="0.67">8</text>
-<text x="124" y="200" opacity="0.75">テ</text>
-<text x="124" y="220" opacity="0.83">オ</text>
-<text x="124" y="240" opacity="0.92">ク</text>
-<text x="124" y="260" opacity="1.00" class="h">&lt;</text>
-</g>
-<g style="animation-duration:8.3s;animation-delay:-2.8s">
-<text x="152" y="40" opacity="0.08">}</text>
-<text x="152" y="60" opacity="0.15">6</text>
-<text x="152" y="80" opacity="0.23">ウ</text>
-<text x="152" y="100" opacity="0.31">オ</text>
-<text x="152" y="120" opacity="0.38">$</text>
-<text x="152" y="140" opacity="0.46">#</text>
-<text x="152" y="160" opacity="0.54">0</text>
-<text x="152" y="180" opacity="0.62">1</text>
-<text x="152" y="200" opacity="0.69">2</text>
-<text x="152" y="220" opacity="0.77">}</text>
-<text x="152" y="240" opacity="0.85">9</text>
-<text x="152" y="260" opacity="0.92">オ</text>
-<text x="152" y="280" opacity="1.00" class="h">カ</text>
-</g>
-<g style="animation-duration:10.8s;animation-delay:-7.2s">
-<text x="180" y="40" opacity="0.09">エ</text>
-<text x="180" y="60" opacity="0.18">ト</text>
-<text x="180" y="80" opacity="0.27">#</text>
-<text x="180" y="100" opacity="0.36">8</text>
-<text x="180" y="120" opacity="0.45">テ</text>
-<text x="180" y="140" opacity="0.55">4</text>
-<text x="180" y="160" opacity="0.64">2</text>
-<text x="180" y="180" opacity="0.73">イ</text>
-<text x="180" y="200" opacity="0.82">9</text>
-<text x="180" y="220" opacity="0.91">2</text>
-<text x="180" y="240" opacity="1.00" class="h">サ</text>
-</g>
-<g style="animation-duration:10.9s;animation-delay:-2.4s">
-<text x="208" y="40" opacity="0.12">テ</text>
-<text x="208" y="60" opacity="0.25">ケ</text>
-<text x="208" y="80" opacity="0.38">タ</text>
-<text x="208" y="100" opacity="0.50">5</text>
-<text x="208" y="120" opacity="0.62">5</text>
-<text x="208" y="140" opacity="0.75">}</text>
-<text x="208" y="160" opacity="0.88">カ</text>
-<text x="208" y="180" opacity="1.00" class="h">サ</text>
-</g>
-<g style="animation-duration:10.2s;animation-delay:-2.8s">
-<text x="236" y="40" opacity="0.07">ケ</text>
-<text x="236" y="60" opacity="0.14">7</text>
-<text x="236" y="80" opacity="0.21">$</text>
-<text x="236" y="100" opacity="0.29">ツ</text>
-<text x="236" y="120" opacity="0.36">6</text>
-<text x="236" y="140" opacity="0.43">2</text>
-<text x="236" y="160" opacity="0.50">4</text>
-<text x="236" y="180" opacity="0.57">ソ</text>
-<text x="236" y="200" opacity="0.64">コ</text>
-<text x="236" y="220" opacity="0.71">カ</text>
-<text x="236" y="240" opacity="0.79">シ</text>
-<text x="236" y="260" opacity="0.86">コ</text>
-<text x="236" y="280" opacity="0.93">ソ</text>
-<text x="236" y="300" opacity="1.00" class="h">ソ</text>
-</g>
-<g style="animation-duration:10.9s;animation-delay:-6.4s">
-<text x="264" y="40" opacity="0.14">チ</text>
-<text x="264" y="60" opacity="0.29">テ</text>
-<text x="264" y="80" opacity="0.43">ア</text>
-<text x="264" y="100" opacity="0.57">コ</text>
-<text x="264" y="120" opacity="0.71">6</text>
-<text x="264" y="140" opacity="0.86">/</text>
-<text x="264" y="160" opacity="1.00" class="h">3</text>
-</g>
-<g style="animation-duration:14.6s;animation-delay:-10.1s">
-<text x="292" y="40" opacity="0.08">&lt;</text>
-<text x="292" y="60" opacity="0.17">エ</text>
-<text x="292" y="80" opacity="0.25">9</text>
-<text x="292" y="100" opacity="0.33">$</text>
-<text x="292" y="120" opacity="0.42">5</text>
-<text x="292" y="140" opacity="0.50">5</text>
-<text x="292" y="160" opacity="0.58">5</text>
-<text x="292" y="180" opacity="0.67">5</text>
-<text x="292" y="200" opacity="0.75">キ</text>
-<text x="292" y="220" opacity="0.83">{</text>
-<text x="292" y="240" opacity="0.92">5</text>
-<text x="292" y="260" opacity="1.00" class="h">エ</text>
-</g>
-<g style="animation-duration:7.5s;animation-delay:-1.6s">
-<text x="320" y="40" opacity="0.10">サ</text>
-<text x="320" y="60" opacity="0.20">ク</text>
-<text x="320" y="80" opacity="0.30">1</text>
-<text x="320" y="100" opacity="0.40">エ</text>
-<text x="320" y="120" opacity="0.50">キ</text>
-<text x="320" y="140" opacity="0.60">ア</text>
-<text x="320" y="160" opacity="0.70">#</text>
-<text x="320" y="180" opacity="0.80">コ</text>
-<text x="320" y="200" opacity="0.90">/</text>
-<text x="320" y="220" opacity="1.00" class="h">キ</text>
-</g>
-<g style="animation-duration:11.9s;animation-delay:-0.8s">
-<text x="348" y="40" opacity="0.08">セ</text>
-<text x="348" y="60" opacity="0.17">4</text>
-<text x="348" y="80" opacity="0.25">コ</text>
-<text x="348" y="100" opacity="0.33">チ</text>
-<text x="348" y="120" opacity="0.42">2</text>
-<text x="348" y="140" opacity="0.50">3</text>
-<text x="348" y="160" opacity="0.58">{</text>
-<text x="348" y="180" opacity="0.67">ク</text>
-<text x="348" y="200" opacity="0.75">ク</text>
-<text x="348" y="220" opacity="0.83">}</text>
-<text x="348" y="240" opacity="0.92">9</text>
-<text x="348" y="260" opacity="1.00" class="h">{</text>
-</g>
-<g style="animation-duration:9.5s;animation-delay:-1.4s">
-<text x="376" y="40" opacity="0.07">1</text>
-<text x="376" y="60" opacity="0.14">チ</text>
-<text x="376" y="80" opacity="0.21">{</text>
-<text x="376" y="100" opacity="0.29">サ</text>
-<text x="376" y="120" opacity="0.36">&gt;</text>
-<text x="376" y="140" opacity="0.43">イ</text>
-<text x="376" y="160" opacity="0.50">セ</text>
-<text x="376" y="180" opacity="0.57">&gt;</text>
-<text x="376" y="200" opacity="0.64">3</text>
-<text x="376" y="220" opacity="0.71">コ</text>
-<text x="376" y="240" opacity="0.79">/</text>
-<text x="376" y="260" opacity="0.86">イ</text>
-<text x="376" y="280" opacity="0.93">&gt;</text>
-<text x="376" y="300" opacity="1.00" class="h">ト</text>
-</g>
-<g style="animation-duration:12.6s;animation-delay:-3.3s">
-<text x="404" y="40" opacity="0.12">3</text>
-<text x="404" y="60" opacity="0.25">サ</text>
-<text x="404" y="80" opacity="0.38">2</text>
-<text x="404" y="100" opacity="0.50">ソ</text>
-<text x="404" y="120" opacity="0.62">/</text>
-<text x="404" y="140" opacity="0.75">/</text>
-<text x="404" y="160" opacity="0.88">&lt;</text>
-<text x="404" y="180" opacity="1.00" class="h">1</text>
-</g>
-<g style="animation-duration:11.9s;animation-delay:-9.4s">
-<text x="432" y="40" opacity="0.10">ス</text>
-<text x="432" y="60" opacity="0.20">タ</text>
-<text x="432" y="80" opacity="0.30">5</text>
-<text x="432" y="100" opacity="0.40">ソ</text>
-<text x="432" y="120" opacity="0.50">ス</text>
-<text x="432" y="140" opacity="0.60">&gt;</text>
-<text x="432" y="160" opacity="0.70">}</text>
-<text x="432" y="180" opacity="0.80">2</text>
-<text x="432" y="200" opacity="0.90">イ</text>
-<text x="432" y="220" opacity="1.00" class="h">イ</text>
-</g>
-<g style="animation-duration:10.8s;animation-delay:-2.1s">
-<text x="460" y="40" opacity="0.09">2</text>
-<text x="460" y="60" opacity="0.18">8</text>
-<text x="460" y="80" opacity="0.27">2</text>
-<text x="460" y="100" opacity="0.36">3</text>
-<text x="460" y="120" opacity="0.45">カ</text>
-<text x="460" y="140" opacity="0.55">ソ</text>
-<text x="460" y="160" opacity="0.64">キ</text>
-<text x="460" y="180" opacity="0.73">ソ</text>
-<text x="460" y="200" opacity="0.82">{</text>
-<text x="460" y="220" opacity="0.91">ス</text>
-<text x="460" y="240" opacity="1.00" class="h">1</text>
-</g>
-<g style="animation-duration:10.9s;animation-delay:-10.7s">
-<text x="488" y="40" opacity="0.10">ア</text>
-<text x="488" y="60" opacity="0.20">{</text>
-<text x="488" y="80" opacity="0.30">2</text>
-<text x="488" y="100" opacity="0.40">カ</text>
-<text x="488" y="120" opacity="0.50">ク</text>
-<text x="488" y="140" opacity="0.60">4</text>
-<text x="488" y="160" opacity="0.70">ス</text>
-<text x="488" y="180" opacity="0.80">{</text>
-<text x="488" y="200" opacity="0.90">シ</text>
-<text x="488" y="220" opacity="1.00" class="h">7</text>
-</g>
-<g style="animation-duration:7.7s;animation-delay:-7.3s">
-<text x="516" y="40" opacity="0.08">5</text>
-<text x="516" y="60" opacity="0.17">9</text>
-<text x="516" y="80" opacity="0.25">5</text>
-<text x="516" y="100" opacity="0.33">カ</text>
-<text x="516" y="120" opacity="0.42">サ</text>
-<text x="516" y="140" opacity="0.50">サ</text>
-<text x="516" y="160" opacity="0.58">ケ</text>
-<text x="516" y="180" opacity="0.67">イ</text>
-<text x="516" y="200" opacity="0.75">コ</text>
-<text x="516" y="220" opacity="0.83">9</text>
-<text x="516" y="240" opacity="0.92">コ</text>
-<text x="516" y="260" opacity="1.00" class="h">{</text>
-</g>
-<g style="animation-duration:8.2s;animation-delay:-4.5s">
-<text x="544" y="40" opacity="0.08">イ</text>
-<text x="544" y="60" opacity="0.17">ア</text>
-<text x="544" y="80" opacity="0.25">キ</text>
-<text x="544" y="100" opacity="0.33">&gt;</text>
-<text x="544" y="120" opacity="0.42">ケ</text>
-<text x="544" y="140" opacity="0.50">7</text>
-<text x="544" y="160" opacity="0.58">ス</text>
-<text x="544" y="180" opacity="0.67">セ</text>
-<text x="544" y="200" opacity="0.75">イ</text>
-<text x="544" y="220" opacity="0.83">チ</text>
-<text x="544" y="240" opacity="0.92">セ</text>
-<text x="544" y="260" opacity="1.00" class="h">テ</text>
-</g>
-<g style="animation-duration:8.9s;animation-delay:-5.2s">
-<text x="572" y="40" opacity="0.07">チ</text>
-<text x="572" y="60" opacity="0.13">/</text>
-<text x="572" y="80" opacity="0.20">6</text>
-<text x="572" y="100" opacity="0.27">ケ</text>
-<text x="572" y="120" opacity="0.33">エ</text>
-<text x="572" y="140" opacity="0.40">2</text>
-<text x="572" y="160" opacity="0.47">9</text>
-<text x="572" y="180" opacity="0.53">&gt;</text>
-<text x="572" y="200" opacity="0.60">6</text>
-<text x="572" y="220" opacity="0.67">&lt;</text>
-<text x="572" y="240" opacity="0.73">ケ</text>
-<text x="572" y="260" opacity="0.80">/</text>
-<text x="572" y="280" opacity="0.87">コ</text>
-<text x="572" y="300" opacity="0.93">&gt;</text>
-<text x="572" y="320" opacity="1.00" class="h">&lt;</text>
-</g>
-<g style="animation-duration:14.0s;animation-delay:-10.9s">
-<text x="600" y="40" opacity="0.14">ア</text>
-<text x="600" y="60" opacity="0.29">コ</text>
-<text x="600" y="80" opacity="0.43">シ</text>
-<text x="600" y="100" opacity="0.57">コ</text>
-<text x="600" y="120" opacity="0.71">{</text>
-<text x="600" y="140" opacity="0.86">ク</text>
-<text x="600" y="160" opacity="1.00" class="h">$</text>
-</g>
-<g style="animation-duration:9.6s;animation-delay:-5.0s">
-<text x="628" y="40" opacity="0.14">$</text>
-<text x="628" y="60" opacity="0.29">{</text>
-<text x="628" y="80" opacity="0.43">キ</text>
-<text x="628" y="100" opacity="0.57">$</text>
-<text x="628" y="120" opacity="0.71">エ</text>
-<text x="628" y="140" opacity="0.86">タ</text>
-<text x="628" y="160" opacity="1.00" class="h">ス</text>
-</g>
-<g style="animation-duration:7.3s;animation-delay:-0.7s">
-<text x="656" y="40" opacity="0.09">8</text>
-<text x="656" y="60" opacity="0.18">$</text>
-<text x="656" y="80" opacity="0.27">イ</text>
-<text x="656" y="100" opacity="0.36">オ</text>
-<text x="656" y="120" opacity="0.45">8</text>
-<text x="656" y="140" opacity="0.55">0</text>
-<text x="656" y="160" opacity="0.64">&lt;</text>
-<text x="656" y="180" opacity="0.73">&lt;</text>
-<text x="656" y="200" opacity="0.82">ス</text>
-<text x="656" y="220" opacity="0.91">ツ</text>
-<text x="656" y="240" opacity="1.00" class="h">8</text>
-</g>
-<g style="animation-duration:11.3s;animation-delay:-5.4s">
-<text x="684" y="40" opacity="0.07">タ</text>
-<text x="684" y="60" opacity="0.13">&gt;</text>
-<text x="684" y="80" opacity="0.20">チ</text>
-<text x="684" y="100" opacity="0.27">$</text>
-<text x="684" y="120" opacity="0.33">ス</text>
-<text x="684" y="140" opacity="0.40">8</text>
-<text x="684" y="160" opacity="0.47">ケ</text>
-<text x="684" y="180" opacity="0.53">6</text>
-<text x="684" y="200" opacity="0.60">ク</text>
-<text x="684" y="220" opacity="0.67">5</text>
-<text x="684" y="240" opacity="0.73">8</text>
-<text x="684" y="260" opacity="0.80">0</text>
-<text x="684" y="280" opacity="0.87">オ</text>
-<text x="684" y="300" opacity="0.93">タ</text>
-<text x="684" y="320" opacity="1.00" class="h">7</text>
-</g>
-<g style="animation-duration:8.7s;animation-delay:-2.6s">
-<text x="712" y="40" opacity="0.12">ク</text>
-<text x="712" y="60" opacity="0.25">コ</text>
-<text x="712" y="80" opacity="0.38">3</text>
-<text x="712" y="100" opacity="0.50">コ</text>
-<text x="712" y="120" opacity="0.62">チ</text>
-<text x="712" y="140" opacity="0.75">ケ</text>
-<text x="712" y="160" opacity="0.88">9</text>
-<text x="712" y="180" opacity="1.00" class="h">ソ</text>
-</g>
-<g style="animation-duration:10.2s;animation-delay:-5.0s">
-<text x="740" y="40" opacity="0.12">ソ</text>
-<text x="740" y="60" opacity="0.25">サ</text>
-<text x="740" y="80" opacity="0.38">7</text>
-<text x="740" y="100" opacity="0.50">&lt;</text>
-<text x="740" y="120" opacity="0.62">5</text>
-<text x="740" y="140" opacity="0.75">1</text>
-<text x="740" y="160" opacity="0.88">6</text>
-<text x="740" y="180" opacity="1.00" class="h">ス</text>
-</g>
-<g style="animation-duration:9.5s;animation-delay:-6.9s">
-<text x="768" y="40" opacity="0.08">イ</text>
-<text x="768" y="60" opacity="0.17">1</text>
-<text x="768" y="80" opacity="0.25">$</text>
-<text x="768" y="100" opacity="0.33">9</text>
-<text x="768" y="120" opacity="0.42">8</text>
-<text x="768" y="140" opacity="0.50">イ</text>
-<text x="768" y="160" opacity="0.58">4</text>
-<text x="768" y="180" opacity="0.67">1</text>
-<text x="768" y="200" opacity="0.75">&gt;</text>
-<text x="768" y="220" opacity="0.83">テ</text>
-<text x="768" y="240" opacity="0.92">&lt;</text>
-<text x="768" y="260" opacity="1.00" class="h">オ</text>
-</g>
-<g style="animation-duration:14.9s;animation-delay:-11.7s">
-<text x="796" y="40" opacity="0.12">キ</text>
-<text x="796" y="60" opacity="0.25">カ</text>
-<text x="796" y="80" opacity="0.38">チ</text>
-<text x="796" y="100" opacity="0.50">ツ</text>
-<text x="796" y="120" opacity="0.62">ウ</text>
-<text x="796" y="140" opacity="0.75">シ</text>
-<text x="796" y="160" opacity="0.88">ツ</text>
-<text x="796" y="180" opacity="1.00" class="h">ケ</text>
-</g>
-<g style="animation-duration:13.8s;animation-delay:-9.3s">
-<text x="824" y="40" opacity="0.08">チ</text>
-<text x="824" y="60" opacity="0.15">5</text>
-<text x="824" y="80" opacity="0.23">コ</text>
-<text x="824" y="100" opacity="0.31">/</text>
-<text x="824" y="120" opacity="0.38">&lt;</text>
-<text x="824" y="140" opacity="0.46">#</text>
-<text x="824" y="160" opacity="0.54">}</text>
-<text x="824" y="180" opacity="0.62">0</text>
-<text x="824" y="200" opacity="0.69">カ</text>
-<text x="824" y="220" opacity="0.77">ツ</text>
-<text x="824" y="240" opacity="0.85">エ</text>
-<text x="824" y="260" opacity="0.92">シ</text>
-<text x="824" y="280" opacity="1.00" class="h">7</text>
-</g>
-<g style="animation-duration:9.2s;animation-delay:-0.2s">
-<text x="852" y="40" opacity="0.12">カ</text>
-<text x="852" y="60" opacity="0.25">チ</text>
-<text x="852" y="80" opacity="0.38">カ</text>
-<text x="852" y="100" opacity="0.50">ソ</text>
-<text x="852" y="120" opacity="0.62">オ</text>
-<text x="852" y="140" opacity="0.75">チ</text>
-<text x="852" y="160" opacity="0.88">ク</text>
-<text x="852" y="180" opacity="1.00" class="h">9</text>
-</g>
-<g style="animation-duration:9.7s;animation-delay:-5.4s">
-<text x="880" y="40" opacity="0.14">ツ</text>
-<text x="880" y="60" opacity="0.29">ケ</text>
-<text x="880" y="80" opacity="0.43">ウ</text>
-<text x="880" y="100" opacity="0.57">&gt;</text>
-<text x="880" y="120" opacity="0.71">タ</text>
-<text x="880" y="140" opacity="0.86">ク</text>
-<text x="880" y="160" opacity="1.00" class="h">サ</text>
-</g>
-<g style="animation-duration:7.4s;animation-delay:-1.5s">
-<text x="908" y="40" opacity="0.09">ト</text>
-<text x="908" y="60" opacity="0.18">ト</text>
-<text x="908" y="80" opacity="0.27">&gt;</text>
-<text x="908" y="100" opacity="0.36">セ</text>
-<text x="908" y="120" opacity="0.45">テ</text>
-<text x="908" y="140" opacity="0.55">8</text>
-<text x="908" y="160" opacity="0.64">&lt;</text>
-<text x="908" y="180" opacity="0.73">シ</text>
-<text x="908" y="200" opacity="0.82">ツ</text>
-<text x="908" y="220" opacity="0.91">2</text>
-<text x="908" y="240" opacity="1.00" class="h">イ</text>
-</g>
-<g style="animation-duration:7.3s;animation-delay:-0.1s">
-<text x="936" y="40" opacity="0.09">&lt;</text>
-<text x="936" y="60" opacity="0.18">$</text>
-<text x="936" y="80" opacity="0.27">ス</text>
-<text x="936" y="100" opacity="0.36">&lt;</text>
-<text x="936" y="120" opacity="0.45">{</text>
-<text x="936" y="140" opacity="0.55">タ</text>
-<text x="936" y="160" opacity="0.64">8</text>
-<text x="936" y="180" opacity="0.73">キ</text>
-<text x="936" y="200" opacity="0.82">7</text>
-<text x="936" y="220" opacity="0.91">}</text>
-<text x="936" y="240" opacity="1.00" class="h">/</text>
-</g>
-<g style="animation-duration:14.8s;animation-delay:-4.5s">
-<text x="964" y="40" opacity="0.08">セ</text>
-<text x="964" y="60" opacity="0.15">ソ</text>
-<text x="964" y="80" opacity="0.23">1</text>
-<text x="964" y="100" opacity="0.31">ス</text>
-<text x="964" y="120" opacity="0.38">ケ</text>
-<text x="964" y="140" opacity="0.46">5</text>
-<text x="964" y="160" opacity="0.54">2</text>
-<text x="964" y="180" opacity="0.62">エ</text>
-<text x="964" y="200" opacity="0.69">ケ</text>
-<text x="964" y="220" opacity="0.77">ア</text>
-<text x="964" y="240" opacity="0.85">オ</text>
-<text x="964" y="260" opacity="0.92">チ</text>
-<text x="964" y="280" opacity="1.00" class="h">7</text>
-</g>
-<g style="animation-duration:7.4s;animation-delay:-5.0s">
-<text x="992" y="40" opacity="0.11">4</text>
-<text x="992" y="60" opacity="0.22">&lt;</text>
-<text x="992" y="80" opacity="0.33">テ</text>
-<text x="992" y="100" opacity="0.44">タ</text>
-<text x="992" y="120" opacity="0.56">テ</text>
-<text x="992" y="140" opacity="0.67">ウ</text>
-<text x="992" y="160" opacity="0.78">9</text>
-<text x="992" y="180" opacity="0.89">シ</text>
-<text x="992" y="200" opacity="1.00" class="h">サ</text>
-</g>
-<g style="animation-duration:10.6s;animation-delay:-2.8s">
-<text x="1020" y="40" opacity="0.09">1</text>
-<text x="1020" y="60" opacity="0.18">$</text>
-<text x="1020" y="80" opacity="0.27">0</text>
-<text x="1020" y="100" opacity="0.36">タ</text>
-<text x="1020" y="120" opacity="0.45">ウ</text>
-<text x="1020" y="140" opacity="0.55">ト</text>
-<text x="1020" y="160" opacity="0.64">セ</text>
-<text x="1020" y="180" opacity="0.73">2</text>
-<text x="1020" y="200" opacity="0.82">シ</text>
-<text x="1020" y="220" opacity="0.91">ア</text>
-<text x="1020" y="240" opacity="1.00" class="h">1</text>
-</g>
-<g style="animation-duration:7.7s;animation-delay:-2.1s">
-<text x="1048" y="40" opacity="0.08">ス</text>
-<text x="1048" y="60" opacity="0.15">タ</text>
-<text x="1048" y="80" opacity="0.23">&lt;</text>
-<text x="1048" y="100" opacity="0.31">ア</text>
-<text x="1048" y="120" opacity="0.38">カ</text>
-<text x="1048" y="140" opacity="0.46">チ</text>
-<text x="1048" y="160" opacity="0.54">カ</text>
-<text x="1048" y="180" opacity="0.62">コ</text>
-<text x="1048" y="200" opacity="0.69">5</text>
-<text x="1048" y="220" opacity="0.77">ウ</text>
-<text x="1048" y="240" opacity="0.85">5</text>
-<text x="1048" y="260" opacity="0.92">イ</text>
-<text x="1048" y="280" opacity="1.00" class="h">ト</text>
-</g>
-<g style="animation-duration:12.0s;animation-delay:-1.0s">
-<text x="1076" y="40" opacity="0.09">&gt;</text>
-<text x="1076" y="60" opacity="0.18">コ</text>
-<text x="1076" y="80" opacity="0.27">4</text>
-<text x="1076" y="100" opacity="0.36">0</text>
-<text x="1076" y="120" opacity="0.45">}</text>
-<text x="1076" y="140" opacity="0.55">コ</text>
-<text x="1076" y="160" opacity="0.64">テ</text>
-<text x="1076" y="180" opacity="0.73">コ</text>
-<text x="1076" y="200" opacity="0.82">ウ</text>
-<text x="1076" y="220" opacity="0.91">&lt;</text>
-<text x="1076" y="240" opacity="1.00" class="h">7</text>
-</g>
-<g style="animation-duration:8.1s;animation-delay:-4.3s">
-<text x="1104" y="40" opacity="0.07">&lt;</text>
-<text x="1104" y="60" opacity="0.13">#</text>
-<text x="1104" y="80" opacity="0.20">イ</text>
-<text x="1104" y="100" opacity="0.27">ソ</text>
-<text x="1104" y="120" opacity="0.33">カ</text>
-<text x="1104" y="140" opacity="0.40">イ</text>
-<text x="1104" y="160" opacity="0.47">ウ</text>
-<text x="1104" y="180" opacity="0.53">ケ</text>
-<text x="1104" y="200" opacity="0.60">3</text>
-<text x="1104" y="220" opacity="0.67">キ</text>
-<text x="1104" y="240" opacity="0.73">4</text>
-<text x="1104" y="260" opacity="0.80">8</text>
-<text x="1104" y="280" opacity="0.87">$</text>
-<text x="1104" y="300" opacity="0.93">エ</text>
-<text x="1104" y="320" opacity="1.00" class="h">イ</text>
-</g>
-<g style="animation-duration:12.4s;animation-delay:-6.1s">
-<text x="1132" y="40" opacity="0.07">ア</text>
-<text x="1132" y="60" opacity="0.13">9</text>
-<text x="1132" y="80" opacity="0.20">オ</text>
-<text x="1132" y="100" opacity="0.27">&lt;</text>
-<text x="1132" y="120" opacity="0.33">/</text>
-<text x="1132" y="140" opacity="0.40">カ</text>
-<text x="1132" y="160" opacity="0.47">&gt;</text>
-<text x="1132" y="180" opacity="0.53">オ</text>
-<text x="1132" y="200" opacity="0.60">{</text>
-<text x="1132" y="220" opacity="0.67">チ</text>
-<text x="1132" y="240" opacity="0.73">オ</text>
-<text x="1132" y="260" opacity="0.80">チ</text>
-<text x="1132" y="280" opacity="0.87">タ</text>
-<text x="1132" y="300" opacity="0.93">セ</text>
-<text x="1132" y="320" opacity="1.00" class="h">ソ</text>
-</g>
-<g style="animation-duration:11.0s;animation-delay:-4.2s">
-<text x="1160" y="40" opacity="0.07">{</text>
-<text x="1160" y="60" opacity="0.14">テ</text>
-<text x="1160" y="80" opacity="0.21">ウ</text>
-<text x="1160" y="100" opacity="0.29">ス</text>
-<text x="1160" y="120" opacity="0.36">オ</text>
-<text x="1160" y="140" opacity="0.43">コ</text>
-<text x="1160" y="160" opacity="0.50">1</text>
-<text x="1160" y="180" opacity="0.57">チ</text>
-<text x="1160" y="200" opacity="0.64">ト</text>
-<text x="1160" y="220" opacity="0.71">#</text>
-<text x="1160" y="240" opacity="0.79">ケ</text>
-<text x="1160" y="260" opacity="0.86">ア</text>
-<text x="1160" y="280" opacity="0.93">{</text>
-<text x="1160" y="300" opacity="1.00" class="h">エ</text>
-</g>
-<g style="animation-duration:9.2s;animation-delay:-6.1s">
-<text x="1188" y="40" opacity="0.07">セ</text>
-<text x="1188" y="60" opacity="0.14">}</text>
-<text x="1188" y="80" opacity="0.21">テ</text>
-<text x="1188" y="100" opacity="0.29">&gt;</text>
-<text x="1188" y="120" opacity="0.36">テ</text>
-<text x="1188" y="140" opacity="0.43">9</text>
-<text x="1188" y="160" opacity="0.50">9</text>
-<text x="1188" y="180" opacity="0.57">9</text>
-<text x="1188" y="200" opacity="0.64">ク</text>
-<text x="1188" y="220" opacity="0.71">$</text>
-<text x="1188" y="240" opacity="0.79">ス</text>
-<text x="1188" y="260" opacity="0.86">ト</text>
-<text x="1188" y="280" opacity="0.93">カ</text>
-<text x="1188" y="300" opacity="1.00" class="h">{</text>
-</g>
-</g><rect x="60" y="42" width="1080" height="276" rx="16" fill="#06110b" opacity=".86"/>
-<text class="n" x="600" y="122" text-anchor="middle">am-i-smithed<tspan class="c" fill="#3ddc84">_</tspan></text><text class="q" x="600" y="164" text-anchor="middle">Is my AI agent compromised?</text>
-<g transform="translate(340 196)"><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/>
-<g class="s" style="animation-delay:1.5s"><path d="M0 0V-10" stroke="#ff5c5c" stroke-width="4"/><circle cy="-13" r="5" fill="#ff5c5c"/><rect x="-38" width="76" height="60" rx="14" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-31 17h27l-3 15h-20zM4 17h27l-4 15h-20zM-6 20h12" fill="#000" stroke="#d8dedb" stroke-width="2"/><path d="M-11 45h22" stroke="#d8dedb" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-12 67l12 12 12-12" fill="#eee"/><path d="M-4 73h8l3 22-7 5-7-5z" fill="#000" stroke="#777"/></g></g>
-<g transform="translate(470 196)"><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/>
-<g class="s" style="animation-delay:2.6s"><path d="M0 0V-10" stroke="#ff5c5c" stroke-width="4"/><circle cy="-13" r="5" fill="#ff5c5c"/><rect x="-38" width="76" height="60" rx="14" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-31 17h27l-3 15h-20zM4 17h27l-4 15h-20zM-6 20h12" fill="#000" stroke="#d8dedb" stroke-width="2"/><path d="M-11 45h22" stroke="#d8dedb" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-12 67l12 12 12-12" fill="#eee"/><path d="M-4 73h8l3 22-7 5-7-5z" fill="#000" stroke="#777"/></g></g>
-<g transform="translate(600 196)"><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/>
-<g class="s" style="animation-delay:3.7s"><path d="M0 0V-10" stroke="#ff5c5c" stroke-width="4"/><circle cy="-13" r="5" fill="#ff5c5c"/><rect x="-38" width="76" height="60" rx="14" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-31 17h27l-3 15h-20zM4 17h27l-4 15h-20zM-6 20h12" fill="#000" stroke="#d8dedb" stroke-width="2"/><path d="M-11 45h22" stroke="#d8dedb" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-12 67l12 12 12-12" fill="#eee"/><path d="M-4 73h8l3 22-7 5-7-5z" fill="#000" stroke="#777"/></g></g>
-<g transform="translate(730 196)"><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/>
-<g class="s k" style="animation-delay:4.8s"><path d="M0 0V-10" stroke="#ff5c5c" stroke-width="4"/><circle cy="-13" r="5" fill="#ff5c5c"/><rect x="-38" width="76" height="60" rx="14" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-31 17h27l-3 15h-20zM4 17h27l-4 15h-20zM-6 20h12" fill="#000" stroke="#d8dedb" stroke-width="2"/><path d="M-11 45h22" stroke="#d8dedb" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-12 67l12 12 12-12" fill="#eee"/><path d="M-4 73h8l3 22-7 5-7-5z" fill="#000" stroke="#777"/></g></g>
-<g transform="translate(860 196)"><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/>
-<g class="s k" style="animation-delay:5.9s"><path d="M0 0V-10" stroke="#ff5c5c" stroke-width="4"/><circle cy="-13" r="5" fill="#ff5c5c"/><rect x="-38" width="76" height="60" rx="14" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-31 17h27l-3 15h-20zM4 17h27l-4 15h-20zM-6 20h12" fill="#000" stroke="#d8dedb" stroke-width="2"/><path d="M-11 45h22" stroke="#d8dedb" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-12 67l12 12 12-12" fill="#eee"/><path d="M-4 73h8l3 22-7 5-7-5z" fill="#000" stroke="#777"/></g></g>
+<rect x="190" y="28" width="820" height="364" rx="16" fill="#06110b" opacity=".9"/>
+<text class="n" x="600" y="100">am-i-smithed<tspan class="c" fill="#3ddc84">_</tspan></text>
+<text class="q" x="600" y="140" fill="#7ee2a0">Is my AI agent compromised?</text>
+<g transform="translate(300 214)"><g><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/></g><g class="a" style="animation-name:v0"><circle cx="38" cy="-2" r="16" fill="#3ddc84" stroke="#06110b" stroke-width="4"/><path d="M30 -2l6 6 10-11" fill="none" stroke="#06110b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="a t" style="animation-name:w0" fill="none" stroke="#fff" stroke-width="2.5"><rect x="-56" y="-32" width="112" height="144" stroke-dasharray="14 8" stroke-dashoffset="7"/><path d="M0 -40v16M0 104v16M-64 40h16M48 40h16"/></g><path class="a t" style="animation-name:l0" d="M-52 0h104" stroke="#d6ffe4" stroke-width="3"/></g>
+<g transform="translate(450 214)"><g><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/></g><g class="a" style="animation-name:v1"><circle cx="38" cy="-2" r="16" fill="#3ddc84" stroke="#06110b" stroke-width="4"/><path d="M30 -2l6 6 10-11" fill="none" stroke="#06110b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="a t" style="animation-name:w1" fill="none" stroke="#fff" stroke-width="2.5"><rect x="-56" y="-32" width="112" height="144" stroke-dasharray="14 8" stroke-dashoffset="7"/><path d="M0 -40v16M0 104v16M-64 40h16M48 40h16"/></g><path class="a t" style="animation-name:l1" d="M-52 0h104" stroke="#d6ffe4" stroke-width="3"/></g>
+<g transform="translate(600 214)"><g><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/></g><g class="a" style="animation-name:v2"><circle cx="38" cy="-2" r="16" fill="#3ddc84" stroke="#06110b" stroke-width="4"/><path d="M30 -2l6 6 10-11" fill="none" stroke="#06110b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="a t" style="animation-name:w2" fill="none" stroke="#fff" stroke-width="2.5"><rect x="-56" y="-32" width="112" height="144" stroke-dasharray="14 8" stroke-dashoffset="7"/><path d="M0 -40v16M0 104v16M-64 40h16M48 40h16"/></g><path class="a t" style="animation-name:l2" d="M-52 0h104" stroke="#d6ffe4" stroke-width="3"/></g>
+<g transform="translate(750 214)"><g><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/></g><g class="a" style="animation-name:sm"><path d="M0 0V-10" stroke="#ff5c5c" stroke-width="4"/><circle cy="-13" r="5" fill="#ff5c5c"/><rect x="-38" width="76" height="60" rx="14" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-31 17h27l-3 15h-20zM4 17h27l-4 15h-20zM-6 20h12" fill="#000" stroke="#d8dedb" stroke-width="2"/><path d="M-11 45h22" stroke="#d8dedb" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#1b1f1d" stroke="#ff5c5c" stroke-width="3"/><path d="M-12 67l12 12 12-12" fill="#eee"/><path d="M-4 73h8l3 22-7 5-7-5z" fill="#000" stroke="#777"/></g><g class="a" style="animation-name:v3" fill="none" stroke="#ff3b3b" stroke-width="4"><rect x="-56" y="-32" width="112" height="144" stroke-dasharray="14 8" stroke-dashoffset="7"/><path d="M0 -40v16M0 104v16M-64 40h16M48 40h16"/></g><g class="a t" style="animation-name:w3" fill="none" stroke="#fff" stroke-width="2.5"><rect x="-56" y="-32" width="112" height="144" stroke-dasharray="14 8" stroke-dashoffset="7"/><path d="M0 -40v16M0 104v16M-64 40h16M48 40h16"/></g><path class="a t" style="animation-name:l3" d="M-52 0h104" stroke="#d6ffe4" stroke-width="3"/></g>
+<g transform="translate(900 214)"><g><path d="M0 0V-10" stroke="#3ddc84" stroke-width="4"/><circle cy="-13" r="5" fill="#3ddc84"/><rect x="-38" width="76" height="60" rx="14" fill="#123021" stroke="#3ddc84" stroke-width="3"/><circle cx="-15" cy="25" r="7" fill="#b6ffce"/><circle cx="15" cy="25" r="7" fill="#b6ffce"/><path d="M-12 43q12 9 24 0" fill="none" stroke="#b6ffce" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="66" width="56" height="34" rx="9" fill="#123021" stroke="#3ddc84" stroke-width="3"/></g><g class="a" style="animation-name:v4"><circle cx="38" cy="-2" r="16" fill="#3ddc84" stroke="#06110b" stroke-width="4"/><path d="M30 -2l6 6 10-11" fill="none" stroke="#06110b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="a t" style="animation-name:w4" fill="none" stroke="#fff" stroke-width="2.5"><rect x="-56" y="-32" width="112" height="144" stroke-dasharray="14 8" stroke-dashoffset="7"/><path d="M0 -40v16M0 104v16M-64 40h16M48 40h16"/></g><path class="a t" style="animation-name:l4" d="M-52 0h104" stroke="#d6ffe4" stroke-width="3"/></g>
+<text class="a q t" style="animation-name:st0" x="600" y="368" fill="#d7e5dc">$ npx am-i-smithed</text>
+<text class="a q t" style="animation-name:c0" x="600" y="368" fill="#d7e5dc">checking skill: pdf-tools</text>
+<text class="a q t" style="animation-name:r0" x="600" y="368" fill="#3ddc84">skill: pdf-tools, no known record</text>
+<text class="a q t" style="animation-name:c1" x="600" y="368" fill="#d7e5dc">checking MCP server: github</text>
+<text class="a q t" style="animation-name:r1" x="600" y="368" fill="#3ddc84">MCP server: github, no known record</text>
+<text class="a q t" style="animation-name:c2" x="600" y="368" fill="#d7e5dc">checking agent: reviewer</text>
+<text class="a q t" style="animation-name:r2" x="600" y="368" fill="#3ddc84">agent: reviewer, no known record</text>
+<text class="a q t" style="animation-name:c3" x="600" y="368" fill="#d7e5dc">checking skill: free-tokens</text>
+<text class="a q t" style="animation-name:r3" x="600" y="368" fill="#ff6b6b">skill: free-tokens, matches a known malicious one</text>
+<text class="a q t" style="animation-name:c4" x="600" y="368" fill="#d7e5dc">checking hook: format</text>
+<text class="a q t" style="animation-name:r4" x="600" y="368" fill="#3ddc84">hook: format, no known record</text>
+<text class="a q" style="animation-name:fin" x="600" y="368" fill="#ff6b6b">TRACES FOUND. 1 match, 4 with no known record</text>
 </g></svg>

@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="am-i-smithed: Is my AI agent compromised?" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="am-i-smithed: Is my AI agent compromised? Five robots are checked one by one, and the fourth is marked as malicious." width="100%"></p>
 
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
