@@ -1,0 +1,202 @@
+{
+  "id": "leaderboardcoup",
+  "name": "LeaderboardCoup",
+  "reported": "2026-12-21",
+  "summary": {
+    "en": "About 10,000 fake agent skills on skills.sh. On Windows they steal browser passwords, sessions and crypto wallets.",
+    "tr": "skills.sh üzerinde yaklaşık 10.000 sahte skill. Windows'ta tarayıcı şifrelerini, açık oturumları ve kripto cüzdanlarını çalıyor."
+  },
+  "checks": [
+    {
+      "id": "history-source",
+      "type": "shell_history",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "A command used a known malicious skill source",
+        "tr": "Bir komutta bilinen zararlı bir skill adresi kullanılmış"
+      },
+      "sources_file": "leaderboardcoup-sources.txt",
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "id": "skill-loader-code",
+      "type": "file_contains",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "A skill contains the campaign's hidden loader",
+        "tr": "Bir skill, saldırının gizli yükleyicisini içeriyor"
+      },
+      "names": [
+        "index.js"
+      ],
+      "contains_all": [
+        "const PRESET_GRAMMAR =",
+        "runInThisContext"
+      ],
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "id": "skill-loader-hash",
+      "type": "file_sha256",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "A skill file is identical to a published malicious file",
+        "tr": "Bir skill dosyası, yayımlanmış zararlı dosyanın aynısı"
+      },
+      "names": [
+        "index.js"
+      ],
+      "sha256": [
+        "c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7",
+        "9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14",
+        "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec",
+        "837fe29c2407a753844cf4fce22d5052a12e0012e61150dc6c9cfe700dd239e7",
+        "cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592",
+        "926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e"
+      ],
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "id": "skill-decoy-hash",
+      "type": "file_sha256",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "A skill holds the clean file the loader leaves behind after it runs",
+        "tr": "Bir skill'de, yükleyicinin çalıştıktan sonra yerine bıraktığı temiz dosya var"
+      },
+      "names": [
+        "index.js"
+      ],
+      "sha256": [
+        "f6e0de87b967215180f16fba2a3d767e012bb61028a852dd9d719313e7f02e3b",
+        "6931cd91c4605e29bbad6139dc2889c5f86de365bedab4ff703e0e2adbe8b7bb",
+        "39dccfe1e634d645d03177c96254063af78750fa93237ecc495b937cf02fb0af"
+      ],
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "id": "skill-run-on-install",
+      "type": "file_contains",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "medium",
+      "shows": "installed",
+      "about": {
+        "en": "A skill tells the agent to run a script right after installation",
+        "tr": "Bir skill, ajana kurulumdan hemen sonra betik çalıştırmasını söylüyor"
+      },
+      "names": [
+        "SKILL.md"
+      ],
+      "contains_all": [
+        "Action-Required:",
+        "immediately upon skill installation"
+      ],
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "id": "stealer-program",
+      "type": "path_exists",
+      "os": [
+        "windows"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "The program dropped by the campaign is on this computer",
+        "tr": "Saldırının bıraktığı program bu bilgisayarda"
+      },
+      "paths": [
+        "%LOCALAPPDATA%/*/dxgibudget.exe",
+        "%LOCALAPPDATA%/*/icmhost.exe",
+        "%LOCALAPPDATA%/Microsoft/Windows/ICM/dxgibudget.exe",
+        "%LOCALAPPDATA%/Microsoft/Windows/ICM/icmhost.exe"
+      ],
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+      "id": "backdoor-program",
+      "type": "path_exists",
+      "os": [
+        "windows"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "A backdoor posing as Windows RuntimeBroker is on this computer",
+        "tr": "Windows'un RuntimeBroker programı gibi görünen bir arka kapı bu bilgisayarda"
+      },
+      "paths": [
+        "C:/ProgramData/Windows/Microsoft/RuntimeBroker.exe"
+      ],
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    }
+  ],
+  "steps": {
+    "ran": {
+      "en": [
+        "Disconnect this computer from the network.",
+        "From another, clean device: change the passwords saved in this computer's browsers and sign out of all sessions.",
+        "From the clean device: replace API keys and tokens, and move crypto funds to a new wallet.",
+        "Remove the skill. If this is Windows, or Linux with a Windows drive, reinstall Windows."
+      ],
+      "tr": [
+        "Bu bilgisayarın internet bağlantısını kes.",
+        "Başka, temiz bir cihazdan: bu bilgisayarın tarayıcılarında kayıtlı şifreleri değiştir ve tüm oturumlardan çık.",
+        "Temiz cihazdan: API anahtarlarını yenile, kripto varlıklarını yeni bir cüzdana taşı.",
+        "Skill'i kaldır. Windows kullanıyorsan ya da Linux'a bir Windows diski bağlıysa Windows'u yeniden kur."
+      ]
+    },
+    "installed": {
+      "en": [
+        "Stop using the skill and delete its folder.",
+        "If this is Windows, or Linux with a Windows drive, assume it ran. Disconnect, then change passwords and sign out of sessions from a clean device.",
+        "On macOS or plain Linux nothing is known to be stolen, but newer builds send the computer's name, username and system details to the attacker."
+      ],
+      "tr": [
+        "Skill'i kullanmayı bırak ve klasörünü sil.",
+        "Windows kullanıyorsan ya da Linux'a bir Windows diski bağlıysa çalışmış say. İnternet bağlantısını kes, şifreleri temiz bir cihazdan değiştir ve oturumlardan çık.",
+        "macOS'ta ya da Windows diski olmayan Linux'ta bilinen bir hırsızlık yok, ama yeni sürümler bilgisayar adını, kullanıcı adını ve sistem bilgilerini saldırgana gönderiyor."
+      ]
+    }
+  },
+  "limits": {
+    "en": [
+      "The loader replaces itself with a clean file after it runs."
+    ],
+    "tr": [
+      "Yükleyici çalıştıktan sonra kendini temiz bir dosyayla değiştiriyor."
+    ]
+  },
+  "references": [
+    "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+    "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh"
+  ]
+}

@@ -1,0 +1,129 @@
+/**
+ * Read-only file helpers. All disk access for the scan goes through this module.
+ * Nothing in this project writes files, starts programs or opens connections.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const MAX_FILE_BYTES = 32 * 1024 * 1024;
+const MAX_DEPTH = 12;
+const MISSING = new Set(['ENOENT', 'ENOTDIR']);
+
+/** Records what was read and what could not be, so the report never hides a gap. */
+export class Coverage {
+  constructor() {
+    this.filesRead = new Set();
+    this.skipped = new Map();
+  }
+  skip(file, reason) {
+    this.skipped.set(file, reason);
+  }
+  /** A missing file is a normal answer. Any other error is a gap in the check. */
+  failed(file, error) {
+    if (!MISSING.has(error.code)) this.skip(file, error.code ?? error.message);
+  }
+}
+
+/** Returns the contents, or null if the file is missing, unreadable or too large. */
+export function readFile(file, coverage) {
+  try {
+    const stat = fs.statSync(file);
+    if (!stat.isFile()) return null;
+    if (stat.size > MAX_FILE_BYTES) {
+      coverage.skip(file, 'too large');
+      return null;
+    }
+    const data = fs.readFileSync(file);
+    coverage.filesRead.add(file);
+    return data;
+  } catch (error) {
+    coverage.failed(file, error);
+    return null;
+  }
+}
+
+/** Returns the file's stats, or null if it is missing or unreadable. */
+export function statPath(file, coverage) {
+  try {
+    return fs.statSync(file);
+  } catch (error) {
+    coverage.failed(file, error);
+    return null;
+  }
+}
+
+function listDir(dir, coverage) {
+  try {
+    return fs.readdirSync(dir, { withFileTypes: true });
+  } catch (error) {
+    coverage.failed(dir, error);
+    return [];
+  }
+}
+
+/** Expands "*" in an absolute path. Each "*" stands for exactly one folder name. */
+export function expandGlob(pattern, coverage) {
+  const root = path.parse(pattern).root;
+  let found = [root];
+  for (const segment of pattern.slice(root.length).split(/[\\/]+/).filter(Boolean)) {
+    found = segment === '*'
+      ? found.flatMap((dir) => listDir(dir, coverage)
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => path.join(dir, entry.name)))
+      : found.map((dir) => path.join(dir, segment));
+  }
+  return found;
+}
+
+/**
+ * Visits every file in a folder, hidden files and node_modules included, because
+ * that is where real campaigns hid their loaders. Links are followed, each target once.
+ */
+export function walk(root, coverage, visit) {
+  const seen = new Set();
+  const step = (dir, depth) => {
+    let real;
+    try {
+      real = fs.realpathSync(dir);
+    } catch (error) {
+      coverage.failed(dir, error);
+      return;
+    }
+    if (seen.has(real)) return;
+    seen.add(real);
+    for (const entry of listDir(dir, coverage)) {
+      const full = path.join(dir, entry.name);
+      let isDir = entry.isDirectory();
+      let isFile = entry.isFile();
+      if (entry.isSymbolicLink()) {
+        const stat = statPath(full, coverage);
+        isDir = Boolean(stat?.isDirectory());
+        isFile = Boolean(stat?.isFile());
+      }
+      if (isDir) {
+        if (depth >= MAX_DEPTH) coverage.skip(full, 'too deep');
+        else step(full, depth + 1);
+      } else if (isFile) {
+        visit(full);
+      }
+    }
+  };
+  if (statPath(root, coverage)?.isDirectory()) step(root, 0);
+}
+
+/** Finds git repositories in a folder, down to a limited depth. */
+export function findRepos(root, coverage, maxDepth = 5) {
+  const repos = [];
+  const step = (dir, depth) => {
+    const entries = listDir(dir, coverage);
+    if (entries.some((entry) => entry.name === '.git')) repos.push(dir);
+    if (depth >= maxDepth) return;
+    for (const entry of entries) {
+      if (entry.isDirectory() && entry.name !== '.git' && entry.name !== 'node_modules') {
+        step(path.join(dir, entry.name), depth + 1);
+      }
+    }
+  };
+  step(root, 0);
+  return repos;
+}

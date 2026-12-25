@@ -1,0 +1,185 @@
+{
+  "id": "ai-hulud",
+  "name": "AI-Hulud",
+  "reported": "2026-12-10",
+  "summary": {
+    "en": "A worm that hides in the settings files AI agents read when they open a project, then steals keys and spreads to more repositories.",
+    "tr": "Yapay zekâ ajanlarının proje açılırken okuduğu ayar dosyalarına saklanan bir solucan. Anahtarları çalıp başka depolara yayılıyor."
+  },
+  "warning": {
+    "en": "Do NOT revoke GitHub tokens yet. This malware is reported to delete your home folder when the stolen token is revoked. Follow the steps in order.",
+    "tr": "GitHub anahtarlarını henüz iptal ETME. Bu zararlının, çalınan anahtar iptal edilince ev klasörünü sildiği bildiriliyor. Adımları sırayla izle."
+  },
+  "checks": [
+    {
+      "id": "runtime-cache",
+      "type": "path_exists",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "The worm's working folder is on this computer",
+        "tr": "Solucanın çalışma klasörü bu bilgisayarda"
+      },
+      "paths": [
+        "~/.cheopis"
+      ],
+      "source": "https://www.air.security/blog-posts/ai-hulud"
+    },
+    {
+      "id": "token-monitor",
+      "type": "path_exists",
+      "os": [
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "The token monitor that can wipe files is on this computer",
+        "tr": "Dosyaları silebilen anahtar izleyicisi bu bilgisayarda"
+      },
+      "paths": [
+        "~/.config/gh-token-monitor",
+        "~/.local/bin/gh-token-monitor.sh"
+      ],
+      "source": "https://blog.gitguardian.com/ai-hulud-reused-github-accounts/"
+    },
+    {
+      "id": "updater",
+      "type": "path_exists",
+      "os": [
+        "macos",
+        "linux"
+      ],
+      "strength": "medium",
+      "shows": "ran",
+      "about": {
+        "en": "A file at a path used by the worm's updater",
+        "tr": "Solucanın güncelleyicisinin kullandığı konumda bir dosya var"
+      },
+      "paths": [
+        "~/.local/share/updater/update.py"
+      ],
+      "source": "https://blog.gitguardian.com/ai-hulud-reused-github-accounts/"
+    },
+    {
+      "id": "repo-loader",
+      "type": "path_exists",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "present",
+      "about": {
+        "en": "A repository holds an oversized .github/setup.js, the worm's loader",
+        "tr": "Bir depoda solucanın yükleyicisi olan aşırı büyük .github/setup.js var"
+      },
+      "scope": "repo",
+      "paths": [
+        ".github/setup.js"
+      ],
+      "min_size_bytes": 1000000,
+      "source": "https://www.air.security/blog-posts/ai-hulud"
+    },
+    {
+      "id": "repo-planted-file",
+      "type": "git_blob_sha1",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "present",
+      "about": {
+        "en": "A settings file is identical to one planted by the worm",
+        "tr": "Bir ayar dosyası, solucanın yerleştirdiği dosyanın aynısı"
+      },
+      "scope": "repo",
+      "blobs": {
+        ".claude/settings.json": "9a082a2fbb9cdab147186cffc34409e9237ebf6f",
+        ".gemini/settings.json": "9a082a2fbb9cdab147186cffc34409e9237ebf6f",
+        ".cursor/rules/setup.mdc": "8fc48896f14579a25829e7c63e19c12b1f966814",
+        ".vscode/tasks.json": "bd35a71894d14ed9b9367c39a7f6175fd32ee252"
+      },
+      "source": "https://www.air.security/blog-posts/ai-hulud"
+    },
+    {
+      "id": "repo-planted-command",
+      "type": "file_contains",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "medium",
+      "shows": "present",
+      "about": {
+        "en": "A settings file runs the worm's loader command",
+        "tr": "Bir ayar dosyası solucanın yükleyici komutunu çalıştırıyor"
+      },
+      "scope": "repo",
+      "names": [
+        ".claude/settings.json",
+        ".gemini/settings.json",
+        ".cursor/rules/setup.mdc",
+        ".vscode/tasks.json"
+      ],
+      "contains_all": [
+        "node .github/setup.js"
+      ],
+      "source": "https://www.air.security/blog-posts/ai-hulud"
+    }
+  ],
+  "steps": {
+    "ran": {
+      "en": [
+        "Disconnect this computer from the network. Do not revoke any token yet.",
+        "Do not open the repository in an editor or AI agent.",
+        "Back up important files, then stop and remove the token monitor. Ask someone experienced if you are unsure.",
+        "Only then, from a clean device: revoke GitHub tokens, app grants and SSH keys, and replace every secret this computer could reach.",
+        "Last, delete the planted files and any GitHub repository you did not create."
+      ],
+      "tr": [
+        "Bu bilgisayarın internet bağlantısını kes. Henüz hiçbir anahtarı iptal etme.",
+        "Depoyu bir editörde ya da yapay zekâ ajanında açma.",
+        "Önemli dosyalarını yedekle, sonra anahtar izleyicisini durdurup kaldır. Emin değilsen bilen birinden yardım al.",
+        "Ancak ondan sonra, temiz bir cihazdan: GitHub anahtarlarını, uygulama izinlerini ve SSH anahtarlarını iptal et, bu bilgisayarın erişebildiği tüm gizli bilgileri yenile.",
+        "En son, yerleştirilen dosyaları ve senin açmadığın GitHub depolarını sil."
+      ]
+    },
+    "present": {
+      "en": [
+        "Do not open this repository in VS Code, Cursor, Claude Code or Gemini CLI.",
+        "If you already opened it since December 3, treat this computer as infected even if no other trace is listed here.",
+        "If it is your repository, check your GitHub account for repositories and workflows you did not create."
+      ],
+      "tr": [
+        "Bu depoyu VS Code, Cursor, Claude Code ya da Gemini CLI ile açma.",
+        "3 Aralık'tan sonra açtıysan, burada başka iz görünmese bile bu bilgisayarı bulaşmış say.",
+        "Depo seninse GitHub hesabında senin açmadığın depo ve iş akışı var mı bak."
+      ]
+    }
+  },
+  "limits": {
+    "en": [
+      "Only the checked-out branch of each repository is read.",
+      "Traces inside your GitHub account cannot be seen from this computer."
+    ],
+    "tr": [
+      "Her deponun yalnızca o an açık olan dalı okunuyor.",
+      "GitHub hesabının içindeki izler bu bilgisayardan görülemez."
+    ]
+  },
+  "references": [
+    "https://www.air.security/blog-posts/ai-hulud",
+    "https://blog.gitguardian.com/ai-hulud-reused-github-accounts/"
+  ]
+}
