@@ -12,8 +12,8 @@ import { archiveName } from './build.js';
 const root = new URL('../', import.meta.url);
 const read = (file) => fs.readFileSync(new URL(file, root), 'utf8');
 
-const { version, license, homepage } = JSON.parse(read('package.json'));
-const repository = homepage.replace('#readme', '');
+const { version, license, repository: { url } } = JSON.parse(read('package.json'));
+const repository = url.replace(/^git\+|\.git$/g, '');
 const address = process.argv[2] ?? `${repository}/releases/download/v${version}`;
 const description = 'Check for traces of known attacks on AI coding agents';
 

@@ -35,9 +35,8 @@ Elinde hangisi varsa onu kullan. Kalıcı bir şey kurman gerekmez.
 |---|---|
 | npm | `npx github:recep-yildiz/am-i-smithed` |
 | pnpm | `pnpm dlx github:recep-yildiz/am-i-smithed` |
-| Homebrew | `brew tap recep-yildiz/am-i-smithed https://github.com/recep-yildiz/am-i-smithed`<br>`brew install am-i-smithed` |
-| Scoop | `scoop install https://raw.githubusercontent.com/recep-yildiz/am-i-smithed/main/bucket/am-i-smithed.json` |
-| Hiçbiri | Sistemine uygun programı [Releases](https://github.com/recep-yildiz/am-i-smithed/releases) sayfasından indir |
+| Homebrew, Scoop | [Komutlar burada](docs/INSTALL.md) |
+| Hiçbiri | Sistemine uygun programı [Releases](../../releases) sayfasından indir |
 
 npm ve pnpm için [Node.js](https://nodejs.org) 16 ya da üstü gerekir. Homebrew, Scoop ve indirilen programlar başka bir şey istemez.
 

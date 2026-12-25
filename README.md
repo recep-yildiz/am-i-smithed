@@ -35,9 +35,8 @@ Pick whichever you already have. Nothing needs to be installed permanently.
 |---|---|
 | npm | `npx github:recep-yildiz/am-i-smithed` |
 | pnpm | `pnpm dlx github:recep-yildiz/am-i-smithed` |
-| Homebrew | `brew tap recep-yildiz/am-i-smithed https://github.com/recep-yildiz/am-i-smithed`<br>`brew install am-i-smithed` |
-| Scoop | `scoop install https://raw.githubusercontent.com/recep-yildiz/am-i-smithed/main/bucket/am-i-smithed.json` |
-| None of these | Download the program for your system from [Releases](https://github.com/recep-yildiz/am-i-smithed/releases) |
+| Homebrew, Scoop | [The commands are here](docs/INSTALL.md) |
+| None of these | Download the program for your system from [Releases](../../releases) |
 
 npm and pnpm need [Node.js](https://nodejs.org) 16 or newer. Homebrew, Scoop and the downloads need nothing else.
 
