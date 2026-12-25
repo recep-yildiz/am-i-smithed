@@ -81,6 +81,7 @@ jobs:
           Expand-Archive dist/am-i-smithed-windows-x64.zip program
           ./program/am-i-smithed.exe --lang en
       - name: Scoop
+        timeout-minutes: 6
         run: |
           iex "& {$(irm https://get.scoop.sh)} -RunAsAdmin"
           $env:PATH = "$HOME\scoop\shims;$env:PATH"
