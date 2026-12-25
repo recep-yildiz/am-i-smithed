@@ -1,6 +1,6 @@
 # More ways to install
 
-Everything here lives in this repository, so each tool needs its address once.
+Everything here lives in this repository, so each tool needs its address once. `recep-yildiz/am-i-smithed` is that address on GitHub, not a folder on your computer. It is the same for everyone, so copy the commands as they are.
 
 ## Homebrew (macOS, Linux)
 
