@@ -1,5 +1,5 @@
 # Builds the standalone programs and tries them on real systems.
-# A version tag also publishes them. A manual run only checks.
+# A version tag also publishes them, on GitHub and on npm. A manual run only checks.
 name: release
 on:
   push:
@@ -14,9 +14,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Tag and package version must match
+      - name: The tag, the changelog and the package list must be ready
         if: github.ref_type == 'tag'
-        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+        run: node scripts/check-release.js "$GITHUB_REF_NAME"
       - run: npm test
       - run: npm install --global bun@1.5.0
       - run: npm run build
@@ -121,3 +121,25 @@ jobs:
           git add Formula bucket
           git commit -m "Update packages to $GITHUB_REF_NAME"
           git push
+
+  # Needs a trusted publisher on npmjs.com and the repository variable NPM_PUBLISH,
+  # see CONTRIBUTING.md. No npm token is stored anywhere.
+  npm:
+    if: github.ref_type == 'tag' && vars.NPM_PUBLISH == 'stage'
+    needs: [linux, macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Offer the version to npm, where the owner approves it
+        run: |
+          npm install --global npm@^11.15.0
+          npm stage publish

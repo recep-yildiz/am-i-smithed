@@ -36,7 +36,7 @@ Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS C
 
 Listeler yayımlanmış kaynaklardan geliyor:
 
-- **Paketler:** [OSV](https://osv.dev) kayıtlarından yaklaşık 226.000 npm ve 12.000 PyPI paketi. Liste aracın içinde gelir, çıktıda tarihi yazar.
+- **Paketler:** [OSV](https://osv.dev) kayıtlarından yaklaşık 226.000 npm ve 12.000 PyPI paketi. Liste aracın içinde gelir, sonraki sürüm için her gün yenilenir, çıktıda tarihi yazar.
 - **Saldırılar:** [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/), [AI-Hulud](https://www.air.security/blog-posts/ai-hulud) ([ek kaynak](https://blog.gitguardian.com/ai-hulud-reused-github-accounts/)), [testmetest](https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/), [Cursor'daki sahte Claude Code eklentisi](https://www.stepsecurity.io/blog/claude-code-extension-trojanized) ve [ClawHavoc](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/).
 
 ## Benzer araçlardan farkı
@@ -78,6 +78,7 @@ am-i-smithed --here         # ajanlarının hatırladığı projeler olmadan
 | `--details` ya da `--red-pill` | Teknik rapor |
 | `--json` | Aynı rapor, betikler için |
 | `--lang en` ya da `--lang tr` | Dil. Varsayılan, sistem dilidir. |
+| `--package-list <dosya>` | Araçla gelenden [daha yeni bir paket listesi](data/README.md) |
 | `--list` | Bilinen saldırılar |
 
 Çıkış kodları: `0` iz yok ya da yalnızca zayıf iz, `1` iz bulundu, `2` kontrol yapılamadı.
@@ -94,7 +95,6 @@ am-i-smithed --here         # ajanlarının hatırladığı projeler olmadan
 - Yeni ya da bildirilmemiş tehditleri kaçırır. Antivirüs değildir.
 - Saldırganlar adları ve dosyaları değiştirir, yalnızca yayımlanmış olanlar bilinir.
 - Ajan programının içinde gelen eklentiler listelenmez. Uzak sunucuların ve claude.ai bağlayıcılarının yalnızca adı görünür.
-- OpenCode'un yeni sürümleri projelerini bir veritabanında tutuyor, bu okunmuyor. Çıktı bunu söyler, klasörleri komuta kendin ekleyebilirsin.
 - Projenin yalnızca o an açık olan dalı okunur, GitHub hesabının içine bakılmaz.
 
 ## Katkı

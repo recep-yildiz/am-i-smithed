@@ -44,7 +44,7 @@ export function scan({ campaigns, machine, folders, here = false, loadPackages =
     coverage: {
       folders,
       repos: repos.length,
-      projects: here ? null : { byAgent: countByAgent(projects), missing: known.missing, unreadable: known.unreadable, folders: projects.map(({ folder }) => folder) },
+      projects: here ? null : { byAgent: countByAgent(projects), missing: known.missing, folders: projects.map(({ folder }) => folder) },
       skillFolders,
       historyFiles: countHistoryFiles(machine, coverage),
       filesRead: coverage.filesRead.size,

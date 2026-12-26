@@ -1,0 +1,62 @@
+# Builds the malicious package list from OSV every day. The result replaces the only
+# commit of the branch "package-list", so that the history of main does not grow.
+# A pull request that changes the script builds the list as a test and publishes nothing.
+name: package list
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: [scripts/update-packages.js, src/packages.js, .github/workflows/package-list.yml]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency: package-list-${{ github.ref }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Download the OSV exports
+        run: |
+          mkdir "$RUNNER_TEMP/osv"
+          for name in npm PyPI; do
+            curl --fail --silent --show-error --retry 3 -o "$RUNNER_TEMP/osv/$name.zip" "https://osv-vulnerabilities.storage.googleapis.com/$name/all.zip"
+          done
+      - name: Build the list, unless too many names would disappear
+        run: node scripts/update-packages.js "$RUNNER_TEMP/osv" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: The tool can read it
+        run: npm test && node bin/am-i-smithed.js --lang en --package-list data/malicious-packages.txt.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: package-list
+          path: data/malicious-packages.txt.gz
+          retention-days: 3
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: package-list, path: new }
+      - name: Replace the branch
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git switch --orphan package-list
+          mv new/malicious-packages.txt.gz .
+          git add malicious-packages.txt.gz
+          git commit -m "Malicious package list of $(date -u +%F)"
+          git push --force origin package-list

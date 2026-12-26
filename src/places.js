@@ -44,7 +44,7 @@ const APP_DATA_DIRS = ['Library/Application Support', '.config', 'AppData/Roamin
 const SOURCE_FILES = ['.agents/.skill-lock.json', 'skills-lock.json', '.claude/plugins/known_marketplaces.json',
   '.clawhub/lock.json', '.clawdhub/lock.json', '.openclaw/workspace/.clawhub/lock.json'];
 
-/** Records that name the projects an agent was used in, and the reader in projects.js for each. */
+/** Records that name the projects an agent was used in, the reader in projects.js for each, and the column in a database. */
 const PROJECT_RECORDS = [
   ['Claude Code', 'claude', '.claude.json'],
   ['Codex', 'codex', '.codex/config.toml'],
@@ -52,6 +52,9 @@ const PROJECT_RECORDS = [
   ['Gemini CLI', 'geminiTrust', '.gemini/trustedFolders.json'],
   ['OpenCode', 'openCodeProject', '.local/share/opencode/storage/project/*.json'],
   ['OpenCode', 'openCodeSession', '.local/share/opencode/storage/session/*/*.json'],
+  ['Codex', 'database', '.codex/state_*.sqlite', 'threads.cwd'],
+  ['OpenCode', 'database', '.local/share/opencode/opencode*.db', 'project.worktree'],
+  ['OpenCode', 'database', '.local/share/opencode/opencode*.db', 'session.directory'],
   ['OpenClaw', 'openClaw', '.openclaw/openclaw.json'],
 ];
 const EDITORS = { Code: 'VS Code', 'Code - Insiders': 'VS Code', VSCodium: 'VSCodium', Cursor: 'Cursor', Windsurf: 'Windsurf' };
@@ -178,12 +181,12 @@ function inAppFolders(names) {
   return APP_DATA_DIRS.flatMap((dir) => names.map((name) => `${dir}/${name}`));
 }
 
-/** @returns {{ agent: string, reader: string, pattern: string }[]} */
+/** @returns {{ agent: string, reader: string, pattern: string, column?: string }[]} */
 export function projectRecords(machine) {
   const editors = Object.entries(EDITORS)
     .flatMap(([folder, agent]) => inAppFolders([`${folder}/User/workspaceStorage/*/workspace.json`]).map((name) => [agent, 'editor', name]));
   return [...PROJECT_RECORDS, ...editors]
-    .flatMap(([agent, reader, name]) => inHomes(machine, [name]).map((pattern) => ({ agent, reader, pattern })));
+    .flatMap(([agent, reader, name, column]) => inHomes(machine, [name]).map((pattern) => ({ agent, reader, pattern, column })));
 }
 
 export function configFiles(machine, projects) {

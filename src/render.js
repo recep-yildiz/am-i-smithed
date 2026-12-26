@@ -74,7 +74,6 @@ function describeProjects(projects, { t, show, details }) {
     t.projects(projects.folders.length, agents),
     ...(details ? projects.folders.map((folder) => `  ${show(folder)}`) : []),
     ...(projects.missing > 0 ? [t.projectsMissing(projects.missing)] : []),
-    ...projects.unreadable.map(t.projectsUnreadable),
   ];
 }
 

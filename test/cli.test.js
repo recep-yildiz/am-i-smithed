@@ -46,7 +46,9 @@ test('the tool only reads: no network, no programs, no writes', () => {
     const code = fs.readFileSync(path.join(src, name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const modules = [...code.matchAll(/from '(node:[^']+)'/g)].map((match) => match[1]);
     for (const module of modules) assert.ok(['node:fs', 'node:os', 'node:path', 'node:crypto', 'node:url', 'node:zlib'].includes(module), `${name}: ${module}`);
-    assert.doesNotMatch(code, /\bfetch\(|\bimport\(|\beval\(|fs\.(write|append|rm|unlink|rename|copy|mkdir|chmod|create|open|truncate|symlink|link)/, name);
+    // Opening a file is allowed only when it says 'r', which cannot write.
+    const rest = code.replaceAll("fs.openSync(file, 'r')", '');
+    assert.doesNotMatch(rest, /\bfetch\(|\bimport\(|\beval\(|fs\.(write|append|rm|unlink|rename|copy|mkdir|chmod|create|open|truncate|symlink|link)/, name);
   }
 });
 

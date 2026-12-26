@@ -6,14 +6,14 @@
  * @property {{ folder: string, agents: string[] }[]} found
  * @property {number} missing        recorded folders that are deleted or on another computer
  * @property {string[]} skillFolders  extra skill folders named in the settings of OpenClaw
- * @property {string[]} unreadable   agents whose records are in a database that is not read
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseJson, parseToml } from './config.js';
 import { expandGlob, readFile, statPath } from './files.js';
-import { homes, inHomes, projectRecords } from './places.js';
+import { homes, projectRecords } from './places.js';
+import { readColumn } from './sqlite.js';
 
 const WINDOWS_PATH = /^([a-z]):[\\/](.*)$/i;
 
@@ -61,10 +61,11 @@ export function knownProjects(machine, coverage) {
   const missing = new Set();
   const skillFolders = new Set();
 
-  for (const { agent, reader, pattern } of projectRecords(machine)) {
+  for (const { agent, reader, pattern, column } of projectRecords(machine)) {
     for (const file of expandGlob(pattern, coverage)) {
-      const record = readRecord(file, coverage);
-      for (const recorded of READERS[reader](record, coverage)) {
+      const record = reader === 'database' ? null : readRecord(file, coverage);
+      const folders = record ? READERS[reader](record, coverage) : readColumn(file, ...column.split('.'), coverage);
+      for (const recorded of folders) {
         const folder = localFolder(recorded, machine);
         if (!folder || isTooWide(folder, places)) continue;
         const real = realFolder(folder, coverage);
@@ -74,12 +75,10 @@ export function knownProjects(machine, coverage) {
       if (reader === 'openClaw') openClawSkillFolders(record, machine).forEach((folder) => skillFolders.add(folder));
     }
   }
-  const databases = inHomes(machine, ['.local/share/opencode/opencode.db']).flatMap((pattern) => expandGlob(pattern, coverage));
   return {
     found: [...agentsByFolder].map(([folder, agents]) => ({ folder, agents: [...agents] })),
     missing: missing.size,
     skillFolders: [...skillFolders],
-    unreadable: databases.some((file) => statPath(file, coverage)) ? ['OpenCode'] : [],
   };
 }
 

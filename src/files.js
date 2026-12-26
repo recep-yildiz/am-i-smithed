@@ -42,6 +42,36 @@ export function readFile(file, coverage) {
   }
 }
 
+/**
+ * Opens a file that may be too large to read as a whole, and passes a function to `use`
+ * that reads a part of it. Returns what `use` returns, or null when that fails.
+ *
+ * @param {(read: (position: number, length: number) => Buffer) => any} use
+ * @param {() => any} [missing]  called instead when there is no such file
+ */
+export function withFile(file, coverage, use, missing) {
+  let handle;
+  try {
+    handle = fs.openSync(file, 'r');
+  } catch (error) {
+    coverage.failed(file, error);
+    return missing && MISSING.has(error.code) ? use(missing()) : null;
+  }
+  try {
+    const result = use((position, length) => {
+      const data = Buffer.alloc(length);
+      return data.subarray(0, fs.readSync(handle, data, 0, length, position));
+    });
+    coverage.filesRead.add(file);
+    return result;
+  } catch (error) {
+    coverage.skip(file, error.code ?? error.message);
+    return null;
+  } finally {
+    fs.closeSync(handle);
+  }
+}
+
 /** Returns the file's stats, or null if it is missing or unreadable. */
 export function statPath(file, coverage) {
   try {

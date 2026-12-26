@@ -1,0 +1,28 @@
+name: Wrong result
+description: Something harmless was reported, or something known was missed
+labels: [wrong result]
+body:
+  - type: markdown
+    attributes:
+      value: Remove names, tokens and private paths first.
+  - type: textarea
+    id: result
+    attributes:
+      label: What the tool said
+      description: The part about this add-on from `npx am-i-smithed --details`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: 0.6.0, macOS
+    validations:
+      required: true

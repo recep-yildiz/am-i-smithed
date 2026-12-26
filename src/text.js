@@ -40,7 +40,6 @@ export const TEXT = {
     installedFrom: 'installed from',
     projects: (n, agents) => `projects your agents remember: ${n}${n > 0 ? ` (${agents.join(', ')})` : ''}`,
     projectsMissing: (n) => `projects they remember that are not on this computer now: ${n}`,
-    projectsUnreadable: (agent) => `not checked: ${agent} keeps its projects in a database. Add their folders to the command`,
     projectsLeftOut: 'projects your agents remember: left out (--here)',
     listDate: (list) => `malicious package list: ${list.updated} (${list.npm.toLocaleString('en')} npm, ${list.pypi.toLocaleString('en')} PyPI)`,
     listOld: (days) => `The list is ${days} days old. Newer packages will be missed. Run npx am-i-smithed@latest`,
@@ -74,6 +73,8 @@ Options:
   --red-pill        technical report: what was compared for each add-on and
                     what was not (also: --details)
   --here            leave out the projects your agents remember
+  --package-list <file>
+                    use a newer malicious package list than the bundled one
   --list            list the known attacks
   --no-color        plain text
   -v, --version     show the version
@@ -82,6 +83,7 @@ Options:
 Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     unknown: (arg) => `Unknown option: ${arg}`,
     badLang: 'Choose --lang en or --lang tr',
+    noList: 'Name the file after --package-list',
     notFolder: (dir) => `Not a folder: ${dir}`,
   },
   tr: {
@@ -117,7 +119,6 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     installedFrom: 'kurulduğu yer',
     projects: (n, agents) => `ajanlarının hatırladığı proje: ${n}${n > 0 ? ` (${agents.join(', ')})` : ''}`,
     projectsMissing: (n) => `hatırladıkları ama şu an bu bilgisayarda olmayan proje: ${n}`,
-    projectsUnreadable: (agent) => `kontrol edilemeyen: ${agent} projelerini bir veritabanında tutuyor. Klasörlerini komuta ekle`,
     projectsLeftOut: 'ajanlarının hatırladığı projeler: atlandı (--here)',
     listDate: (list) => `zararlı paket listesi: ${list.updated} (${list.npm.toLocaleString('tr')} npm, ${list.pypi.toLocaleString('tr')} PyPI)`,
     listOld: (days) => `Liste ${days} gün önce hazırlanmış. Daha yeni paketleri kaçırır. Şunu çalıştır: npx am-i-smithed@latest`,
@@ -151,6 +152,8 @@ Seçenekler:
   --red-pill        teknik rapor: her öğe için neyin karşılaştırıldığı ve
                     neyin kontrol edilemediği (ya da: --details)
   --here            ajanlarının hatırladığı projeleri atla
+  --package-list <dosya>
+                    araçla gelenden daha yeni bir zararlı paket listesi kullan
   --list            bilinen saldırıları listele
   --no-color        renksiz çıktı
   -v, --version     sürümü göster
@@ -159,6 +162,7 @@ Seçenekler:
 Çıkış kodları: 0 iz yok ya da yalnızca zayıf iz, 1 iz bulundu, 2 kontrol yapılamadı`,
     unknown: (arg) => `Bilinmeyen seçenek: ${arg}`,
     badLang: '--lang en ya da --lang tr seç',
+    noList: '--package-list seçeneğinden sonra dosyayı yaz',
     notFolder: (dir) => `Klasör değil: ${dir}`,
   },
 };

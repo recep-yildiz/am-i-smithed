@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import { readCampaigns } from '../src/campaigns.js';
 import { CHECK_TYPES } from '../src/checks.js';
@@ -6,6 +7,32 @@ import { LANGUAGES } from '../src/text.js';
 
 const translated = (value) => LANGUAGES.every((lang) => value[lang]?.length > 0);
 const sameLength = (value) => value.en.length === value.tr.length;
+
+/** Honest places that also host malicious things. The place alone must never be a trace. */
+const SHARED_HOSTS = new Set([
+  'github.com', 'raw.githubusercontent.com', 'gist.github.com', 'gitlab.com', 'npmjs.com', 'www.npmjs.com', 'registry.npmjs.org', 'pypi.org',
+  'surge.sh', 'vercel.app', 'netlify.app', 'pages.dev', 'workers.dev', 'trycloudflare.com', 'loca.lt', 'lhr.life', 'app.lhr.life', 'free.pinggy.net',
+  'rentry.co', 'pastebin.com', 'skills.sh', 'clawhub.ai', 'huggingface.co', 'discord.com', 'webhook.site', 'localhost', '127.0.0.1',
+]);
+const folder = new URL('../campaigns/', import.meta.url);
+
+test('the campaigns folder holds only text about attacks, never samples', () => {
+  for (const name of fs.readdirSync(folder)) {
+    assert.match(name, /^[a-z0-9-]+\.(json|txt)$/);
+    assert.ok(!fs.readFileSync(new URL(name, folder)).includes(0), name);
+  }
+});
+
+for (const name of fs.readdirSync(folder).filter((file) => file.endsWith('.txt'))) {
+  test(`${name}: every line is one complete address or owner/repo`, () => {
+    const lines = fs.readFileSync(new URL(name, folder), 'utf8').trim().split(/\r?\n/);
+    assert.equal(new Set(lines).size, lines.length, 'a line is there twice');
+    for (const line of lines) {
+      assert.match(line.toLowerCase(), /^([\w-]+(\.[\w-]+)+|[\w.-]+\/[\w.-]+)$/, line);
+      assert.ok(!SHARED_HOSTS.has(line.toLowerCase()), `${line} also hosts honest projects`);
+    }
+  });
+}
 
 for (const campaign of readCampaigns()) {
   test(`${campaign.id}: required fields and translations`, () => {

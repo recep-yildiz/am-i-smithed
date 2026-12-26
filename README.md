@@ -36,7 +36,7 @@ It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, 
 
 The lists come from published sources:
 
-- **Packages:** about 226,000 npm and 12,000 PyPI packages from [OSV](https://osv.dev). The list is part of the tool, and the output shows its date.
+- **Packages:** about 226,000 npm and 12,000 PyPI packages from [OSV](https://osv.dev). The list is part of the tool, is rebuilt every day for the next version, and the output shows its date.
 - **Attacks:** [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/), [AI-Hulud](https://www.air.security/blog-posts/ai-hulud) ([more](https://blog.gitguardian.com/ai-hulud-reused-github-accounts/)), [testmetest](https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/), [the fake Claude Code extension in Cursor](https://www.stepsecurity.io/blog/claude-code-extension-trojanized) and [ClawHavoc](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/).
 
 ## How it differs from other tools
@@ -78,6 +78,7 @@ am-i-smithed --here         # without the projects your agents remember
 | `--details` or `--red-pill` | The technical report |
 | `--json` | The same report for scripts |
 | `--lang en` or `--lang tr` | The language. It follows your system by default. |
+| `--package-list <file>` | A [newer package list](data/README.md) than the bundled one |
 | `--list` | The known attacks |
 
 Exit codes: `0` nothing or only weak traces, `1` traces found, `2` the check failed.
@@ -94,7 +95,6 @@ Exit codes: `0` nothing or only weak traces, `1` traces found, `2` the check fai
 - New or unreported threats are missed. It is not an antivirus.
 - Attackers change names and files, and only published ones are known.
 - Plugins built into an agent program are not listed. Remote servers and claude.ai connectors can only be named.
-- Newer versions of OpenCode keep their projects in a database that is not read. The output says so, and you can name the folders yourself.
 - Only the checked-out branch of a project is read, and nothing inside your GitHub account.
 
 ## Contributing

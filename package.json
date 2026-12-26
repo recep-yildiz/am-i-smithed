@@ -1,6 +1,6 @@
 {
   "name": "am-i-smithed",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Is my AI agent compromised? Checks your skills, agents, MCP servers, hooks and plugins against known malicious ones. Read-only, offline, no dependencies.",
   "type": "module",
   "bin": { "am-i-smithed": "bin/am-i-smithed.js" },

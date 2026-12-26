@@ -111,13 +111,6 @@ test('folders of other projects are listed with --details only, and never in --j
   assert.deepEqual([shown(), shown('--json'), shown('--details')], [false, false, true]);
 });
 
-test('a database of OpenCode is named as a gap', (t) => {
-  const pc = fakeComputer(t);
-  pc.write(pc.home, '.local/share/opencode/opencode.db', 'x');
-  assert.deepEqual(run(pc).coverage.projects.unreadable, ['OpenCode']);
-  assert.match(call(pc, '--lang', 'en').text, /OpenCode keeps its projects in a database/);
-});
-
 test('Windows paths are followed from Linux inside Windows', { skip: process.platform === 'win32' }, (t) => {
   const pc = fakeComputer(t, { windowsDrive: true });
   pc.write(pc.drive, 'work/app/.mcp.json', BAD_SERVER);
