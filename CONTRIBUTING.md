@@ -74,8 +74,9 @@ The rules: read only, no network, no dependencies, and never report "safe".
 ## Release
 
 1. Update `CHANGELOG.md` and refresh the [malicious package list](data/README.md).
-2. Set the new version in `package.json`, `plugin/.claude-plugin/plugin.json` and the skill, and merge it. A test checks that they agree.
-3. Publish the package on npm, because the skill runs exactly that version.
+2. Set the new version in `package.json` and merge it.
+3. Publish the package on npm and write the date in `CHANGELOG.md`.
 4. Publish a release with a matching new tag, for example `v0.2.0`, or push the tag yourself.
+5. Set the same version in `plugin/.claude-plugin/plugin.json` and the skill, and update the skill for what is new. A test fails if the plugin names a version without a release date, because people get the plugin from `main`.
 
 The `release` workflow builds every program, tries them on Linux, Alpine, macOS and Windows, installs them with Homebrew and Scoop, and only then adds them to the release. Do not edit `Formula/` and `bucket/` by hand.

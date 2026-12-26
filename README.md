@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/banner.svg" alt="am-i-smithed: Is my AI agent compromised? Five robots are checked one by one, and the fourth turns out to be Knockoff, a violet creature behind a robot mask." width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="am-i-smithed: Is my AI agent compromised? Five robots are checked one by one, and the fourth turns out to be Knockoff, whose eyes light up red behind a cracked robot mask." width="100%"></p>
 
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
-Meet Knockoff, the violet one behind the robot mask. It looks like one of your own until somebody checks. Attacks on AI coding agents work much the same way: a helpful looking skill or a settings file in a cloned project, and your own agent works for somebody else.
+Meet Knockoff, the one with red eyes behind a cracked robot mask. It looks like one of your own until somebody checks. Attacks on AI coding agents work much the same way: a helpful looking skill or a settings file in a cloned project, and your own agent works for somebody else.
 
 **am-i-smithed** checks the skills, agents, MCP servers, hooks and plugins you use against known malicious ones, and looks for the traces that known attacks leave behind. It reads files and does nothing else.
 

@@ -183,10 +183,11 @@ test('the testmetest hook is found, a small init.js is not its payload', (t) => 
   assert.deepEqual(run(pc).findings.map((finding) => finding.check), ['repo-hook']);
 });
 
-test('the agent skill runs the version it was released with', () => {
+test('the agent skill runs one version, which was published on npm', () => {
   const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-  const { version } = JSON.parse(read('package.json'));
-  assert.equal(JSON.parse(read('plugin/.claude-plugin/plugin.json')).version, version);
+  const { version } = JSON.parse(read('plugin/.claude-plugin/plugin.json'));
+  // Published versions have a date in the changelog, the others say so.
+  assert.match(read('CHANGELOG.md'), new RegExp(`^## ${version.replaceAll('.', '\\.')} \\(\\d{4}-\\d{2}-\\d{2}\\)$`, 'm'));
   const used = [...read('plugin/skills/smith-check/SKILL.md').matchAll(/am-i-smithed@([\d.]+\d)/g)].map((found) => found[1]);
   assert.ok(used.length > 0 && used.every((found) => found === version), used.join());
 });
