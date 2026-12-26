@@ -12,6 +12,7 @@
 - Fixed a package name followed by a comma or a full stop, which was missed.
 - Fixed commands with quotes inside a path, and commands written as a list in scripts.
 - Changed `--json`: new fields `version`, `packageList`, `filesCompared`, `packages` and `notChecked`.
+- Changed the banner: the fourth robot is now Knockoff, a character of our own.
 - Removed Homebrew, Scoop and the downloads from the README until the first GitHub release.
 
 ## 0.3.1 (not on npm)

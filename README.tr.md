@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/banner.svg" alt="am-i-smithed: Yapay zekâ ajanım ele geçirildi mi? Beş robot sırayla kontrol ediliyor, dördüncüsü zararlı diye işaretleniyor." width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="am-i-smithed: Yapay zekâ ajanım ele geçirildi mi? Beş robot sırayla kontrol ediliyor, dördüncüsünün maskesi düşüyor ve altından mor yaratık Knockoff çıkıyor." width="100%"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
-Ajan Smith kapıyı çalmaz. Güvendiğin birine yaklaşır ve onu kendi kopyasına çevirir. Yapay zekâ ajanlarına yapılan saldırılar da buna benziyor: işe yarar görünen bir skill ya da indirdiğin projedeki bir ayar dosyası, sonra kendi ajanın başkası için çalışıyor.
+Robot maskesinin arkasındaki mor yaratık Knockoff'la tanış. Biri kontrol edene kadar seninkilerden biri gibi görünür. Yapay zekâ ajanlarına yapılan saldırılar da buna benziyor: işe yarar görünen bir skill ya da indirdiğin projedeki bir ayar dosyası, sonra kendi ajanın başkası için çalışıyor.
 
 **am-i-smithed** kullandığın skill, ajan, MCP sunucusu, hook ve eklentileri bilinen zararlılarla karşılaştırır, bilinen saldırıların bıraktığı izleri arar. Yalnızca dosya okur, başka bir şey yapmaz.
 
