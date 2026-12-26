@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseJson, parseToml } from './config.js';
-import { expandGlob, readFile, statPath } from './files.js';
+import { expandGlob, readFile, statPath, understand } from './files.js';
 import { homes, projectRecords } from './places.js';
 import { readColumn } from './sqlite.js';
 
@@ -64,7 +64,7 @@ export function knownProjects(machine, coverage) {
   for (const { agent, reader, pattern, column } of projectRecords(machine)) {
     for (const file of expandGlob(pattern, coverage)) {
       const record = reader === 'database' ? null : readRecord(file, coverage);
-      const folders = record ? READERS[reader](record, coverage) : readColumn(file, ...column.split('.'), coverage);
+      const folders = record ? understand(file, coverage, () => READERS[reader](record, coverage), []) : readColumn(file, ...column.split('.'), coverage);
       for (const recorded of folders) {
         const folder = localFolder(recorded, machine);
         if (!folder || isTooWide(folder, places)) continue;
@@ -72,7 +72,7 @@ export function knownProjects(machine, coverage) {
         if (real) agentsByFolder.set(real, (agentsByFolder.get(real) ?? new Set()).add(agent));
         else missing.add(folder);
       }
-      if (reader === 'openClaw') openClawSkillFolders(record, machine).forEach((folder) => skillFolders.add(folder));
+      if (reader === 'openClaw') understand(file, coverage, () => openClawSkillFolders(record, machine), []).forEach((folder) => skillFolders.add(folder));
     }
   }
   return {
@@ -86,8 +86,11 @@ function readRecord(file, coverage) {
   const text = readFile(file, coverage)?.toString('utf8');
   if (!text) return {};
   const record = file.endsWith('.toml') ? parseToml(text) : parseJson(text);
-  if (!record) coverage.skip(file, 'not valid');
-  return record ?? {};
+  if (!record || typeof record !== 'object') {
+    coverage.skip(file, 'not valid');
+    return {};
+  }
+  return record;
 }
 
 /** Turns a recorded path into one that can be opened here, or null when there is none. */

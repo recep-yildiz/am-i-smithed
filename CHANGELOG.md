@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.6.0 (not released yet)
+## 0.7.0 (not released yet)
+
+- Added many more ways to start a package, such as `npm x`, `pnpm -g add`, `deno run npm:`, `npm create`, `pip download` and `uv run --with`, and commands that are split over lines, use a variable or are encoded in Base64.
+- Added known addresses that are written as a subdomain, as one number or in encoded text.
+- Added packages named in `package.json`, `pyproject.toml`, imports and the header of a Python script, and commands in YAML, JSON, Dockerfiles, notebooks and UTF-16 scripts.
+- Added archives, programs and bridges such as `mcp-remote` to what is named as not checked.
+- Fixed damaged settings and lockfiles, which could stop the whole check. They are now reported, and the rest is still checked.
+- Fixed text that was made to keep the check busy, and links that lead out of a skill.
+- Fixed false alarms for the empty packages that npm leaves in place of removed ones, for built-in Node.js modules and for ordinary sentences.
+
+## 0.6.0 (2026-12-26)
 
 - Added a daily job that rebuilds the malicious package list from OSV, and `--package-list` to use a newer list than the bundled one.
 - Added 46 addresses and 3 files to LeaderboardCoup that were published after the first report.

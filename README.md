@@ -26,10 +26,10 @@ There are no scores. `--details` prints a technical report: what was compared fo
 
 | Add-on | Compared |
 |---|---|
-| Skills, plugins | Every file with known malicious files, every text file with known addresses, and the packages named in instructions, scripts and dependency files |
+| Skills, plugins | Every file with known malicious files, every text file with known addresses, and the packages named in instructions, scripts and dependency files, also when they are split over lines or encoded in Base64 |
 | Hooks, MCP servers | The package they start, the local script they run, and the addresses in both |
 | Agents, commands | Known addresses, and the packages they tell the agent to run |
-| Projects | Lockfiles of npm, pnpm, Yarn, Bun, uv, Poetry and Pipenv, `requirements.txt`, and planted settings files |
+| Projects | `package.json`, `pyproject.toml`, lockfiles of npm, pnpm, Yarn, Bun, uv, Poetry and Pipenv, `requirements.txt`, and planted settings files |
 | This computer | Packages installed by npm, pnpm, uv and pipx, files left by known attacks, and command history |
 
 It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code and Windsurf, for your user and in every project your agents remember. It finds those through the records that Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, Cursor and Windsurf keep on the computer, and follows settings folders that were moved, such as `CLAUDE_CONFIG_DIR` and `CODEX_HOME`.
@@ -88,7 +88,7 @@ Exit codes: `0` nothing or only weak traces, `1` traces found, `2` the check fai
 - **Read only and offline.** It changes nothing, sends nothing and runs nothing it finds. A test fails if the source starts to use network, process or file writing functions.
 - **No secrets in the output.** Commands from your history, hooks and MCP servers are never printed.
 - **No dependencies.**
-- **Every claim here is tested** on Windows, macOS and Linux with harmless samples. See [evidence.test.js](test/evidence.test.js). It has never been run against real malware.
+- **Every claim here is tested** on Windows, macOS and Linux with harmless samples. See [evidence.test.js](test/evidence.test.js), and [robust.test.js](test/robust.test.js) for hidden, damaged and hostile files. It has never been run against real malware.
 
 ## Limits
 

@@ -36,6 +36,9 @@ export function readPackageList(file = LIST_FILE) {
   throw new Error(`Not a package list: ${file}`);
 }
 
+/** npm replaces a removed package with an empty one, whose version says "-security". It does no harm. */
+export const isPlaceholder = (version) => String(version).includes('-security');
+
 /**
  * Compares a package with the list.
  *
@@ -44,7 +47,7 @@ export function readPackageList(file = LIST_FILE) {
  */
 export function matchPackage(lists, { ecosystem, name, version }) {
   const recorded = lists[ecosystem].get(name);
-  if (!recorded) return null;
+  if (!recorded || isPlaceholder(version)) return null;
   if (recorded === '*') return 'strong';
   if (recorded === '?' || !version) return 'weak';
   return recorded.split(',').some((part) => covers(part, version)) ? 'strong' : null;

@@ -66,6 +66,7 @@ Match complete names. A common suffix or a popular skill name also belongs to ho
 | `src/examine.js` | What one add-on runs, and what of it cannot be checked |
 | `src/lockfiles.js` | Reads the lockfiles of package managers |
 | `src/commands.js` | Finds the packages that a command runs |
+| `src/unwrap.js` | Joins, fills in and decodes text before commands are searched in it |
 | `src/packages.js` | Compares packages with the malicious package list |
 | `src/projects.js` | Finds the projects that agents remember |
 | `src/sqlite.js` | Reads the project lists that agents keep in a database |

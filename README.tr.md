@@ -26,10 +26,10 @@ Puan yok. `--details` teknik bir rapor verir: her öğe için neyin karşılaşt
 
 | Öğe | Karşılaştırılan |
 |---|---|
-| Skill'ler, eklentiler | Bütün dosyalar bilinen zararlı dosyalarla, bütün metin dosyaları bilinen adreslerle. Ayrıca talimatlarda, betiklerde ve bağımlılık dosyalarında adı geçen paketler |
+| Skill'ler, eklentiler | Bütün dosyalar bilinen zararlı dosyalarla, bütün metin dosyaları bilinen adreslerle. Ayrıca talimatlarda, betiklerde ve bağımlılık dosyalarında adı geçen paketler (satırlara bölünmüş ya da Base64 ile gizlenmiş olsa da) |
 | Hook'lar, MCP sunucuları | Başlattıkları paket, çalıştırdıkları yerel betik ve ikisinin içindeki adresler |
 | Ajanlar, komutlar | Bilinen adresler ve ajana çalıştırmasını söyledikleri paketler |
-| Projeler | npm, pnpm, Yarn, Bun, uv, Poetry ve Pipenv kilit dosyaları, `requirements.txt` ve yerleştirilmiş ayar dosyaları |
+| Projeler | `package.json`, `pyproject.toml`, npm, pnpm, Yarn, Bun, uv, Poetry ve Pipenv kilit dosyaları, `requirements.txt` ve yerleştirilmiş ayar dosyaları |
 | Bu bilgisayar | npm, pnpm, uv ve pipx ile kurulan paketler, bilinen saldırıların bıraktığı dosyalar ve komut geçmişi |
 
 Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code ve Windsurf klasörlerine hem kullanıcı klasöründe hem de ajanlarının hatırladığı bütün projelerde bakar. Projeleri Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, Cursor ve Windsurf'ün bilgisayarda tuttuğu kayıtlardan bulur. `CLAUDE_CONFIG_DIR` ve `CODEX_HOME` gibi ayarlarla taşınmış klasörleri de izler.
@@ -88,7 +88,7 @@ am-i-smithed --here         # ajanlarının hatırladığı projeler olmadan
 - **Yalnızca okur, internete bağlanmaz.** Hiçbir şeyi değiştirmez, göndermez, bulduğunu çalıştırmaz. Kaynak kod ağ, program çalıştırma ya da dosya yazma işlevleri kullanmaya başlarsa bir test hata verir.
 - **Çıktıda gizli bilgi yok.** Geçmişindeki, hook'larındaki ve MCP sunucularındaki komutlar asla yazdırılmaz.
 - **Bağımlılık yok.**
-- **Buradaki her iddia** Windows, macOS ve Linux'ta zararsız örneklerle **test ediliyor.** Bkz. [evidence.test.js](test/evidence.test.js). Gerçek zararlı yazılımla hiç denenmedi.
+- **Buradaki her iddia** Windows, macOS ve Linux'ta zararsız örneklerle **test ediliyor.** Bkz. [evidence.test.js](test/evidence.test.js), gizlenmiş, bozuk ve kötü niyetli dosyalar için [robust.test.js](test/robust.test.js). Gerçek zararlı yazılımla hiç denenmedi.
 
 ## Sınırları
 

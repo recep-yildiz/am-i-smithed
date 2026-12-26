@@ -14,7 +14,7 @@
 import path from 'node:path';
 import { readConfig } from './config.js';
 import { examineCommand, examineFiles } from './examine.js';
-import { expandGlob, readFile, statPath, walk } from './files.js';
+import { expandGlob, readFile, statPath, understand, walk } from './files.js';
 import { accountFiles, addOnRoots, configFiles, pluginRecords } from './places.js';
 
 const PLUGIN_CONFIGS = new Set(['.mcp.json', 'hooks.json', 'plugin.json']);
@@ -156,7 +156,7 @@ function parseObject(data) {
 function configItems(file, { machine, root, coverage }) {
   const text = readFile(file, coverage)?.toString('utf8');
   if (!text) return [];
-  const entries = readConfig(text, file.endsWith('.toml'));
+  const entries = understand(file, coverage, () => readConfig(text, file.endsWith('.toml')), []);
   if (!entries) {
     coverage.skip(file, 'not valid');
     return [];

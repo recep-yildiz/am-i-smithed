@@ -24,6 +24,19 @@ export class Coverage {
   }
 }
 
+/**
+ * Runs `read` on the contents of a file. A damaged or hostile file can make it fail in ways
+ * nobody thought of. That is a gap in the report, and must never stop the whole check.
+ */
+export function understand(file, coverage, read, otherwise) {
+  try {
+    return read();
+  } catch {
+    coverage.skip(file, 'could not be understood');
+    return otherwise;
+  }
+}
+
 /** Returns the contents, or null if the file is missing, unreadable or too large. */
 export function readFile(file, coverage) {
   try {
@@ -52,6 +65,8 @@ export function readFile(file, coverage) {
 export function withFile(file, coverage, use, missing) {
   let handle;
   try {
+    // Opening something other than a file, such as a pipe, could wait forever.
+    if (!fs.statSync(file).isFile()) return null;
     handle = fs.openSync(file, 'r');
   } catch (error) {
     coverage.failed(file, error);
@@ -136,18 +151,31 @@ export function pythonPackagesIn(folder, coverage) {
   });
 }
 
+const SYSTEM_FOLDER = /^\/(?:proc|sys|dev)(?:\/|$)/;
+
+/** A link to a folder around the add-on, such as the home folder, would drag in the whole disk. */
+function leadsAway(real, top) {
+  return SYSTEM_FOLDER.test(real) || (real !== top && top.startsWith(real.endsWith(path.sep) ? real : real + path.sep));
+}
+
 /**
  * Visits every file in a folder, hidden files and node_modules included, because
  * that is where real campaigns hid their loaders. Links are followed, each target once.
  */
 export function walk(root, coverage, visit) {
   const seen = new Set();
+  let top;
   const step = (dir, depth) => {
     let real;
     try {
       real = fs.realpathSync(dir);
     } catch (error) {
       coverage.failed(dir, error);
+      return;
+    }
+    top ??= real;
+    if (leadsAway(real, top)) {
+      coverage.skip(dir, 'a link to a much larger folder');
       return;
     }
     if (seen.has(real)) return;

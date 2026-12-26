@@ -22,7 +22,13 @@ Each version is released when its list is done and every new claim has a test. T
 - Forms to report an attack, and checks that reject a trace without a public source
 - Publishing from GitHub Actions, which waits for the owner to turn it on
 
-## 0.7: install without Node.js
+## 0.7: hard to fool (done)
+
+- Commands and addresses that are hidden, encoded, split or written in an unusual way
+- Damaged and hostile files, which must never stop or trap the check
+- A comparison with thousands of real skills and servers from npm, to find false alarms
+
+## 0.8: install without Node.js
 
 - Programs for Windows, macOS and Linux on the release page
 - Homebrew and Scoop
