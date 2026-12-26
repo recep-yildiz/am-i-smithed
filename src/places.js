@@ -9,6 +9,7 @@
  * @property {string} [histFile]  custom shell history location
  * @property {string[]} packageDirs  shared folders of installed npm packages
  * @property {string[]} drives    Windows system drives reachable from here
+ * @property {Record<string, string>} [moved]  folders in the home folder that were moved, and where to
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -32,7 +33,7 @@ const CONFIG_FILES = [
   '.mcp.json', '.claude.json', '.claude/settings.json', '.claude/settings.local.json',
   '.cursor/mcp.json', '.cursor/hooks.json', '.vscode/mcp.json', '.codex/config.toml', '.codex/hooks.json',
   '.gemini/settings.json', 'opencode.json', 'opencode.jsonc', '.config/opencode/opencode.json',
-  '.config/opencode/opencode.jsonc', '.codeium/windsurf/mcp_config.json',
+  '.config/opencode/opencode.jsonc', '.codeium/windsurf/mcp_config.json', '.openclaw/openclaw.json',
 ];
 
 /** The same for desktop apps, which keep their settings in a folder of the system. */
@@ -40,7 +41,20 @@ const APP_CONFIG_FILES = ['Claude/claude_desktop_config.json', 'Code/User/mcp.js
 const APP_DATA_DIRS = ['Library/Application Support', '.config', 'AppData/Roaming'];
 
 /** Records of where skills and plugins were installed from. */
-const SOURCE_FILES = ['.agents/.skill-lock.json', 'skills-lock.json', '.claude/plugins/known_marketplaces.json'];
+const SOURCE_FILES = ['.agents/.skill-lock.json', 'skills-lock.json', '.claude/plugins/known_marketplaces.json',
+  '.clawhub/lock.json', '.clawdhub/lock.json', '.openclaw/workspace/.clawhub/lock.json'];
+
+/** Records that name the projects an agent was used in, and the reader in projects.js for each. */
+const PROJECT_RECORDS = [
+  ['Claude Code', 'claude', '.claude.json'],
+  ['Codex', 'codex', '.codex/config.toml'],
+  ['Gemini CLI', 'geminiProjects', '.gemini/projects.json'],
+  ['Gemini CLI', 'geminiTrust', '.gemini/trustedFolders.json'],
+  ['OpenCode', 'openCodeProject', '.local/share/opencode/storage/project/*.json'],
+  ['OpenCode', 'openCodeSession', '.local/share/opencode/storage/session/*/*.json'],
+  ['OpenClaw', 'openClaw', '.openclaw/openclaw.json'],
+];
+const EDITORS = { Code: 'VS Code', 'Code - Insiders': 'VS Code', VSCodium: 'VSCodium', Cursor: 'Cursor', Windsurf: 'Windsurf' };
 
 /** What Claude Code remembers about installed plugins and about the account. */
 const PLUGIN_RECORDS = ['.claude/plugins/installed_plugins.json'];
@@ -74,6 +88,25 @@ function mountedWindowsDrives() {
   return ['/mnt/c', '/c', '/host/c'].filter((drive) => fs.existsSync(path.join(drive, 'Windows', 'System32')));
 }
 
+/**
+ * Settings folders that were moved with an environment variable. The usual places are
+ * still checked as well, because older files can remain there.
+ */
+export function movedFolders(env) {
+  const claude = env.CLAUDE_CONFIG_DIR;
+  const moved = {
+    '.claude': claude,
+    '.claude.json': claude && path.join(claude, '.claude.json'),
+    '.codex': env.CODEX_HOME,
+    '.gemini': env.GEMINI_CLI_HOME && path.join(env.GEMINI_CLI_HOME, '.gemini'),
+    '.openclaw': env.OPENCLAW_STATE_DIR,
+    '.openclaw/workspace': env.OPENCLAW_WORKSPACE_DIR,
+    '.config/opencode': env.XDG_CONFIG_HOME && path.join(env.XDG_CONFIG_HOME, 'opencode'),
+    '.local/share/opencode': env.XDG_DATA_HOME && path.join(env.XDG_DATA_HOME, 'opencode'),
+  };
+  return Object.fromEntries(Object.entries(moved).filter(([, folder]) => folder).map(([name, folder]) => [name, path.resolve(folder)]));
+}
+
 /** @returns {Machine} */
 export function currentMachine() {
   const windows = process.platform === 'win32';
@@ -84,6 +117,7 @@ export function currentMachine() {
     appData: process.env.APPDATA,
     histFile: process.env.HISTFILE,
     packageDirs: windows ? [] : SYSTEM_PACKAGE_DIRS,
+    moved: movedFolders(process.env),
     drives: windows ? [`${process.env.SystemDrive ?? 'C:'}\\`] : mountedWindowsDrives(),
   };
 }
@@ -99,13 +133,21 @@ function windowsHomes(machine) {
 }
 
 /** Home folders worth checking, as patterns that may contain "*". */
-function homes(machine) {
+export function homes(machine) {
   return [machine.home, ...windowsHomes(machine)];
+}
+
+/** Turns names inside a home folder into path patterns, in the usual place and where they were moved to. */
+export function inHomes(machine, names) {
+  const moved = Object.entries(machine.moved ?? {}).flatMap(([from, to]) => names
+    .filter((name) => name === from || name.startsWith(`${from}/`))
+    .map((name) => path.join(to, name.slice(from.length))));
+  return [...new Set([...homes(machine).flatMap((home) => names.map((name) => path.join(home, name))), ...moved])];
 }
 
 /** Turns a path from a campaign file into absolute path patterns for this machine. */
 export function resolvePath(pattern, machine) {
-  if (pattern.startsWith('~/')) return homes(machine).map((home) => path.join(home, pattern.slice(2)));
+  if (pattern.startsWith('~/')) return inHomes(machine, [pattern.slice(2)]);
   if (pattern.startsWith('%LOCALAPPDATA%/')) {
     return inAppData(pattern.slice('%LOCALAPPDATA%/'.length), 'Local', machine.localAppData, machine);
   }
@@ -124,17 +166,28 @@ function inAppData(rest, folder, known, machine) {
 }
 
 function inEveryBase(machine, projects, names) {
-  return [...new Set([...homes(machine), ...projects])].flatMap((base) => names.map((name) => path.join(base, name)));
+  return [...inHomes(machine, names), ...projects.flatMap((project) => names.map((name) => path.join(project, name)))];
 }
 
 /** Folders that hold one kind of add-on, for the user and for each project. */
 export function addOnRoots(kind, machine, projects) {
-  return inEveryBase(machine, projects, AGENT_DIRS.flatMap((dir) => ADD_ON_DIRS[kind].map((sub) => path.join(dir, sub))));
+  return inEveryBase(machine, projects, AGENT_DIRS.flatMap((dir) => ADD_ON_DIRS[kind].map((sub) => `${dir}/${sub}`)));
+}
+
+function inAppFolders(names) {
+  return APP_DATA_DIRS.flatMap((dir) => names.map((name) => `${dir}/${name}`));
+}
+
+/** @returns {{ agent: string, reader: string, pattern: string }[]} */
+export function projectRecords(machine) {
+  const editors = Object.entries(EDITORS)
+    .flatMap(([folder, agent]) => inAppFolders([`${folder}/User/workspaceStorage/*/workspace.json`]).map((name) => [agent, 'editor', name]));
+  return [...PROJECT_RECORDS, ...editors]
+    .flatMap(([agent, reader, name]) => inHomes(machine, [name]).map((pattern) => ({ agent, reader, pattern })));
 }
 
 export function configFiles(machine, projects) {
-  const appConfigs = APP_DATA_DIRS.flatMap((dir) => APP_CONFIG_FILES.map((file) => path.join(dir, file)));
-  return [...inEveryBase(machine, projects, CONFIG_FILES), ...inEveryBase(machine, [], appConfigs)];
+  return [...inEveryBase(machine, projects, CONFIG_FILES), ...inHomes(machine, inAppFolders(APP_CONFIG_FILES))];
 }
 
 export function sourceFiles(machine, projects) {
@@ -142,23 +195,23 @@ export function sourceFiles(machine, projects) {
 }
 
 export function pluginRecords(machine) {
-  return inEveryBase(machine, [], PLUGIN_RECORDS);
+  return inHomes(machine, PLUGIN_RECORDS);
 }
 
 export function accountFiles(machine) {
-  return inEveryBase(machine, [], ACCOUNT_FILES);
+  return inHomes(machine, ACCOUNT_FILES);
 }
 
 export function packageDirs(machine, projects) {
   return [
-    ...inEveryBase(machine, [], GLOBAL_PACKAGE_DIRS),
+    ...inHomes(machine, GLOBAL_PACKAGE_DIRS),
     ...projects.map((project) => path.join(project, 'node_modules')),
     ...machine.packageDirs,
   ];
 }
 
 export function pythonPackageDirs(machine) {
-  return inEveryBase(machine, [], PYTHON_PACKAGE_DIRS);
+  return inHomes(machine, PYTHON_PACKAGE_DIRS);
 }
 
 /** Command history files of the common shells, as patterns. */

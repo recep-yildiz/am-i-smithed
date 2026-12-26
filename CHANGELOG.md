@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 (not released yet)
+
+- Added the projects that Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, VSCodium, Cursor and Windsurf remember. One run now covers all of them. `--here` leaves them out.
+- Added settings folders moved with `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `GEMINI_CLI_HOME`, `OPENCLAW_STATE_DIR`, `OPENCLAW_WORKSPACE_DIR`, `XDG_CONFIG_HOME` and `XDG_DATA_HOME`.
+- Added the MCP servers, workspaces and extra skill folders in the settings of OpenClaw.
+- Added where a skill from ClawHub was installed from.
+- Changed `--json`: new fields `coverage.projects` and `installedFrom`. The folders of remembered projects are left out of it.
+
 ## 0.4.0 (not released yet)
 
 - Added "not checked" for hooks and MCP servers with nothing to compare, such as container images, downloads and remote servers. They used to be listed as "no known record".

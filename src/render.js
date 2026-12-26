@@ -52,16 +52,29 @@ function renderFinding(finding, { t, paint, show, lang }) {
   ];
 }
 
-function renderCoverage({ coverage, packageList }, now, { t, paint, show }) {
+function renderCoverage({ coverage, packageList }, now, { t, paint, show, details }) {
   const { skipped } = coverage;
   const age = Math.floor((now - Date.parse(packageList.updated)) / DAY);
-  const counts = [...t.counts({ ...coverage, folders: coverage.folders.map(show) }), t.listDate(packageList)];
+  const { projects } = coverage;
+  const counts = [...t.counts({ ...coverage, folders: coverage.folders.map(show) }), ...describeProjects(projects, { t, show, details }), t.listDate(packageList)];
   return [
     `  ${paint('bold', t.coverage)}`, ...counts.map((text) => `    ${text}`),
     ...(age > MAX_LIST_AGE ? [paint('yellow', `    ${t.listOld(age)}`)] : []),
     ...(skipped.length > 0 ? [paint('yellow', `    ${t.skipped(skipped.length)}`)] : []),
     ...skipped.slice(0, 3).map(({ file, reason }) => paint('dim', `      ${show(file)} (${reason})`)),
     ...(skipped.length > 3 ? [paint('dim', `      ${t.more(skipped.length - 3)}`)] : []),
+  ];
+}
+
+/** Where the projects came from. Their folders are only listed on request. */
+function describeProjects(projects, { t, show, details }) {
+  if (!projects) return [t.projectsLeftOut];
+  const agents = Object.entries(projects.byAgent).map(([agent, count]) => `${agent} ${count}`);
+  return [
+    t.projects(projects.folders.length, agents),
+    ...(details ? projects.folders.map((folder) => `  ${show(folder)}`) : []),
+    ...(projects.missing > 0 ? [t.projectsMissing(projects.missing)] : []),
+    ...projects.unreadable.map(t.projectsUnreadable),
   ];
 }
 
@@ -105,6 +118,7 @@ function renderInventory(items, { t, paint, show, details }) {
 function describe(item, { t, show }) {
   return [
     show(item.path),
+    ...(item.installedFrom ? [`${t.installedFrom}: ${printable(item.installedFrom)}`] : []),
     ...(item.filesCompared > 0 || item.packages.length > 0 ? [t.comparedFiles(item.filesCompared), printable(t.comparedPackages(item.packages))] : []),
     ...item.notChecked.map((gap) => `${t.notChecked}: ${t.gaps[gap]}`),
   ];

@@ -53,7 +53,7 @@ const isObject = (value) => typeof value === 'object' && value !== null && !Arra
 /** Editors allow comments and trailing commas in their JSON files. */
 export function parseJson(text) {
   const plain = text.replace(/^\uFEFF/, '');
-  for (const candidate of [() => plain, () => withoutComments(plain)]) {
+  for (const candidate of [() => plain, () => withoutComments(plain), () => withoutComments(fromJson5(plain))]) {
     try {
       return JSON.parse(candidate());
     } catch {
@@ -69,8 +69,16 @@ function withoutComments(text) {
     .replace(/("(?:[^"\\]|\\.)*")|,(?=\s*[}\]])/g, (_, string) => string ?? '');
 }
 
-/** Reads only what Codex needs for MCP servers and hooks: tables, strings and string lists. */
-function parseToml(text) {
+/** OpenClaw allows names without quotes and strings in single quotes as well. */
+function fromJson5(text) {
+  return text.replace(/"(?:[^"\\]|\\.)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|'((?:[^'\\]|\\.)*)'|([A-Za-z_$][\w$]*)(?=\s*:)/g, (whole, single, name) => {
+    if (single !== undefined) return JSON.stringify(single.replace(/\\(['\\])/g, '$1'));
+    return name ? `"${name}"` : whole;
+  });
+}
+
+/** Reads only what Codex needs for MCP servers, hooks and projects: tables, strings and string lists. */
+export function parseToml(text) {
   const root = {};
   let table = root;
   const line = /^[ \t]*\[+([^\]\n]+)\]+|^[ \t]*([\w-]+)[ \t]*=[ \t]*("(?:[^"\\]|\\.)*"|'[^']*'|\[[^\]]*\])/gm;

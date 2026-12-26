@@ -58,6 +58,7 @@ Match complete names. A common suffix or a popular skill name also belongs to ho
 | `src/lockfiles.js` | Reads the lockfiles of package managers |
 | `src/commands.js` | Finds the packages that a command runs |
 | `src/packages.js` | Compares packages with the malicious package list |
+| `src/projects.js` | Finds the projects that agents remember |
 | `src/places.js` | Where agents, shells and Windows keep their files |
 | `src/files.js` | Read-only disk access, and a record of what could not be read |
 | `src/render.js`, `src/text.js` | Output for people |

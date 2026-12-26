@@ -32,7 +32,7 @@ Puan yok. `--details` teknik bir rapor verir: her öğe için neyin karşılaşt
 | Projeler | npm, pnpm, Yarn, Bun, uv, Poetry ve Pipenv kilit dosyaları, `requirements.txt` ve yerleştirilmiş ayar dosyaları |
 | Bu bilgisayar | npm, pnpm, uv ve pipx ile kurulan paketler, bilinen saldırıların bıraktığı dosyalar ve komut geçmişi |
 
-Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code ve Windsurf klasörlerine hem kullanıcı klasöründe hem de çalıştırdığın projede bakar.
+Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code ve Windsurf klasörlerine hem kullanıcı klasöründe hem de ajanlarının hatırladığı bütün projelerde bakar. Projeleri Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, Cursor ve Windsurf'ün bilgisayarda tuttuğu kayıtlardan bulur. `CLAUDE_CONFIG_DIR` ve `CODEX_HOME` gibi ayarlarla taşınmış klasörleri de izler.
 
 Listeler yayımlanmış kaynaklardan geliyor:
 
@@ -68,8 +68,9 @@ Claude Code'da [eklentiyi kurduktan](docs/INSTALL.md) sonra `/am-i-smithed:smith
 ## Kullanım
 
 ```sh
-am-i-smithed                # bu bilgisayar ve bulunduğun klasör
+am-i-smithed                # bu bilgisayar, ajanlarının hatırladığı projeler ve bulunduğun klasör
 am-i-smithed ~/projeler     # bir klasördeki tüm git projeleri de
+am-i-smithed --here         # ajanlarının hatırladığı projeler olmadan
 ```
 
 | Seçenek | Sonuç |
@@ -93,6 +94,7 @@ am-i-smithed ~/projeler     # bir klasördeki tüm git projeleri de
 - Yeni ya da bildirilmemiş tehditleri kaçırır. Antivirüs değildir.
 - Saldırganlar adları ve dosyaları değiştirir, yalnızca yayımlanmış olanlar bilinir.
 - Ajan programının içinde gelen eklentiler listelenmez. Uzak sunucuların ve claude.ai bağlayıcılarının yalnızca adı görünür.
+- OpenCode'un yeni sürümleri projelerini bir veritabanında tutuyor, bu okunmuyor. Çıktı bunu söyler, klasörleri komuta kendin ekleyebilirsin.
 - Projenin yalnızca o an açık olan dalı okunur, GitHub hesabının içine bakılmaz.
 
 ## Katkı

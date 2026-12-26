@@ -32,7 +32,7 @@ There are no scores. `--details` prints a technical report: what was compared fo
 | Projects | Lockfiles of npm, pnpm, Yarn, Bun, uv, Poetry and Pipenv, `requirements.txt`, and planted settings files |
 | This computer | Packages installed by npm, pnpm, uv and pipx, files left by known attacks, and command history |
 
-It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code and Windsurf, for your user and in the project you run it in.
+It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code and Windsurf, for your user and in every project your agents remember. It finds those through the records that Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, Cursor and Windsurf keep on the computer, and follows settings folders that were moved, such as `CLAUDE_CONFIG_DIR` and `CODEX_HOME`.
 
 The lists come from published sources:
 
@@ -68,8 +68,9 @@ In Claude Code you can also type `/am-i-smithed:smith-check` after [installing t
 ## Use
 
 ```sh
-am-i-smithed                # this computer and the current folder
+am-i-smithed                # this computer, the projects your agents remember and the current folder
 am-i-smithed ~/projects     # every git project in a folder as well
+am-i-smithed --here         # without the projects your agents remember
 ```
 
 | Option | Result |
@@ -93,6 +94,7 @@ Exit codes: `0` nothing or only weak traces, `1` traces found, `2` the check fai
 - New or unreported threats are missed. It is not an antivirus.
 - Attackers change names and files, and only published ones are known.
 - Plugins built into an agent program are not listed. Remote servers and claude.ai connectors can only be named.
+- Newer versions of OpenCode keep their projects in a database that is not read. The output says so, and you can name the folders yourself.
 - Only the checked-out branch of a project is read, and nothing inside your GitHub account.
 
 ## Contributing
