@@ -23,11 +23,12 @@
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { normalName, packagesIn, splitCommand } from './commands.js';
-import { isDocument, readText } from './examine.js';
-import { expandGlob, npmPackagesIn, pythonPackagesIn, readFile, statPath } from './files.js';
+import { isDocument, packagesInFile, readText } from './examine.js';
+import { expandGlob, npmPackagesIn, pythonPackagesIn, readFile, statPath, understand } from './files.js';
 import { LOCKFILES, packagesInLockfile } from './lockfiles.js';
 import { matchPackage } from './packages.js';
 import { historyFiles, packageDirs, pythonPackageDirs, resolvePath, sourceFiles } from './places.js';
+import { withDecoded } from './unwrap.js';
 
 const FETCH_COMMAND = /\b(add|install|clone|degit|curl|wget|iwr|irm|npx|bunx|pnpx|dlx)\b/i;
 
@@ -48,12 +49,24 @@ function gitBlobIds(data) {
  * Comparing complete names keeps "my-next-sdk.surge.sh" from matching "next-sdk.surge.sh".
  */
 export function sourcesIn(command) {
-  const runs = command.toLowerCase().match(/[\w./-]+/g) ?? [];
+  const runs = command.toLowerCase().replaceAll('%2e', '.').replaceAll('\\/', '/').match(/[\w./-]+/g) ?? [];
   return runs.flatMap((run) => {
     const parts = run.split('/').filter(Boolean).map((part) => part.replace(/(\.git|\.)$/, ''));
     const pairs = parts.slice(1).map((part, index) => `${parts[index]}/${part}`);
-    return [...parts, ...pairs];
+    return [...parts, ...parts.flatMap(otherNames), ...pairs];
   });
+}
+
+/** Real host names have a few parts. A longer row of dots is not one. */
+const MAX_LABELS = 12;
+
+/** The domains above a host name, and the usual form of an address that is written as one number. */
+function otherNames(part) {
+  if (/^(0x[0-9a-f]{8}|\d{8,10})$/.test(part) && Number(part) < 2 ** 32) {
+    return [[24, 16, 8, 0].map((shift) => Math.floor(Number(part) / 2 ** shift) % 256).join('.')];
+  }
+  const labels = part.split('.');
+  return /[a-z]$/.test(part) && labels.length <= MAX_LABELS ? labels.slice(1, -1).map((_, index) => labels.slice(index + 1).join('.')) : [];
 }
 
 /**
@@ -65,8 +78,8 @@ export function findMentions({ items, skillFiles, coverage }, sources) {
   const inText = (text) => [...new Set(sourcesIn(text))].filter((source) => known.has(source));
   const files = new Set([...skillFiles, ...items.flatMap((item) => item.files)]);
   return [
-    ...items.filter((item) => item.command).flatMap((item) => inText(item.command).map((detail) => ({ file: item.path, item, detail }))),
-    ...[...files].flatMap((file) => inText(readText(file, coverage) ?? '').map((detail) => ({ file, detail }))),
+    ...items.filter((item) => item.command).flatMap((item) => inText(withDecoded(item.command)).map((detail) => ({ file: item.path, item, detail }))),
+    ...[...files].flatMap((file) => inText(withDecoded(readText(file, coverage) ?? '')).map((detail) => ({ file, detail }))),
   ];
 }
 
@@ -125,8 +138,7 @@ function checkInstalledPackages(check, context) {
   const npm = expand(packageDirs(machine, repos)).flatMap((folder) => npmPackagesIn(folder, coverage))
     .filter(({ name }) => context.packageList().npm.has(name))
     .map(({ name, folder }) => ({ ecosystem: 'npm', name, version: installedVersion(folder, coverage), file: folder }))
-    // npm replaces removed packages with an empty one that has a version like this.
-    .filter(({ version }) => version && !version.includes('-security'));
+    .filter(({ version }) => version);
   const python = expand(pythonPackageDirs(machine)).flatMap((folder) => pythonPackagesIn(folder, coverage))
     .map(({ name, version, folder }) => ({ ecosystem: 'pypi', name: normalName(name, 'pypi'), version, file: folder }));
   return recorded([...npm, ...python], context);
@@ -134,11 +146,12 @@ function checkInstalledPackages(check, context) {
 
 /** Finds recorded packages in the lockfiles of projects, indirect dependencies included. */
 function checkProjectPackages(check, context) {
+  const manifests = inRepos(context.repos, ['package.json']).flatMap((file) => packagesInFile(file, context.coverage));
   const uses = inRepos(context.repos, LOCKFILES).flatMap((file) => {
     const text = readFile(file, context.coverage)?.toString('utf8');
-    return text ? packagesInLockfile(file, text).map((use) => ({ ...use, file })) : [];
+    return text ? understand(file, context.coverage, () => packagesInLockfile(file, text), []).map((use) => ({ ...use, file })) : [];
   });
-  return recorded(uses, context).filter((hit) => hit.strength === 'strong');
+  return recorded([...manifests, ...uses], context).filter((hit) => hit.strength === 'strong');
 }
 
 function recorded(uses, { packageList }) {

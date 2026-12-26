@@ -45,7 +45,7 @@ function hooksIn(node, name) {
 function commandWords({ command, args }) {
   const parts = Array.isArray(command) ? command : splitCommand(String(command ?? ''));
   const extra = Array.isArray(args) ? args.filter((arg) => typeof arg === 'string') : [];
-  return [...parts, ...extra].flatMap((part) => (typeof part === 'string' && /\s/.test(part) ? splitCommand(part) : [part]));
+  return [...parts, ...extra].filter((part) => ['string', 'symbol'].includes(typeof part)).flatMap((part) => (typeof part === 'string' && /\s/.test(part) ? splitCommand(part) : [part]));
 }
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -53,7 +53,7 @@ const isObject = (value) => typeof value === 'object' && value !== null && !Arra
 /** Editors allow comments and trailing commas in their JSON files. */
 export function parseJson(text) {
   const plain = text.replace(/^\uFEFF/, '');
-  for (const candidate of [() => plain, () => withoutComments(plain)]) {
+  for (const candidate of [() => plain, () => withoutComments(plain), () => withoutComments(fromJson5(plain))]) {
     try {
       return JSON.parse(candidate());
     } catch {
@@ -69,11 +69,19 @@ function withoutComments(text) {
     .replace(/("(?:[^"\\]|\\.)*")|,(?=\s*[}\]])/g, (_, string) => string ?? '');
 }
 
-/** Reads only what Codex needs for MCP servers and hooks: tables, strings and string lists. */
-function parseToml(text) {
+/** OpenClaw allows names without quotes and strings in single quotes as well. */
+function fromJson5(text) {
+  return text.replace(/"(?:[^"\\]|\\.)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|'((?:[^'\\]|\\.)*)'|(?<![\w$])([A-Za-z_$][\w$]*)(?=\s*:)/g, (whole, single, name) => {
+    if (single !== undefined) return JSON.stringify(single.replace(/\\(['\\])/g, '$1'));
+    return name ? `"${name}"` : whole;
+  });
+}
+
+/** Reads only what Codex needs for MCP servers, hooks and projects: tables, strings and string lists. */
+export function parseToml(text) {
   const root = {};
   let table = root;
-  const line = /^[ \t]*\[+([^\]\n]+)\]+|^[ \t]*([\w-]+)[ \t]*=[ \t]*("(?:[^"\\]|\\.)*"|'[^']*'|\[[^\]]*\])/gm;
+  const line = /^[ \t]*\[{1,2}([^\]\n]+)\]|^[ \t]*([\w-]+)[ \t]*=[ \t]*("(?:[^"\\]|\\.)*"|'[^']*'|\[[^\]]*\])/gm;
   for (const [, header, key, value] of text.matchAll(line)) {
     if (header) {
       table = root;

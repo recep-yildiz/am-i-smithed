@@ -9,7 +9,7 @@ import { LANGUAGES, TEXT, detectLanguage } from './text.js';
 
 function parse(args) {
   const options = { folders: [], lang: detectLanguage(), color: undefined };
-  const flags = { '--json': 'json', '--red-pill': 'details', '--details': 'details', '--list': 'list', '--version': 'version', '-v': 'version', '--help': 'help', '-h': 'help' };
+  const flags = { '--json': 'json', '--red-pill': 'details', '--details': 'details', '--list': 'list', '--here': 'here', '--version': 'version', '-v': 'version', '--help': 'help', '-h': 'help' };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (flags[arg]) options[flags[arg]] = true;
@@ -18,6 +18,9 @@ function parse(args) {
       const lang = arg === '--lang' ? args[++i] : arg.slice('--lang='.length);
       if (!LANGUAGES.includes(lang)) throw new Error(TEXT[options.lang].badLang);
       options.lang = lang;
+    } else if (arg === '--package-list') {
+      options.packageList = args[++i];
+      if (!options.packageList) throw new Error(TEXT[options.lang].noList);
     } else if (arg.startsWith('-')) throw new Error(TEXT[options.lang].unknown(arg));
     else options.folders.push(path.resolve(arg));
   }
@@ -43,8 +46,13 @@ function toJson(report, version) {
       // The item is shortened, because its command can hold passwords.
       findings: findings.map(({ item, ...finding }) => ({ ...finding, item: item && { kind: item.kind, name: item.name } })),
     })),
-    coverage: report.coverage,
+    coverage: { ...report.coverage, projects: withoutFolders(report.coverage.projects) },
   };
+}
+
+/** An agent that reads this output has no need for the names of all projects. */
+function withoutFolders(projects) {
+  return projects && { byAgent: projects.byAgent, missing: projects.missing };
 }
 
 function describeCampaigns(campaigns, lang) {
@@ -85,7 +93,7 @@ export function main(args, {
       stdout.write(describeCampaigns(campaigns, options.lang));
       return 0;
     }
-    const report = scan({ campaigns, machine, folders: options.folders, loadPackages });
+    const report = scan({ campaigns, machine, folders: options.folders, here: options.here, loadPackages: () => loadPackages(options.packageList) });
     if (options.json) {
       stdout.write(`${JSON.stringify(toJson(report, version()), null, 2)}\n`);
     } else {

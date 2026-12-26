@@ -17,6 +17,30 @@ jobs:
           node-version: 24
       - run: npm run lint
 
+  # A trace needs a public report. This opens the reports of changed campaigns.
+  sources:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Open the reports
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --name-only "$BASE...HEAD" | grep -qE '^(campaigns/|scripts/check-sources)'; then
+            node scripts/check-sources.js | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No campaign was changed"
+          fi
+        shell: bash
+
   test:
     strategy:
       fail-fast: false

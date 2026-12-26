@@ -26,17 +26,17 @@ Puan yok. `--details` teknik bir rapor verir: her öğe için neyin karşılaşt
 
 | Öğe | Karşılaştırılan |
 |---|---|
-| Skill'ler, eklentiler | Bütün dosyalar bilinen zararlı dosyalarla, bütün metin dosyaları bilinen adreslerle. Ayrıca talimatlarda, betiklerde ve bağımlılık dosyalarında adı geçen paketler |
+| Skill'ler, eklentiler | Bütün dosyalar bilinen zararlı dosyalarla, bütün metin dosyaları bilinen adreslerle. Ayrıca talimatlarda, betiklerde ve bağımlılık dosyalarında adı geçen paketler (satırlara bölünmüş ya da Base64 ile gizlenmiş olsa da) |
 | Hook'lar, MCP sunucuları | Başlattıkları paket, çalıştırdıkları yerel betik ve ikisinin içindeki adresler |
 | Ajanlar, komutlar | Bilinen adresler ve ajana çalıştırmasını söyledikleri paketler |
-| Projeler | npm, pnpm, Yarn, Bun, uv, Poetry ve Pipenv kilit dosyaları, `requirements.txt` ve yerleştirilmiş ayar dosyaları |
+| Projeler | `package.json`, `pyproject.toml`, npm, pnpm, Yarn, Bun, uv, Poetry ve Pipenv kilit dosyaları, `requirements.txt` ve yerleştirilmiş ayar dosyaları |
 | Bu bilgisayar | npm, pnpm, uv ve pipx ile kurulan paketler, bilinen saldırıların bıraktığı dosyalar ve komut geçmişi |
 
-Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code ve Windsurf klasörlerine hem kullanıcı klasöründe hem de çalıştırdığın projede bakar.
+Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code ve Windsurf klasörlerine hem kullanıcı klasöründe hem de ajanlarının hatırladığı bütün projelerde bakar. Projeleri Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, Cursor ve Windsurf'ün bilgisayarda tuttuğu kayıtlardan bulur. `CLAUDE_CONFIG_DIR` ve `CODEX_HOME` gibi ayarlarla taşınmış klasörleri de izler.
 
 Listeler yayımlanmış kaynaklardan geliyor:
 
-- **Paketler:** [OSV](https://osv.dev) kayıtlarından yaklaşık 226.000 npm ve 12.000 PyPI paketi. Liste aracın içinde gelir, çıktıda tarihi yazar.
+- **Paketler:** [OSV](https://osv.dev) kayıtlarından yaklaşık 226.000 npm ve 12.000 PyPI paketi. Liste aracın içinde gelir, sonraki sürüm için her gün yenilenir, çıktıda tarihi yazar.
 - **Saldırılar:** [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/), [AI-Hulud](https://www.air.security/blog-posts/ai-hulud) ([ek kaynak](https://blog.gitguardian.com/ai-hulud-reused-github-accounts/)), [testmetest](https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/), [Cursor'daki sahte Claude Code eklentisi](https://www.stepsecurity.io/blog/claude-code-extension-trojanized) ve [ClawHavoc](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/).
 
 ## Benzer araçlardan farkı
@@ -68,8 +68,9 @@ Claude Code'da [eklentiyi kurduktan](docs/INSTALL.md) sonra `/am-i-smithed:smith
 ## Kullanım
 
 ```sh
-am-i-smithed                # bu bilgisayar ve bulunduğun klasör
+am-i-smithed                # bu bilgisayar, ajanlarının hatırladığı projeler ve bulunduğun klasör
 am-i-smithed ~/projeler     # bir klasördeki tüm git projeleri de
+am-i-smithed --here         # ajanlarının hatırladığı projeler olmadan
 ```
 
 | Seçenek | Sonuç |
@@ -77,6 +78,7 @@ am-i-smithed ~/projeler     # bir klasördeki tüm git projeleri de
 | `--details` ya da `--red-pill` | Teknik rapor |
 | `--json` | Aynı rapor, betikler için |
 | `--lang en` ya da `--lang tr` | Dil. Varsayılan, sistem dilidir. |
+| `--package-list <dosya>` | Araçla gelenden [daha yeni bir paket listesi](data/README.md) |
 | `--list` | Bilinen saldırılar |
 
 Çıkış kodları: `0` iz yok ya da yalnızca zayıf iz, `1` iz bulundu, `2` kontrol yapılamadı.
@@ -86,7 +88,7 @@ am-i-smithed ~/projeler     # bir klasördeki tüm git projeleri de
 - **Yalnızca okur, internete bağlanmaz.** Hiçbir şeyi değiştirmez, göndermez, bulduğunu çalıştırmaz. Kaynak kod ağ, program çalıştırma ya da dosya yazma işlevleri kullanmaya başlarsa bir test hata verir.
 - **Çıktıda gizli bilgi yok.** Geçmişindeki, hook'larındaki ve MCP sunucularındaki komutlar asla yazdırılmaz.
 - **Bağımlılık yok.**
-- **Buradaki her iddia** Windows, macOS ve Linux'ta zararsız örneklerle **test ediliyor.** Bkz. [evidence.test.js](test/evidence.test.js). Gerçek zararlı yazılımla hiç denenmedi.
+- **Buradaki her iddia** Windows, macOS ve Linux'ta zararsız örneklerle **test ediliyor.** Bkz. [evidence.test.js](test/evidence.test.js), gizlenmiş, bozuk ve kötü niyetli dosyalar için [robust.test.js](test/robust.test.js). Gerçek zararlı yazılımla hiç denenmedi.
 
 ## Sınırları
 

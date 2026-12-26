@@ -4,6 +4,7 @@
  * @typedef {object} Item
  * @property {'skill'|'agent'|'command'|'plugin'|'mcp'|'connector'|'hook'} kind
  * @property {string} name
+ * @property {string} [installedFrom]  the registry entry it came from, if its installer wrote that down
  * @property {string} path  the folder or file that defines it
  * @property {import('./commands.js').PackageUse[]} packages  what it downloads and runs
  * @property {string[]} files    the files of it that were read
@@ -13,7 +14,7 @@
 import path from 'node:path';
 import { readConfig } from './config.js';
 import { examineCommand, examineFiles } from './examine.js';
-import { expandGlob, readFile, statPath, walk } from './files.js';
+import { expandGlob, readFile, statPath, understand, walk } from './files.js';
 import { accountFiles, addOnRoots, configFiles, pluginRecords } from './places.js';
 
 const PLUGIN_CONFIGS = new Set(['.mcp.json', 'hooks.json', 'plugin.json']);
@@ -25,9 +26,9 @@ const SYNCED = /[\\/]plugins[\\/]synced[\\/]/;
 const NOT_IN_USE = /[\\/]plugins[\\/](?:marketplaces|\.trash|data)[\\/]/;
 
 /** @returns {{ items: Item[], skillFolders: string[], skillFiles: string[] }} */
-export function takeInventory({ machine, repos, coverage }) {
+export function takeInventory({ machine, repos, extraSkillFolders = [], coverage }) {
   const records = installedPlugins(machine, coverage);
-  const skillFolders = existing([...addOnRoots('skill', machine, repos), ...records.map(({ folder }) => folder)], coverage);
+  const skillFolders = existing([...addOnRoots('skill', machine, repos), ...extraSkillFolders, ...records.map(({ folder }) => folder)], coverage);
   const skillFiles = filesIn(skillFolders, coverage);
   const used = skillFiles.filter((file) => !NOT_IN_USE.test(file));
   const folders = pluginFolders(used, records, coverage);
@@ -76,7 +77,15 @@ function folderOf(file, folders) {
 function skills(files, coverage) {
   const folders = new Set(files.filter((file) => path.basename(file) === 'SKILL.md').map((file) => path.dirname(file)));
   return [...groupByFolder(files, folders)]
-    .map(([folder, own]) => ({ kind: 'skill', name: path.basename(folder), path: folder, ...examineFiles(own, coverage) }));
+    .map(([folder, own]) => ({ kind: 'skill', name: path.basename(folder), path: folder, installedFrom: clawHubOrigin(own, coverage), ...examineFiles(own, coverage) }));
+}
+
+/** ClawHub leaves a small record in each skill that it installs. */
+function clawHubOrigin(files, coverage) {
+  const record = files.find((file) => /[\\/]\.claw(?:d)?hub[\\/]origin\.json$/.test(file));
+  const { slug, ownerHandle, installedVersion } = record ? parseObject(readFile(record, coverage)) : {};
+  if (typeof slug !== 'string') return undefined;
+  return `ClawHub ${ownerHandle ? `${ownerHandle}/` : ''}${slug}${installedVersion ? ` ${installedVersion}` : ''}`;
 }
 
 /**
@@ -147,11 +156,12 @@ function parseObject(data) {
 function configItems(file, { machine, root, coverage }) {
   const text = readFile(file, coverage)?.toString('utf8');
   if (!text) return [];
-  const entries = readConfig(text, file.endsWith('.toml'));
+  const entries = understand(file, coverage, () => readConfig(text, file.endsWith('.toml')), []);
   if (!entries) {
     coverage.skip(file, 'not valid');
     return [];
   }
+  if (/["']?\$include["']?\s*:/.test(text)) coverage.skip(file, 'the files it includes were not read');
   const project = root ?? projectOf(file);
   const home = machine?.home ?? '~';
   const variables = {

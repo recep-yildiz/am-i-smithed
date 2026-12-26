@@ -1,8 +1,10 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { CHECK_TYPES, findMentions } from './checks.js';
 import { Coverage, expandGlob, findRepos } from './files.js';
 import { takeInventory } from './inventory.js';
 import { readPackageList } from './packages.js';
+import { knownProjects } from './projects.js';
 import { historyFiles, platformsToCheck } from './places.js';
 
 /**
@@ -12,12 +14,15 @@ import { historyFiles, platformsToCheck } from './places.js';
  * @param {object[]} input.campaigns  see CONTRIBUTING.md for the format
  * @param {import('./places.js').Machine} input.machine
  * @param {string[]} input.folders    project folders chosen by the user
+ * @param {boolean} [input.here]      leave out the projects that agents remember
  * @param {() => object} [input.loadPackages]  reads the recorded malicious packages
  */
-export function scan({ campaigns, machine, folders, loadPackages = readPackageList }) {
+export function scan({ campaigns, machine, folders, here = false, loadPackages = readPackageList }) {
   const coverage = new Coverage();
-  const repos = [...new Set(folders.flatMap((folder) => [folder, ...findRepos(folder, coverage)]))];
-  const { items, skillFolders, skillFiles } = takeInventory({ machine, repos, coverage });
+  const known = knownProjects(machine, coverage);
+  const projects = here ? [] : known.found;
+  const repos = distinct([...folders.flatMap((folder) => [folder, ...findRepos(folder, coverage)]), ...projects.map(({ folder }) => folder)]);
+  const { items, skillFolders, skillFiles } = takeInventory({ machine, repos, extraSkillFolders: known.skillFolders, coverage });
   const context = { machine, coverage, repos, skillFiles, items, packageList: once(loadPackages), hashes: new Map() };
   const sources = campaigns.flatMap((campaign) => campaign.checks.flatMap((check) => check.sources ?? []));
   context.mentions = once(() => findMentions(context, sources));
@@ -39,12 +44,29 @@ export function scan({ campaigns, machine, folders, loadPackages = readPackageLi
     coverage: {
       folders,
       repos: repos.length,
+      projects: here ? null : { byAgent: countByAgent(projects), missing: known.missing, folders: projects.map(({ folder }) => folder) },
       skillFolders,
       historyFiles: countHistoryFiles(machine, coverage),
       filesRead: coverage.filesRead.size,
       skipped: [...coverage.skipped].map(([file, reason]) => ({ file, reason })),
     },
   };
+}
+
+/** The same folder can be reached by different paths. It is checked once, under the first one. */
+function distinct(folders) {
+  const byRealPath = new Map();
+  for (const folder of folders) {
+    const real = fs.realpathSync(folder);
+    if (!byRealPath.has(real)) byRealPath.set(real, folder);
+  }
+  return [...byRealPath.values()];
+}
+
+function countByAgent(projects) {
+  const counts = {};
+  for (const agent of projects.flatMap(({ agents }) => agents)) counts[agent] = (counts[agent] ?? 0) + 1;
+  return counts;
 }
 
 /** The package list is large, so it is read only when a check needs it, and only once. */
@@ -66,12 +88,12 @@ function runCheck(check, context) {
  * "found" and "suspicious" mean a match. "none" means that something was compared and
  * has no known record. "unchecked" means that there was nothing to compare.
  */
-function describeItem({ kind, name, path: place, packages, files, gaps }, item, findings) {
+function describeItem({ kind, name, path: place, installedFrom, packages, files, gaps }, item, findings) {
   const own = findings.filter((finding) => (finding.item ? finding.item === item : files.includes(finding.file) || isInside(finding.file, place)));
   const status = verdictOf(own);
   const compared = files.length > 0 || packages.length > 0;
   return {
-    kind, name, path: place,
+    kind, name, path: place, installedFrom,
     status: status === 'none' && !compared ? 'unchecked' : status,
     filesCompared: files.length,
     packages: [...new Set(packages.map((use) => `${use.ecosystem}:${use.name}${use.version ? `@${use.version}` : ''}`))],

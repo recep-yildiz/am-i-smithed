@@ -30,6 +30,7 @@ export const TEXT = {
       download: 'what the command downloads while it runs',
       program: 'a program that is not a readable script',
       inline: 'code written inside the command, apart from known addresses',
+      archive: 'the files inside an archive',
       missing: 'a script that was not found',
       large: 'the text of files over 1 MB, which were compared as exact copies only',
     },
@@ -37,6 +38,10 @@ export const TEXT = {
     comparedPackages: (names) => `packages compared: ${names.length > 0 ? names.join(', ') : 'it names none'}`,
     notChecked: 'not checked',
     partly: (n) => `${n} of them could be checked only in part. See what is missing with --details`,
+    installedFrom: 'installed from',
+    projects: (n, agents) => `projects your agents remember: ${n}${n > 0 ? ` (${agents.join(', ')})` : ''}`,
+    projectsMissing: (n) => `projects they remember that are not on this computer now: ${n}`,
+    projectsLeftOut: 'projects your agents remember: left out (--here)',
     listDate: (list) => `malicious package list: ${list.updated} (${list.npm.toLocaleString('en')} npm, ${list.pypi.toLocaleString('en')} PyPI)`,
     listOld: (days) => `The list is ${days} days old. Newer packages will be missed. Run npx am-i-smithed@latest`,
     nothingUsed: 'No skills, agents, commands, plugins, MCP servers or hooks were found.',
@@ -60,13 +65,17 @@ Checks the skills, agents, MCP servers, hooks and plugins your AI agents use
 against known malicious ones, and looks for traces of known attacks. It only
 reads files: nothing is changed, run or sent anywhere.
 
-  folder            projects to check as well (default: the current folder)
+  folder            other projects to check (default: the current folder)
+                    Projects your agents remember are always included.
 
 Options:
   --lang en|tr      output language
   --json            machine-readable output
   --red-pill        technical report: what was compared for each add-on and
                     what was not (also: --details)
+  --here            leave out the projects your agents remember
+  --package-list <file>
+                    use a newer malicious package list than the bundled one
   --list            list the known attacks
   --no-color        plain text
   -v, --version     show the version
@@ -75,6 +84,7 @@ Options:
 Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     unknown: (arg) => `Unknown option: ${arg}`,
     badLang: 'Choose --lang en or --lang tr',
+    noList: 'Name the file after --package-list',
     notFolder: (dir) => `Not a folder: ${dir}`,
   },
   tr: {
@@ -100,6 +110,7 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
       download: 'komutun çalışırken indirdiği şey',
       program: 'okunabilir bir betik olmayan program',
       inline: 'komutun içine yazılmış kod (bilinen adresler dışında)',
+      archive: 'bir arşivin içindeki dosyalar',
       missing: 'bulunamayan bir betik',
       large: '1 MB üzerindeki dosyaların metni (yalnızca birebir kopya olarak karşılaştırıldı)',
     },
@@ -107,6 +118,10 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     comparedPackages: (names) => `karşılaştırılan paket: ${names.length > 0 ? names.join(', ') : 'paket adı geçmiyor'}`,
     notChecked: 'kontrol edilemeyen',
     partly: (n) => `Bunların ${n} tanesi yalnızca kısmen kontrol edilebildi. Eksik kısımlar için: --details`,
+    installedFrom: 'kurulduğu yer',
+    projects: (n, agents) => `ajanlarının hatırladığı proje: ${n}${n > 0 ? ` (${agents.join(', ')})` : ''}`,
+    projectsMissing: (n) => `hatırladıkları ama şu an bu bilgisayarda olmayan proje: ${n}`,
+    projectsLeftOut: 'ajanlarının hatırladığı projeler: atlandı (--here)',
     listDate: (list) => `zararlı paket listesi: ${list.updated} (${list.npm.toLocaleString('tr')} npm, ${list.pypi.toLocaleString('tr')} PyPI)`,
     listOld: (days) => `Liste ${days} gün önce hazırlanmış. Daha yeni paketleri kaçırır. Şunu çalıştır: npx am-i-smithed@latest`,
     nothingUsed: 'Skill, ajan, komut, eklenti, MCP sunucusu ya da hook bulunamadı.',
@@ -130,13 +145,17 @@ Yapay zekâ ajanlarının kullandığı skill, ajan, MCP sunucusu, hook ve eklen
 bilinen zararlılarla karşılaştırır, bilinen saldırıların izlerini arar. Yalnızca
 dosya okur: hiçbir şeyi değiştirmez, çalıştırmaz ve hiçbir yere göndermez.
 
-  klasör            ayrıca bakılacak projeler (varsayılan: bulunduğun klasör)
+  klasör            bakılacak başka projeler (varsayılan: bulunduğun klasör)
+                    Ajanlarının hatırladığı projelere her zaman bakılır.
 
 Seçenekler:
   --lang en|tr      çıktı dili
   --json            programların okuyabileceği çıktı
   --red-pill        teknik rapor: her öğe için neyin karşılaştırıldığı ve
                     neyin kontrol edilemediği (ya da: --details)
+  --here            ajanlarının hatırladığı projeleri atla
+  --package-list <dosya>
+                    araçla gelenden daha yeni bir zararlı paket listesi kullan
   --list            bilinen saldırıları listele
   --no-color        renksiz çıktı
   -v, --version     sürümü göster
@@ -145,6 +164,7 @@ Seçenekler:
 Çıkış kodları: 0 iz yok ya da yalnızca zayıf iz, 1 iz bulundu, 2 kontrol yapılamadı`,
     unknown: (arg) => `Bilinmeyen seçenek: ${arg}`,
     badLang: '--lang en ya da --lang tr seç',
+    noList: '--package-list seçeneğinden sonra dosyayı yaz',
     notFolder: (dir) => `Klasör değil: ${dir}`,
   },
 };

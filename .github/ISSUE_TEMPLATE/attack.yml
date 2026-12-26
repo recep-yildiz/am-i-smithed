@@ -1,0 +1,35 @@
+name: Report an attack
+description: A known attack or malicious add-on that the tool should recognise
+labels: [attack]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach malware samples. A malicious npm or PyPI package belongs in the [OpenSSF list](https://github.com/ossf/malicious-packages), which this tool reads every day.
+  - type: input
+    id: source
+    attributes:
+      label: Public report
+      description: A page by a researcher or vendor that describes the attack. Traces without one cannot be added.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What was attacked
+      multiple: true
+      options: [Skill, MCP server, Plugin or extension, Hook or settings file, Agent program, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: traces
+    attributes:
+      label: Traces
+      description: Addresses, repositories, file paths, SHA-256 values or package names, exactly as the report gives them.
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to write the campaign file yourself?
+      options: ['No', 'Yes']

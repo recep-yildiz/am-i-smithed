@@ -9,23 +9,30 @@ Each version is released when its list is done and every new claim has a test. T
 - Lockfiles and indirect packages
 - A technical report for each add-on, and the date of the package list
 
-## 0.5: every agent, every project
+## 0.5: every agent, every project (done)
 
 - Find projects from the records that each agent keeps on the computer, so that one run covers all of them
 - Follow settings folders that were moved, such as `CLAUDE_CONFIG_DIR` and `CODEX_HOME`
 - Read the skill records of ClawHub, and the MCP settings of OpenClaw
-- Try the skill inside other agents than Claude Code, and document the ones that work
 
-## 0.6: lists that stay fresh
+## 0.6: lists that stay fresh (done)
 
-- A daily job that refreshes the package list and opens a change when it differs
-- Releases built and published by GitHub Actions, with proof of the commit they come from (npm provenance)
-- A form to report an attack, and checks that reject a trace without a public source
+- A daily job that rebuilds the package list and refuses a broken one
+- `--package-list`, to use a newer list between two versions
+- Forms to report an attack, and checks that reject a trace without a public source
+- Publishing from GitHub Actions, which waits for the owner to turn it on
 
-## 0.7: install without Node.js
+## 0.7: hard to fool (done)
+
+- Commands and addresses that are hidden, encoded, split or written in an unusual way
+- Damaged and hostile files, which must never stop or trap the check
+- A comparison with thousands of real skills and servers from npm, to find false alarms
+
+## 0.8: install without Node.js
 
 - Programs for Windows, macOS and Linux on the release page
 - Homebrew and Scoop
+- Try the skill inside other agents than Claude Code, and document the ones that work
 - Tests by hand on real Windows and Linux computers
 
 ## 1.0

@@ -1,6 +1,31 @@
 # Changelog
 
-## 0.4.0 (not released yet)
+## 0.7.0 (not released yet)
+
+- Added many more ways to start a package, such as `npm x`, `pnpm -g add`, `deno run npm:`, `npm create`, `pip download` and `uv run --with`, and commands that are split over lines, use a variable or are encoded in Base64.
+- Added known addresses that are written as a subdomain, as one number or in encoded text.
+- Added packages named in `package.json`, `pyproject.toml`, imports and the header of a Python script, and commands in YAML, JSON, Dockerfiles, notebooks and UTF-16 scripts.
+- Added archives, programs and bridges such as `mcp-remote` to what is named as not checked.
+- Fixed damaged settings and lockfiles, which could stop the whole check. They are now reported, and the rest is still checked.
+- Fixed text that was made to keep the check busy, and links that lead out of a skill.
+- Fixed false alarms for the empty packages that npm leaves in place of removed ones, for built-in Node.js modules and for ordinary sentences.
+
+## 0.6.0 (2026-12-26)
+
+- Added a daily job that rebuilds the malicious package list from OSV, and `--package-list` to use a newer list than the bundled one.
+- Added 46 addresses and 3 files to LeaderboardCoup that were published after the first report.
+- Added forms to report an attack or a wrong result, and automatic checks for contributed attacks. One of them opens the public report behind each trace.
+- Added publishing on npm from GitHub without a token. It is off until the owner turns it on.
+
+## 0.5.0 (not on npm, part of 0.6.0)
+
+- Added the projects that Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, VSCodium, Cursor and Windsurf remember, including the ones that are kept in a database. One run now covers all of them. `--here` leaves them out.
+- Added settings folders moved with `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `GEMINI_CLI_HOME`, `OPENCLAW_STATE_DIR`, `OPENCLAW_WORKSPACE_DIR`, `XDG_CONFIG_HOME` and `XDG_DATA_HOME`.
+- Added the MCP servers, workspaces and extra skill folders in the settings of OpenClaw.
+- Added where a skill from ClawHub was installed from.
+- Changed `--json`: new fields `coverage.projects` and `installedFrom`. The folders of remembered projects are left out of it.
+
+## 0.4.0 (not on npm, part of 0.6.0)
 
 - Added "not checked" for hooks and MCP servers with nothing to compare, such as container images, downloads and remote servers. They used to be listed as "no known record".
 - Added a comparison of every file in a skill or plugin, including scripts, dependency files and known addresses.
