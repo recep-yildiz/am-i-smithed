@@ -1,25 +1,6 @@
-# More ways to install
+# The plugin for Claude Code
 
-Everything here lives in this repository, so each tool needs its address once. `recep-yildiz/am-i-smithed` is that address on GitHub, not a folder on your computer. It is the same for everyone, so copy the commands as they are.
-
-## Homebrew (macOS, Linux)
-
-```sh
-brew tap recep-yildiz/am-i-smithed https://github.com/recep-yildiz/am-i-smithed
-brew install am-i-smithed
-```
-
-## Scoop (Windows)
-
-```powershell
-scoop install https://raw.githubusercontent.com/recep-yildiz/am-i-smithed/main/bucket/am-i-smithed.json
-```
-
-## Inside an agent
-
-The skill needs Node.js, because it runs the npm package.
-
-Claude Code:
+`recep-yildiz/am-i-smithed` is the address of this repository on GitHub, not a folder on your computer. It is the same for everyone, so copy the commands as they are. The skill needs Node.js, because it runs the npm package.
 
 ```
 /plugin marketplace add recep-yildiz/am-i-smithed
@@ -30,10 +11,8 @@ Then type `/am-i-smithed:smith-check`. The answer looks like this (sample data):
 
 <p align="center"><img src="../assets/claude-code.svg" alt="Sample Claude Code session: the plugin is installed, the check runs, 16 add-ons have no known record and two connectors could not be checked" width="100%"></p>
 
-Codex and the ChatGPT desktop app, in the chat:
+The agent reads the report, so the names and paths in it reach the company behind your agent. In a terminal nothing leaves the computer.
 
-```
-$skill-installer install https://github.com/recep-yildiz/am-i-smithed/tree/main/plugin/skills/smith-check
-```
+## Other agents
 
-For any other agent that reads skills, copy the folder `plugin/skills/smith-check` into its skills folder, for example `~/.agents/skills`.
+The folder `plugin/skills/smith-check` is a plain skill. An agent that reads skills can use a copy of it, for example in `~/.agents/skills`. It has only been tried in Claude Code so far.

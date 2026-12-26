@@ -8,7 +8,7 @@
  * @property {string} [version]  only when an exact version is given
  */
 
-const END = Symbol('end of command');
+export const END = Symbol('end of command');
 
 const NPM = { ecosystem: 'npm', packageFlags: ['--package', '-p'] };
 const PYPI = { ecosystem: 'pypi', packageFlags: ['--from', '--with'] };
@@ -36,14 +36,18 @@ const FLAGS_WITH_VALUE = new Set([
   '--index', '--directory', '--project', '-c', '-r', '--requirement',
 ]);
 
+const WORD = /(?:"[^"]*"|'[^']*'|[^\s"'`;&|()]+)+|[`;&|()\n]+/g;
+const QUOTED = /"([^"]*)"|'([^']*)'/g;
+
 /** Splits a command line into words. Quoted commands inside it are split as well. */
 export function splitCommand(line) {
   const words = [];
-  for (const [, double, single, bare] of line.matchAll(/"([^"]*)"|'([^']*)'|([^\s"'`;&|()]+)|[`;&|()\n]+/g)) {
-    const quoted = double ?? single;
-    const isProgram = /\.(cmd|exe|ps1)$/i.test(quoted ?? '');
-    if (quoted !== undefined && /\s/.test(quoted) && !isProgram) words.push(END, ...splitCommand(quoted), END);
-    else words.push(quoted ?? bare ?? END);
+  for (const [raw] of line.matchAll(WORD)) {
+    const word = raw.replace(QUOTED, (_, double, single) => double ?? single);
+    const isProgram = /\.(cmd|exe|ps1)$/i.test(word);
+    if (/^[`;&|()\n]/.test(raw)) words.push(END);
+    else if (/\s/.test(word) && !isProgram) words.push(END, ...splitCommand(word), END);
+    else words.push(word);
   }
   return words;
 }
@@ -58,8 +62,8 @@ export function packagesIn(words) {
 }
 
 /** "C:\\Program Files\\nodejs\\npx.cmd" and "/usr/bin/npx" are both npx. */
-function programName(word) {
-  return typeof word === 'string' ? word.replace(/^.*[\\/]/, '').replace(/\.(cmd|exe|ps1)$/i, '') : undefined;
+export function programName(word) {
+  return typeof word === 'string' ? word.replace(/^[*_]+|^.*[\\/]/g, '').replace(/\.(cmd|exe|ps1)$/i, '') : undefined;
 }
 
 function packagesAfter(words, { ecosystem, packageFlags, every }) {
@@ -84,7 +88,8 @@ function parsePackage(spec, ecosystem) {
   const pattern = ecosystem === 'npm'
     ? /^(?:npm:)?((?:@[\w.~-]+\/)?[\w][\w.~-]*)(?:@(.+))?$/
     : /^([A-Za-z0-9][\w.-]*?)(?:\[[^\]]*\])?(?:(?:==|@)(.+))?$/;
-  const match = pattern.exec(spec);
+  // In a sentence, a comma or a full stop may follow the name.
+  const match = pattern.exec(spec.replace(/[.,;:!?*]+$/, ''));
   if (!match) return null;
   const version = /^\d[\w.+-]*$/.test(match[2] ?? '') ? match[2] : undefined;
   return { ecosystem, name: normalName(match[1], ecosystem), version };

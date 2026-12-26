@@ -9,6 +9,8 @@
  * @property {string[]} skillFiles  every file inside every skill folder
  * @property {import('./inventory.js').Item[]} items  the add-ons in use
  * @property {() => object} packageList  the recorded malicious packages
+ * @property {Map<string, string>} hashes  SHA-256 by file, filled while checking
+ * @property {() => Hit[]} mentions  where add-ons name an address from any campaign
  *
  * @typedef {object} Hit
  * @property {string} file
@@ -20,10 +22,12 @@
  */
 import crypto from 'node:crypto';
 import path from 'node:path';
-import { packagesIn, splitCommand } from './commands.js';
-import { expandGlob, installedPackages, readFile, statPath } from './files.js';
+import { normalName, packagesIn, splitCommand } from './commands.js';
+import { isDocument, readText } from './examine.js';
+import { expandGlob, npmPackagesIn, pythonPackagesIn, readFile, statPath } from './files.js';
+import { LOCKFILES, packagesInLockfile } from './lockfiles.js';
 import { matchPackage } from './packages.js';
-import { historyFiles, packageDirs, resolvePath, sourceFiles } from './places.js';
+import { historyFiles, packageDirs, pythonPackageDirs, resolvePath, sourceFiles } from './places.js';
 
 const FETCH_COMMAND = /\b(add|install|clone|degit|curl|wget|iwr|irm|npx|bunx|pnpx|dlx)\b/i;
 
@@ -50,6 +54,20 @@ export function sourcesIn(command) {
     const pairs = parts.slice(1).map((part, index) => `${parts[index]}/${part}`);
     return [...parts, ...pairs];
   });
+}
+
+/**
+ * Reads every file and command of the add-ons once and lists the known sources in them.
+ * A command is reported by its settings file only, because it can hold passwords.
+ */
+export function findMentions({ items, skillFiles, coverage }, sources) {
+  const known = new Set(sources);
+  const inText = (text) => [...new Set(sourcesIn(text))].filter((source) => known.has(source));
+  const files = new Set([...skillFiles, ...items.flatMap((item) => item.files)]);
+  return [
+    ...items.filter((item) => item.command).flatMap((item) => inText(item.command).map((detail) => ({ file: item.path, item, detail }))),
+    ...[...files].flatMap((file) => inText(readText(file, coverage) ?? '').map((detail) => ({ file, detail }))),
+  ];
 }
 
 /** Every command in the shell history, except searches. */
@@ -88,7 +106,7 @@ function checkInstallRecords(check, { machine, repos, coverage }) {
  */
 function checkPackageUse(check, context) {
   const uses = [
-    ...context.items.flatMap((item) => item.packages.map((use) => ({ use, item, file: item.path }))),
+    ...context.items.flatMap((item) => item.packages.map(({ file = item.path, ...use }) => ({ use, item, file }))),
     ...[...pastCommands(context)].flatMap(({ file, line, command }) => packagesIn(splitCommand(command))
       .map((use) => ({ use, file, line, past: true }))),
   ];
@@ -101,19 +119,40 @@ function checkPackageUse(check, context) {
 }
 
 /** Finds recorded packages that are installed on this computer or in a project. */
-function checkInstalledPackages(check, { machine, repos, coverage, packageList }) {
-  const folders = packageDirs(machine, repos).flatMap((pattern) => expandGlob(pattern, coverage));
-  return folders.flatMap((folder) => installedPackages(folder, coverage)
-    .filter((name) => packageList().npm.has(name))
-    .flatMap((name) => {
-      const file = path.join(folder, name);
-      const version = installedVersion(file, coverage);
-      const use = { ecosystem: 'npm', name, version };
-      // npm replaces removed packages with an empty one that has a version like this.
-      if (!version || version.includes('-security')) return [];
-      const strength = matchPackage(packageList(), use);
-      return strength ? [{ file, ...describePackage(use), strength }] : [];
-    }));
+function checkInstalledPackages(check, context) {
+  const { machine, repos, coverage } = context;
+  const expand = (patterns) => patterns.flatMap((pattern) => expandGlob(pattern, coverage));
+  const npm = expand(packageDirs(machine, repos)).flatMap((folder) => npmPackagesIn(folder, coverage))
+    .filter(({ name }) => context.packageList().npm.has(name))
+    .map(({ name, folder }) => ({ ecosystem: 'npm', name, version: installedVersion(folder, coverage), file: folder }))
+    // npm replaces removed packages with an empty one that has a version like this.
+    .filter(({ version }) => version && !version.includes('-security'));
+  const python = expand(pythonPackageDirs(machine)).flatMap((folder) => pythonPackagesIn(folder, coverage))
+    .map(({ name, version, folder }) => ({ ecosystem: 'pypi', name: normalName(name, 'pypi'), version, file: folder }));
+  return recorded([...npm, ...python], context);
+}
+
+/** Finds recorded packages in the lockfiles of projects, indirect dependencies included. */
+function checkProjectPackages(check, context) {
+  const uses = inRepos(context.repos, LOCKFILES).flatMap((file) => {
+    const text = readFile(file, context.coverage)?.toString('utf8');
+    return text ? packagesInLockfile(file, text).map((use) => ({ ...use, file })) : [];
+  });
+  return recorded(uses, context).filter((hit) => hit.strength === 'strong');
+}
+
+function recorded(uses, { packageList }) {
+  return uses.flatMap(({ file, ...use }) => {
+    const strength = matchPackage(packageList(), use);
+    return strength ? [{ file, ...describePackage(use), strength }] : [];
+  });
+}
+
+/** Finds add-ons whose files or commands name an address that a known attack used. */
+function checkAddOnSources(check, { mentions }) {
+  const known = new Set(check.sources);
+  return mentions().filter(({ detail }) => known.has(detail))
+    .map((mention) => (isDocument(mention.file) ? { ...mention, strength: 'medium' } : mention));
 }
 
 function installedVersion(folder, coverage) {
@@ -147,7 +186,13 @@ function checkContents(check, context) {
 }
 
 function checkSha256(check, context) {
-  return filesNamed(check, context, (data) => check.sha256.includes(sha256(data)));
+  return filesNamed(check, context, (data, file) => check.sha256.includes(hashOf(file, data, context)));
+}
+
+/** Several campaigns compare the same files, so each file is hashed once. */
+function hashOf(file, data, { hashes }) {
+  if (!hashes.has(file)) hashes.set(file, sha256(data));
+  return hashes.get(file);
 }
 
 function checkGitBlobs(check, { repos, coverage }) {
@@ -164,13 +209,13 @@ function filesNamed(check, { machine, repos, skillFiles, coverage }, matches) {
   const candidates = {
     repo: () => inRepos(repos, check.names),
     computer: () => onComputer(check.paths, machine, coverage),
-    skills: () => skillFiles.filter((file) => check.names.includes(path.basename(file))),
+    skills: () => skillFiles.filter((file) => !check.names || check.names.includes(path.basename(file))),
   }[check.scope ?? 'skills']();
 
   return candidates
     .filter((file) => {
       const data = readFile(file, coverage);
-      return data && matches(data);
+      return data && matches(data, file);
     })
     .map((file) => ({ file }));
 }
@@ -191,6 +236,8 @@ export const CHECK_TYPES = {
   install_records: checkInstallRecords,
   package_use: checkPackageUse,
   installed_packages: checkInstalledPackages,
+  project_packages: checkProjectPackages,
+  addon_sources: checkAddOnSources,
   path_exists: checkPaths,
   file_contains: checkContents,
   file_sha256: checkSha256,

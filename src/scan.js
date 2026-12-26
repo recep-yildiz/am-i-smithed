@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { CHECK_TYPES } from './checks.js';
+import { CHECK_TYPES, findMentions } from './checks.js';
 import { Coverage, expandGlob, findRepos } from './files.js';
 import { takeInventory } from './inventory.js';
 import { readPackageList } from './packages.js';
@@ -18,7 +18,9 @@ export function scan({ campaigns, machine, folders, loadPackages = readPackageLi
   const coverage = new Coverage();
   const repos = [...new Set(folders.flatMap((folder) => [folder, ...findRepos(folder, coverage)]))];
   const { items, skillFolders, skillFiles } = takeInventory({ machine, repos, coverage });
-  const context = { machine, coverage, repos, skillFiles, items, packageList: once(loadPackages) };
+  const context = { machine, coverage, repos, skillFiles, items, packageList: once(loadPackages), hashes: new Map() };
+  const sources = campaigns.flatMap((campaign) => campaign.checks.flatMap((check) => check.sources ?? []));
+  context.mentions = once(() => findMentions(context, sources));
   const platforms = platformsToCheck(machine);
 
   const results = campaigns.map((campaign) => ({
@@ -31,8 +33,9 @@ export function scan({ campaigns, machine, folders, loadPackages = readPackageLi
 
   return {
     results,
-    items: items.map((item) => describeItem(item, findings)),
+    items: items.map((item) => describeItem(item, item, findings)),
     verdict: verdictOf(findings),
+    packageList: { updated: context.packageList().updated, npm: context.packageList().npm.size, pypi: context.packageList().pypi.size },
     coverage: {
       folders,
       repos: repos.length,
@@ -59,11 +62,21 @@ function runCheck(check, context) {
     .map((hit) => ({ check: id, strength, shows, about, source, ...hit }));
 }
 
-/** "found" and "suspicious" mean a match. "none" only means that there is no known record. */
-function describeItem(item, findings) {
-  const own = findings.filter((finding) => (finding.item ? finding.item === item : isInside(finding.file, item.path)));
+/**
+ * "found" and "suspicious" mean a match. "none" means that something was compared and
+ * has no known record. "unchecked" means that there was nothing to compare.
+ */
+function describeItem({ kind, name, path: place, packages, files, gaps }, item, findings) {
+  const own = findings.filter((finding) => (finding.item ? finding.item === item : files.includes(finding.file) || isInside(finding.file, place)));
   const status = verdictOf(own);
-  return { kind: item.kind, name: item.name, path: item.path, status: status === 'none' && item.opaque ? 'unchecked' : status };
+  const compared = files.length > 0 || packages.length > 0;
+  return {
+    kind, name, path: place,
+    status: status === 'none' && !compared ? 'unchecked' : status,
+    filesCompared: files.length,
+    packages: [...new Set(packages.map((use) => `${use.ecosystem}:${use.name}${use.version ? `@${use.version}` : ''}`))],
+    notChecked: gaps,
+  };
 }
 
 function isInside(file, folder) {

@@ -1,0 +1,109 @@
+{
+  "id": "clawhavoc",
+  "name": "ClawHavoc",
+  "reported": "2026-02-01",
+  "summary": {
+    "en": "Hundreds of fake skills on ClawHub. They tell you or your agent to install a missing component, which steals passwords and wallets.",
+    "tr": "ClawHub'da yüzlerce sahte skill. Sana ya da ajanına eksik bir bileşeni kurdurup şifreleri ve cüzdanları çalıyorlar."
+  },
+  "checks": [
+    {
+      "id": "skill-names-server",
+      "type": "addon_sources",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "An add-on names an address used by the attack",
+        "tr": "Bir öğenin içinde saldırının kullandığı bir adres geçiyor"
+      },
+      "sources_file": "clawhavoc-sources.txt",
+      "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/"
+    },
+    {
+      "id": "skill-hash",
+      "type": "file_sha256",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "A skill file is identical to a published malicious file",
+        "tr": "Bir skill dosyası, yayımlanmış zararlı dosyanın aynısı"
+      },
+      "sha256": [
+        "818aea6143282b352fdfdc0f3ebf77a36e54eb3befb5cad1a355a99ab97c6aa7",
+        "881ce5cb124c4d2e814783724cc1388f6a1cbf6eee274c3f3366e77ba3503ad7",
+        "b30eaed1f7478c28f4ec50d07ed5ef014ffbc4b2bc5a38d689ba9f7abb5e19c2",
+        "b6c7e0bf573b1c7d9d3a05eb08d26579199515b847df984862805f44a7af8007",
+        "ebb73dbb5aac1f6fe1a88e8f26126a1e1aa34c9f3345ad4345189b40d9bf1d1d",
+        "f4e41aa269c88bf11a2022701a9cf41e9a186aa1b224d837c31bf34e0b875d0e"
+      ],
+      "source": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/"
+    },
+    {
+      "id": "history-server",
+      "type": "shell_history",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "A command contacted an address used by the attack",
+        "tr": "Bir komut, saldırının kullandığı bir adrese bağlanmış"
+      },
+      "sources_file": "clawhavoc-sources.txt",
+      "source": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"
+    }
+  ],
+  "steps": {
+    "ran": {
+      "en": [
+        "Disconnect this computer from the network.",
+        "From another, clean device: change your passwords, sign out of all sessions and replace the keys this computer could reach.",
+        "Move crypto wallets to new ones created on a clean device.",
+        "Reinstall the system. Deleting the skill does not remove a program it installed."
+      ],
+      "tr": [
+        "Bu bilgisayarın internet bağlantısını kes.",
+        "Başka, temiz bir cihazdan: şifrelerini değiştir, tüm oturumları kapat, bu bilgisayarın erişebildiği anahtarları yenile.",
+        "Kripto varlıklarını temiz bir cihazda açtığın yeni cüzdanlara taşı.",
+        "Sistemi yeniden kur. Skill'i silmek, onun kurduğu programı kaldırmaz."
+      ]
+    },
+    "installed": {
+      "en": [
+        "Stop using the skill and delete its folder. Do not run any command it suggests.",
+        "If you or your agent followed its setup instructions, treat this computer as compromised: from a clean device, change passwords and sign out of sessions."
+      ],
+      "tr": [
+        "Skill'i kullanmayı bırak ve klasörünü sil. Önerdiği hiçbir komutu çalıştırma.",
+        "Kurulum talimatlarını sen ya da ajanın uyguladıysa bilgisayarı ele geçirilmiş say: temiz bir cihazdan şifrelerini değiştir, oturumları kapat."
+      ]
+    }
+  },
+  "limits": {
+    "en": [
+      "Only the published addresses and files are compared. Most of the skills in this campaign were removed before their files were published.",
+      "A security skill that lists these addresses as a warning is reported as well."
+    ],
+    "tr": [
+      "Yalnızca yayımlanmış adresler ve dosyalar karşılaştırılır. Bu saldırıdaki skill'lerin çoğu, dosyaları yayımlanmadan kaldırıldı.",
+      "Bu adresleri uyarı olarak listeleyen bir güvenlik skill'i de raporda çıkar."
+    ]
+  },
+  "references": [
+    "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
+    "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"
+  ]
+}

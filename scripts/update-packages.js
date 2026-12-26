@@ -73,7 +73,7 @@ async function markUnclear(found) {
 const folder = process.argv[2];
 if (!folder) throw new Error('Name the folder that holds npm.zip and PyPI.zip');
 
-let output = '';
+let output = `# updated ${new Date().toISOString().slice(0, 10)}\n`;
 for (const [ecosystem, file] of Object.entries(SOURCES)) {
   const found = collect(readRecords(path.join(folder, file)), ecosystem);
   if (ecosystem === 'npm') await markUnclear(found);

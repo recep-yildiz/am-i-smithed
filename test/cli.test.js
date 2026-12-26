@@ -4,16 +4,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { readCampaigns } from '../src/campaigns.js';
-import { main } from '../src/cli.js';
-import { printable } from '../src/render.js';
-import { fakeComputer } from './helpers.js';
-
-function call(pc, ...args) {
-  let text = '';
-  const stream = { write: (chunk) => { text += chunk; } };
-  const code = main([pc.project, ...args], { stdout: stream, stderr: stream, machine: pc.machine });
-  return { code, text };
-}
+import { printable, render } from '../src/render.js';
+import { call, fakeComputer } from './helpers.js';
 
 test('exit codes: 0 without traces, 1 with traces, 2 on bad input', (t) => {
   const pc = fakeComputer(t);
@@ -56,4 +48,15 @@ test('the tool only reads: no network, no programs, no writes', () => {
     for (const module of modules) assert.ok(['node:fs', 'node:os', 'node:path', 'node:crypto', 'node:url', 'node:zlib'].includes(module), `${name}: ${module}`);
     assert.doesNotMatch(code, /\bfetch\(|\bimport\(|\beval\(|fs\.(write|append|rm|unlink|rename|copy|mkdir|chmod|create|open|truncate|symlink|link)/, name);
   }
+});
+
+test('the report says how old the package list is and warns when it is out of date', () => {
+  const report = {
+    verdict: 'none', items: [], results: [], packageList: { updated: '2026-01-01', npm: 1, pypi: 1 },
+    coverage: { folders: [], repos: 0, skillFolders: [], historyFiles: 0, filesRead: 0, skipped: [] },
+  };
+  const on = (day) => render(report, { lang: 'en', home: '/home', now: Date.parse(day) });
+  assert.match(on('2026-01-20'), /malicious package list: 2026-01-01/);
+  assert.doesNotMatch(on('2026-01-20'), /days old/);
+  assert.match(on('2026-03-01'), /59 days old/);
 });

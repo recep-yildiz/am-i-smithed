@@ -9,7 +9,7 @@ import { LANGUAGES, TEXT, detectLanguage } from './text.js';
 
 function parse(args) {
   const options = { folders: [], lang: detectLanguage(), color: undefined };
-  const flags = { '--json': 'json', '--red-pill': 'showLimits', '--list': 'list', '--version': 'version', '-v': 'version', '--help': 'help', '-h': 'help' };
+  const flags = { '--json': 'json', '--red-pill': 'details', '--details': 'details', '--list': 'list', '--version': 'version', '-v': 'version', '--help': 'help', '-h': 'help' };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (flags[arg]) options[flags[arg]] = true;
@@ -28,6 +28,29 @@ function parse(args) {
   return options;
 }
 
+/** "none" would read like a clean bill of health, so the JSON output spells it out. */
+const ITEM_STATUS = { found: 'match', suspicious: 'suspicious', look: 'weak_match', none: 'no_known_record', unchecked: 'not_checked' };
+
+function toJson(report, version) {
+  return {
+    version,
+    verdict: report.verdict,
+    packageList: report.packageList,
+    items: report.items.map((item) => ({ ...item, status: ITEM_STATUS[item.status] })),
+    campaigns: report.results.map(({ campaign, findings }) => ({
+      id: campaign.id,
+      ...(findings.length > 0 && { warning: campaign.warning, steps: stepsFor(campaign, findings) }),
+      // The item is shortened, because its command can hold passwords.
+      findings: findings.map(({ item, ...finding }) => ({ ...finding, item: item && { kind: item.kind, name: item.name } })),
+    })),
+    coverage: report.coverage,
+  };
+}
+
+function describeCampaigns(campaigns, lang) {
+  return campaigns.map(({ name, reported, summary, references }) => `${name} (${reported})\n  ${summary[lang]}\n  ${references[0]}\n`).join('');
+}
+
 function readVersion() {
   return JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 }
@@ -36,12 +59,9 @@ function readVersion() {
  * Runs the command and returns its exit code: 0 nothing or only weak traces,
  * 1 traces found, 2 the check failed.
  *
- * The standalone builds pass in their campaigns and version, because they have no
+ * The standalone builds pass in their campaigns, package list and version, because they have no
  * files next to them to read.
  */
-/** "none" would read like a clean bill of health, so the JSON output spells it out. */
-const ITEM_STATUS = { found: 'match', suspicious: 'suspicious', look: 'weak_match', none: 'no_known_record', unchecked: 'not_checked' };
-
 export function main(args, {
   stdout = process.stdout,
   stderr = process.stderr,
@@ -62,22 +82,12 @@ export function main(args, {
     }
     const campaigns = loadCampaigns();
     if (options.list) {
-      for (const c of campaigns) stdout.write(`${c.name} (${c.reported})\n  ${c.summary[options.lang]}\n  ${c.references[0]}\n`);
+      stdout.write(describeCampaigns(campaigns, options.lang));
       return 0;
     }
     const report = scan({ campaigns, machine, folders: options.folders, loadPackages });
     if (options.json) {
-      stdout.write(`${JSON.stringify({
-        verdict: report.verdict,
-        items: report.items.map((item) => ({ ...item, status: ITEM_STATUS[item.status] })),
-        campaigns: report.results.map(({ campaign, findings }) => ({
-          id: campaign.id,
-          warning: findings.length > 0 ? campaign.warning : undefined,
-          steps: findings.length > 0 ? stepsFor(campaign, findings) : undefined,
-          findings: findings.map(({ item, ...finding }) => ({ ...finding, item: item && { kind: item.kind, name: item.name } })),
-        })),
-        coverage: report.coverage,
-      }, null, 2)}\n`);
+      stdout.write(`${JSON.stringify(toJson(report, version()), null, 2)}\n`);
     } else {
       const color = options.color ?? (Boolean(stdout.isTTY) && !process.env.NO_COLOR);
       stdout.write(render(report, { ...options, color, home: machine.home }));

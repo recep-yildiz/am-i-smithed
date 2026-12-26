@@ -80,11 +80,30 @@ function matchesSegment(segment, name) {
   return name.length >= start.length + end.length && name.startsWith(start) && name.endsWith(end);
 }
 
-/** Names of the packages in a node_modules folder, scoped ones included. */
-export function installedPackages(folder, coverage) {
-  return listDir(folder, coverage).flatMap(({ name }) => (name.startsWith('@')
+/**
+ * The npm packages in a node_modules folder. pnpm keeps the indirect ones in a
+ * ".pnpm" folder, where each folder is named after its package and version.
+ *
+ * @returns {{ name: string, folder: string }[]}
+ */
+export function npmPackagesIn(folder, coverage) {
+  const direct = listDir(folder, coverage).flatMap(({ name }) => (name.startsWith('@')
     ? listDir(path.join(folder, name), coverage).map((entry) => `${name}/${entry.name}`)
     : [name]));
+  const store = path.join(folder, '.pnpm');
+  const indirect = direct.includes('.pnpm') ? listDir(store, coverage).flatMap((entry) => {
+    const name = /^(@[^+@]+\+)?[^@]+(?=@)/.exec(entry.name)?.[0].replace('+', '/');
+    return name ? [{ name, folder: path.join(store, entry.name, 'node_modules', name) }] : [];
+  }) : [];
+  return [...direct.map((name) => ({ name, folder: path.join(folder, name) })), ...indirect];
+}
+
+/** The Python packages in a site-packages folder, from the records that installers leave. */
+export function pythonPackagesIn(folder, coverage) {
+  return listDir(folder, coverage).flatMap(({ name }) => {
+    const [, distribution, version] = /^(.+?)-(\d[^-]*)\.dist-info$/.exec(name) ?? [];
+    return distribution ? [{ name: distribution, version, folder: path.join(folder, name) }] : [];
+  });
 }
 
 /**

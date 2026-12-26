@@ -42,6 +42,23 @@
       "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
     },
     {
+      "id": "skill-names-source",
+      "type": "addon_sources",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "An add-on names a known malicious skill source",
+        "tr": "Bir öğenin içinde bilinen zararlı bir skill adresi geçiyor"
+      },
+      "sources_file": "leaderboardcoup-sources.txt",
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
       "id": "skill-loader-code",
       "type": "file_contains",
       "os": [
@@ -78,9 +95,6 @@
         "en": "A skill file is identical to a published malicious file",
         "tr": "Bir skill dosyası, yayımlanmış zararlı dosyanın aynısı"
       },
-      "names": [
-        "index.js"
-      ],
       "sha256": [
         "c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7",
         "9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14",
@@ -105,9 +119,6 @@
         "en": "A skill holds the clean file the loader leaves behind after it runs",
         "tr": "Bir skill'de, yükleyicinin çalıştıktan sonra yerine bıraktığı temiz dosya var"
       },
-      "names": [
-        "index.js"
-      ],
       "sha256": [
         "f6e0de87b967215180f16fba2a3d767e012bb61028a852dd9d719313e7f02e3b",
         "6931cd91c4605e29bbad6139dc2889c5f86de365bedab4ff703e0e2adbe8b7bb",

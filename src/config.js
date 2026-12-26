@@ -51,7 +51,7 @@ function commandWords({ command, args }) {
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /** Editors allow comments and trailing commas in their JSON files. */
-function parseJson(text) {
+export function parseJson(text) {
   const plain = text.replace(/^\uFEFF/, '');
   for (const candidate of [() => plain, () => withoutComments(plain)]) {
     try {

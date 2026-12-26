@@ -34,12 +34,14 @@ Never add malware samples. Tests use harmless text that carries the same marker.
 |---|---|---|
 | `path_exists` | A file or folder | `paths` with `~/`, `%LOCALAPPDATA%/`, `%APPDATA%/` or `C:/`, one `*` per folder name, optional `min_size_bytes` |
 | `file_contains` | Files that hold every listed text | `names` or `paths`, `contains_all` |
-| `file_sha256` | Exact copies of known files | `names` or `paths`, `sha256` |
+| `file_sha256` | Exact copies of known files | `names` or `paths`, `sha256`. Without names, every file of a skill is compared |
 | `git_blob_sha1` | Exact copies, by git blob id | `blobs` |
 | `shell_history` | Commands that name a known source | `sources_file`, one host or `owner/repo` per line |
 | `install_records` | Known sources in the records that skill and plugin installers keep | `sources_file` |
+| `addon_sources` | Known sources inside the files and commands of add-ons. `medium` in documents | `sources_file` |
 | `package_use` | Add-ons and commands that run a package from the [malicious package list](data/README.md) | none |
-| `installed_packages` | Installed npm packages from the same list | none |
+| `installed_packages` | Installed npm and Python packages from the same list | none |
+| `project_packages` | Packages in lockfiles from the same list | none |
 
 Match complete names. A common suffix or a popular skill name also belongs to honest projects.
 
@@ -52,6 +54,8 @@ Match complete names. A common suffix or a popular skill name also belongs to ho
 | `src/checks.js` | One function per check type |
 | `src/inventory.js` | Lists the skills, agents, commands, plugins, MCP servers and hooks in use |
 | `src/config.js` | Reads MCP servers and hooks from settings files |
+| `src/examine.js` | What one add-on runs, and what of it cannot be checked |
+| `src/lockfiles.js` | Reads the lockfiles of package managers |
 | `src/commands.js` | Finds the packages that a command runs |
 | `src/packages.js` | Compares packages with the malicious package list |
 | `src/places.js` | Where agents, shells and Windows keep their files |
@@ -60,13 +64,16 @@ Match complete names. A common suffix or a popular skill name also belongs to ho
 | `scripts/build.js` | Standalone programs for every system |
 | `scripts/update-packages.js` | Refreshes the malicious package list |
 | `plugin/` | The skill that runs the tool from inside an agent |
+| `scripts/pictures.js` | Draws the sample output in the README |
 | `scripts/packages.js` | Homebrew formula and Scoop manifest |
+
+Run `npm run lint` and `npm test` before you open a pull request. Every claim in the README needs a test in `test/evidence.test.js`.
 
 The rules: read only, no network, no dependencies, and never report "safe".
 
 ## Release
 
-1. Refresh the [malicious package list](data/README.md).
+1. Update `CHANGELOG.md` and refresh the [malicious package list](data/README.md).
 2. Set the new version in `package.json`, `plugin/.claude-plugin/plugin.json` and the skill, and merge it. A test checks that they agree.
 3. Publish the package on npm, because the skill runs exactly that version.
 4. Publish a release with a matching new tag, for example `v0.2.0`, or push the tag yourself.

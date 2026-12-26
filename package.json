@@ -1,13 +1,17 @@
 {
   "name": "am-i-smithed",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Is my AI agent compromised? Checks your skills, agents, MCP servers, hooks and plugins against known malicious ones. Read-only, offline, no dependencies.",
   "type": "module",
   "bin": { "am-i-smithed": "bin/am-i-smithed.js" },
   "files": ["bin", "src", "campaigns", "data", "README.tr.md"],
   "engines": { "node": ">=16" },
-  "scripts": { "test": "node --test",
-    "build": "node scripts/build.js" },
+  "scripts": {
+    "test": "node --test",
+    "lint": "npx --yes eslint@10.17.0 .",
+    "build": "node scripts/build.js",
+    "pictures": "node scripts/pictures.js"
+  },
   "repository": { "type": "git", "url": "git+https://github.com/recep-yildiz/am-i-smithed.git" },
   "keywords": ["security", "ai-agents", "agent-skills", "mcp", "malware", "ioc", "claude-code", "cursor", "gemini-cli", "incident-response"],
   "license": "MIT"

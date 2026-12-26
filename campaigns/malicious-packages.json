@@ -38,6 +38,22 @@
         "tr": "Zararlı diye kayıtlı bir paket kurulu"
       },
       "source": "https://github.com/ossf/malicious-packages"
+    },
+    {
+      "id": "project-dependency",
+      "type": "project_packages",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "A project depends on a package version recorded as malicious",
+        "tr": "Bir proje, zararlı diye kayıtlı bir paket sürümünü kullanıyor"
+      },
+      "source": "https://github.com/ossf/malicious-packages"
     }
   ],
   "steps": {

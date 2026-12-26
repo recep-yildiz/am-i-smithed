@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { main } from '../src/cli.js';
 
 /** Builds a throwaway computer: a home folder, a project folder and, if asked, a Windows drive. */
 export function fakeComputer(t, { platform = 'linux', windowsDrive = false } = {}) {
@@ -25,4 +26,12 @@ export function fakeComputer(t, { platform = 'linux', windowsDrive = false } = {
       return full;
     },
   };
+}
+
+/** Runs the command on a fake computer and returns what it prints. */
+export function call(pc, ...args) {
+  let text = '';
+  const stream = { write: (chunk) => { text += chunk; } };
+  const code = main([pc.project, ...args], { stdout: stream, stderr: stream, machine: pc.machine });
+  return { code, text };
 }

@@ -1,7 +1,7 @@
 /**
  * The bundled list of packages that OSV records as malicious. See data/README.md.
  *
- * Each line is "<name> <versions>", grouped under "# npm" and "# pypi". Versions are
+ * The first line is "# updated <date>". After that, each line is "<name> <versions>", grouped under "# npm" and "# pypi". Versions are
  * "*" for all, "?" when unclear, or a comma separated list of exact versions and
  * ranges: "1.0..2.0" stops before 2.0, "1.0..=2.0" includes it, "1.0.." never ends.
  */
@@ -12,7 +12,8 @@ export function parsePackageList(text) {
   const lists = { npm: new Map(), pypi: new Map() };
   let current;
   for (const line of text.split('\n')) {
-    if (line.startsWith('# ')) current = lists[line.slice(2)];
+    if (line.startsWith('# updated ')) lists.updated = line.slice(10);
+    else if (line.startsWith('# ')) current = lists[line.slice(2)];
     else if (line) {
       const space = line.lastIndexOf(' ');
       current.set(line.slice(0, space), line.slice(space + 1));

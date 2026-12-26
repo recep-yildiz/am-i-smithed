@@ -23,7 +23,22 @@ export const TEXT = {
     inventory: 'What your agents use',
     kind: { skill: 'skill', agent: 'agent', command: 'command', plugin: 'plugin', mcp: 'MCP server', connector: 'claude.ai connector', hook: 'hook' },
     kinds: { skill: 'skills', agent: 'agents', command: 'commands', plugin: 'plugins', mcp: 'MCP servers', connector: 'claude.ai connectors', hook: 'hooks' },
-    status: { found: 'matches a known malicious one', suspicious: 'resembles a known malicious one', look: 'weak match, take a look', none: 'no known record', unchecked: 'not checked, only the name or address is visible from here' },
+    status: { found: 'matches a known malicious one', suspicious: 'resembles a known malicious one', look: 'weak match, take a look', none: 'no known record', unchecked: 'not checked' },
+    gaps: {
+      remote: 'it runs on another computer, only its name or address is here',
+      container: 'what is inside the container image',
+      download: 'what the command downloads while it runs',
+      program: 'a program that is not a readable script',
+      inline: 'code written inside the command, apart from known addresses',
+      missing: 'a script that was not found',
+      large: 'the text of files over 1 MB, which were compared as exact copies only',
+    },
+    comparedFiles: (n) => `files compared: ${n}`,
+    comparedPackages: (names) => `packages compared: ${names.length > 0 ? names.join(', ') : 'it names none'}`,
+    notChecked: 'not checked',
+    partly: (n) => `${n} of them could be checked only in part. See what is missing with --details`,
+    listDate: (list) => `malicious package list: ${list.updated} (${list.npm.toLocaleString('en')} npm, ${list.pypi.toLocaleString('en')} PyPI)`,
+    listOld: (days) => `The list is ${days} days old. Newer packages will be missed. Run npx am-i-smithed@latest`,
     nothingUsed: 'No skills, agents, commands, plugins, MCP servers or hooks were found.',
     others: (n) => `and ${n} more`,
     usedBy: 'used by',
@@ -50,7 +65,8 @@ reads files: nothing is changed, run or sent anywhere.
 Options:
   --lang en|tr      output language
   --json            machine-readable output
-  --red-pill        list every add-on by name, and every limit
+  --red-pill        technical report: what was compared for each add-on and
+                    what was not (also: --details)
   --list            list the known attacks
   --no-color        plain text
   -v, --version     show the version
@@ -77,7 +93,22 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     inventory: 'Ajanlarının kullandıkları',
     kind: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', connector: 'claude.ai bağlayıcısı', hook: 'hook' },
     kinds: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', connector: 'claude.ai bağlayıcısı', hook: 'hook' },
-    status: { found: 'bilinen bir zararlıyla eşleşiyor', suspicious: 'bilinen bir zararlıya benziyor', look: 'zayıf eşleşme, bir bak', none: 'bilinen kayıt yok', unchecked: 'kontrol edilemedi, buradan yalnızca adı ya da adresi görünüyor' },
+    status: { found: 'bilinen bir zararlıyla eşleşiyor', suspicious: 'bilinen bir zararlıya benziyor', look: 'zayıf eşleşme, bir bak', none: 'bilinen kayıt yok', unchecked: 'kontrol edilemedi' },
+    gaps: {
+      remote: 'başka bir bilgisayarda çalışıyor, burada yalnızca adı ya da adresi var',
+      container: 'konteyner imajının içi',
+      download: 'komutun çalışırken indirdiği şey',
+      program: 'okunabilir bir betik olmayan program',
+      inline: 'komutun içine yazılmış kod (bilinen adresler dışında)',
+      missing: 'bulunamayan bir betik',
+      large: '1 MB üzerindeki dosyaların metni (yalnızca birebir kopya olarak karşılaştırıldı)',
+    },
+    comparedFiles: (n) => `karşılaştırılan dosya: ${n}`,
+    comparedPackages: (names) => `karşılaştırılan paket: ${names.length > 0 ? names.join(', ') : 'paket adı geçmiyor'}`,
+    notChecked: 'kontrol edilemeyen',
+    partly: (n) => `Bunların ${n} tanesi yalnızca kısmen kontrol edilebildi. Eksik kısımlar için: --details`,
+    listDate: (list) => `zararlı paket listesi: ${list.updated} (${list.npm.toLocaleString('tr')} npm, ${list.pypi.toLocaleString('tr')} PyPI)`,
+    listOld: (days) => `Liste ${days} gün önce hazırlanmış. Daha yeni paketleri kaçırır. Şunu çalıştır: npx am-i-smithed@latest`,
     nothingUsed: 'Skill, ajan, komut, eklenti, MCP sunucusu ya da hook bulunamadı.',
     others: (n) => `ve ${n} tane daha`,
     usedBy: 'kullanan',
@@ -104,7 +135,8 @@ dosya okur: hiçbir şeyi değiştirmez, çalıştırmaz ve hiçbir yere gönder
 Seçenekler:
   --lang en|tr      çıktı dili
   --json            programların okuyabileceği çıktı
-  --red-pill        her eklentiyi adıyla, her sınırı da göster
+  --red-pill        teknik rapor: her öğe için neyin karşılaştırıldığı ve
+                    neyin kontrol edilemediği (ya da: --details)
   --list            bilinen saldırıları listele
   --no-color        renksiz çıktı
   -v, --version     sürümü göster

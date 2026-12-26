@@ -1,1 +1,168 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 666" role="img" aria-label="Sample output of am-i-smithed"><rect width="960" height="666" rx="12" fill="#0b1510"/><circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/><g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#d7e5dc" xml:space="preserve"><text x="20" y="58"><tspan fill="#3ddc84">$</tspan> am-i-smithed</text><text y="80"><tspan x="36.9" fill="#3ddc84">▚▞</tspan><tspan x="62.1" fill="#3ddc84">am-i-smithed</tspan><tspan x="180.2" fill="#7d9186">Yapay</tspan><tspan x="230.8" fill="#7d9186">zekâ</tspan><tspan x="272.9" fill="#7d9186">ajanım</tspan><tspan x="331.9" fill="#7d9186">ele</tspan><tspan x="365.6" fill="#7d9186">geçirildi</tspan><tspan x="449.9" fill="#7d9186">mi?</tspan></text><text y="101"></text><text y="122"><tspan x="36.9" fill="#ff6b6b" font-weight="700">İZ</tspan><tspan x="62.1" fill="#ff6b6b" font-weight="700">BULUNDU.</tspan><tspan x="138.0" fill="#ff6b6b" font-weight="700">Bu</tspan><tspan x="163.3" fill="#ff6b6b" font-weight="700">bilgisayar</tspan><tspan x="256.0" fill="#ff6b6b" font-weight="700">ya</tspan><tspan x="281.3" fill="#ff6b6b" font-weight="700">da</tspan><tspan x="306.6" fill="#ff6b6b" font-weight="700">içindeki</tspan><tspan x="382.5" fill="#ff6b6b" font-weight="700">bir</tspan><tspan x="416.2" fill="#ff6b6b" font-weight="700">proje</tspan><tspan x="466.8" fill="#ff6b6b" font-weight="700">bilinen</tspan><tspan x="534.2" fill="#ff6b6b" font-weight="700">bir</tspan><tspan x="567.9" fill="#ff6b6b" font-weight="700">saldırıyla</tspan><tspan x="660.7" fill="#ff6b6b" font-weight="700">eşleşiyor.</tspan></text><text y="143"></text><text y="164"><tspan x="36.9" font-weight="700">Ajanlarının</tspan><tspan x="138.0" font-weight="700">kullandıkları</tspan></text><text y="185"><tspan x="53.7" fill="#ff6b6b">✖</tspan><tspan x="70.6">skill:</tspan><tspan x="129.6" font-weight="700">frontend-design</tspan><tspan x="256.0">,</tspan><tspan x="272.9">bilinen</tspan><tspan x="340.3">bir</tspan><tspan x="374.1">zararlıyla</tspan><tspan x="466.8">eşleşiyor</tspan></text><text y="206"><tspan x="53.7" fill="#ff6b6b">✖</tspan><tspan x="70.6">MCP</tspan><tspan x="104.3">sunucusu:</tspan><tspan x="188.6" font-weight="700">chrome</tspan><tspan x="239.2">,</tspan><tspan x="256.0">bilinen</tspan><tspan x="323.5">bir</tspan><tspan x="357.2">zararlıyla</tspan><tspan x="449.9">eşleşiyor</tspan></text><text y="227"><tspan x="53.7" fill="#3ddc84">○</tspan><tspan x="70.6">skill</tspan><tspan x="121.2">(1):</tspan><tspan x="163.3">bilinen</tspan><tspan x="230.8">kayıt</tspan><tspan x="281.3">yok</tspan></text><text y="248"><tspan x="70.6" fill="#7d9186">pdf-tools</tspan></text><text y="269"><tspan x="53.7" fill="#3ddc84">○</tspan><tspan x="70.6">ajan</tspan><tspan x="112.7">(1):</tspan><tspan x="154.9">bilinen</tspan><tspan x="222.3">kayıt</tspan><tspan x="272.9">yok</tspan></text><text y="290"><tspan x="70.6" fill="#7d9186">code-reviewer</tspan></text><text y="311"><tspan x="53.7" fill="#3ddc84">○</tspan><tspan x="70.6">MCP</tspan><tspan x="104.3">sunucusu</tspan><tspan x="180.2">(3):</tspan><tspan x="222.3">bilinen</tspan><tspan x="289.8">kayıt</tspan><tspan x="340.3">yok</tspan></text><text y="332"><tspan x="70.6" fill="#7d9186">github,</tspan><tspan x="138.0" fill="#7d9186">git,</tspan><tspan x="180.2" fill="#7d9186">sentry</tspan></text><text y="353"></text><text y="374"><tspan x="36.9" fill="#ff6b6b">●</tspan><tspan x="53.7" font-weight="700">Malicious</tspan><tspan x="138.0" font-weight="700">packages</tspan></text><text y="395"><tspan x="53.7">Herkese</tspan><tspan x="121.2">açık</tspan><tspan x="163.3">OSV</tspan><tspan x="197.0">veritabanında</tspan><tspan x="315.1">zararlı</tspan><tspan x="382.5">diye</tspan><tspan x="424.6">kayıtlı</tspan><tspan x="492.1">npm</tspan><tspan x="525.8">ve</tspan><tspan x="551.1">PyPI</tspan><tspan x="593.2">paketleri.</tspan><tspan x="686.0">MCP</tspan><tspan x="719.7">sunucuları</tspan><tspan x="812.4">ve</tspan></text><text y="416"><tspan x="79.0">hook&#x27;lar</tspan><tspan x="154.9">çoğu</tspan><tspan x="197.0">zaman</tspan><tspan x="247.6">bu</tspan><tspan x="272.9">tür</tspan><tspan x="306.6">paketlerden</tspan><tspan x="407.8">çalışır.</tspan></text><text y="437"></text><text y="458"><tspan x="53.7" fill="#ff6b6b">✖</tspan><tspan x="70.6">Buradaki</tspan><tspan x="146.4">bir</tspan><tspan x="180.2">şey,</tspan><tspan x="222.3">zararlı</tspan><tspan x="289.8">diye</tspan><tspan x="331.9">kayıtlı</tspan><tspan x="399.3">bir</tspan><tspan x="433.1">paketi</tspan><tspan x="492.1">çalıştırıyor</tspan><tspan x="601.7">(güçlü)</tspan></text><text y="479"><tspan x="70.6">~/.claude.json:</tspan><tspan x="205.5">npm</tspan><tspan x="239.2">chroe-devtools-mcp</tspan><tspan x="399.3">(kullanan</tspan><tspan x="483.6">MCP</tspan><tspan x="517.4">sunucusu:</tspan><tspan x="601.7">chrome)</tspan></text><text y="500"><tspan x="70.6" fill="#7d9186">kaynak:</tspan><tspan x="138.0" fill="#7d9186">https://osv.dev/list?ecosystem=npm&amp;q=chroe-devtools-mcp</tspan></text><text y="521"></text><text y="542"><tspan x="53.7" font-weight="700">Ne</tspan><tspan x="79.0" font-weight="700">yapmalısın</tspan></text><text y="563"><tspan x="53.7">1.</tspan><tspan x="79.0">Paketi</tspan><tspan x="138.0">çalıştıran</tspan><tspan x="230.8">MCP</tspan><tspan x="264.5">sunucusunu,</tspan><tspan x="365.6">hook&#x27;u</tspan><tspan x="424.6">ya</tspan><tspan x="449.9">da</tspan><tspan x="475.2">skill&#x27;i</tspan><tspan x="542.7">kapat.</tspan><tspan x="601.7">Bunu</tspan><tspan x="643.8">yapmadan</tspan><tspan x="719.7">ajanı</tspan><tspan x="770.3">başlatma.</tspan></text><text y="584"><tspan x="53.7">2.</tspan><tspan x="79.0">Kaynak</tspan><tspan x="138.0">bağlantısını</tspan><tspan x="247.6">aç</tspan><tspan x="272.9">ve</tspan><tspan x="298.2">kullandığın</tspan><tspan x="399.3">sürümü</tspan><tspan x="458.4">kayıtlı</tspan><tspan x="525.8">sürümlerle</tspan><tspan x="618.5">karşılaştır.</tspan></text><text y="605"><tspan x="53.7">3.</tspan><tspan x="79.0">Bir</tspan><tspan x="112.7">kez</tspan><tspan x="146.4">bile</tspan><tspan x="188.6">çalıştıysa</tspan><tspan x="281.3">bilgisayarı</tspan><tspan x="382.5">ele</tspan><tspan x="416.2">geçirilmiş</tspan><tspan x="508.9">say:</tspan><tspan x="551.1">erişebildiği</tspan><tspan x="660.7">anahtarları</tspan><tspan x="761.8">ve</tspan><tspan x="787.1">şifreleri</tspan></text><text y="626"><tspan x="79.0">temiz</tspan><tspan x="129.6">bir</tspan><tspan x="163.3">cihazdan</tspan><tspan x="239.2">yenile.</tspan></text><text y="647"></text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 750" role="img" aria-label="Sample output of am-i-smithed">
+<rect width="960" height="750" rx="12" fill="#0b1510"/><circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#d7e5dc">
+<text x="20" y="58"><tspan fill="#3ddc84">$</tspan> am-i-smithed</text>
+<text x="36.9" y="80" fill="#3ddc84">▚▞</text>
+<text x="62.1" y="80" fill="#3ddc84">am-i-smithed</text>
+<text x="180.2" y="80" fill="#7d9186">Yapay</text>
+<text x="230.8" y="80" fill="#7d9186">zekâ</text>
+<text x="272.9" y="80" fill="#7d9186">ajanım</text>
+<text x="331.9" y="80" fill="#7d9186">ele</text>
+<text x="365.6" y="80" fill="#7d9186">geçirildi</text>
+<text x="449.9" y="80" fill="#7d9186">mi?</text>
+<text x="36.9" y="122" fill="#ff6b6b" font-weight="700">İZ</text>
+<text x="62.1" y="122" fill="#ff6b6b" font-weight="700">BULUNDU.</text>
+<text x="138.0" y="122" fill="#ff6b6b" font-weight="700">Bu</text>
+<text x="163.3" y="122" fill="#ff6b6b" font-weight="700">bilgisayar</text>
+<text x="256.0" y="122" fill="#ff6b6b" font-weight="700">ya</text>
+<text x="281.3" y="122" fill="#ff6b6b" font-weight="700">da</text>
+<text x="306.6" y="122" fill="#ff6b6b" font-weight="700">içindeki</text>
+<text x="382.5" y="122" fill="#ff6b6b" font-weight="700">bir</text>
+<text x="416.2" y="122" fill="#ff6b6b" font-weight="700">proje</text>
+<text x="466.8" y="122" fill="#ff6b6b" font-weight="700">bilinen</text>
+<text x="534.2" y="122" fill="#ff6b6b" font-weight="700">bir</text>
+<text x="567.9" y="122" fill="#ff6b6b" font-weight="700">saldırıyla</text>
+<text x="660.7" y="122" fill="#ff6b6b" font-weight="700">eşleşiyor.</text>
+<text x="36.9" y="164" font-weight="700">Ajanlarının</text>
+<text x="138.0" y="164" font-weight="700">kullandıkları</text>
+<text x="53.7" y="185" fill="#ff6b6b">✖</text>
+<text x="70.6" y="185">skill:</text>
+<text x="129.6" y="185" font-weight="700">frontend-design</text>
+<text x="256.0" y="185">,</text>
+<text x="272.9" y="185">bilinen</text>
+<text x="340.3" y="185">bir</text>
+<text x="374.1" y="185">zararlıyla</text>
+<text x="466.8" y="185">eşleşiyor</text>
+<text x="53.7" y="206" fill="#ff6b6b">✖</text>
+<text x="70.6" y="206">MCP</text>
+<text x="104.3" y="206">sunucusu:</text>
+<text x="188.6" y="206" font-weight="700">chrome</text>
+<text x="239.2" y="206">,</text>
+<text x="256.0" y="206">bilinen</text>
+<text x="323.5" y="206">bir</text>
+<text x="357.2" y="206">zararlıyla</text>
+<text x="449.9" y="206">eşleşiyor</text>
+<text x="53.7" y="227" fill="#3ddc84">○</text>
+<text x="70.6" y="227">skill</text>
+<text x="121.2" y="227">(1):</text>
+<text x="163.3" y="227">bilinen</text>
+<text x="230.8" y="227">kayıt</text>
+<text x="281.3" y="227">yok</text>
+<text x="70.6" y="248" fill="#7d9186">pdf-tools</text>
+<text x="53.7" y="269" fill="#3ddc84">○</text>
+<text x="70.6" y="269">ajan</text>
+<text x="112.7" y="269">(1):</text>
+<text x="154.9" y="269">bilinen</text>
+<text x="222.3" y="269">kayıt</text>
+<text x="272.9" y="269">yok</text>
+<text x="70.6" y="290" fill="#7d9186">code-reviewer</text>
+<text x="53.7" y="311" fill="#3ddc84">○</text>
+<text x="70.6" y="311">MCP</text>
+<text x="104.3" y="311">sunucusu</text>
+<text x="180.2" y="311">(1):</text>
+<text x="222.3" y="311">bilinen</text>
+<text x="289.8" y="311">kayıt</text>
+<text x="340.3" y="311">yok</text>
+<text x="70.6" y="332" fill="#7d9186">github</text>
+<text x="53.7" y="353" fill="#3ddc84">○</text>
+<text x="70.6" y="353">hook</text>
+<text x="112.7" y="353">(1):</text>
+<text x="154.9" y="353">bilinen</text>
+<text x="222.3" y="353">kayıt</text>
+<text x="272.9" y="353">yok</text>
+<text x="70.6" y="374" fill="#7d9186">Stop</text>
+<text x="53.7" y="395" fill="#ffd166">?</text>
+<text x="70.6" y="395">MCP</text>
+<text x="104.3" y="395">sunucusu</text>
+<text x="180.2" y="395">(1):</text>
+<text x="222.3" y="395">kontrol</text>
+<text x="289.8" y="395">edilemedi</text>
+<text x="70.6" y="416" fill="#7d9186">sentry</text>
+<text x="36.9" y="458" fill="#ff6b6b">●</text>
+<text x="53.7" y="458" font-weight="700">Malicious</text>
+<text x="138.0" y="458" font-weight="700">packages</text>
+<text x="53.7" y="479">Herkese</text>
+<text x="121.2" y="479">açık</text>
+<text x="163.3" y="479">OSV</text>
+<text x="197.0" y="479">veritabanında</text>
+<text x="315.1" y="479">zararlı</text>
+<text x="382.5" y="479">diye</text>
+<text x="424.6" y="479">kayıtlı</text>
+<text x="492.1" y="479">npm</text>
+<text x="525.8" y="479">ve</text>
+<text x="551.1" y="479">PyPI</text>
+<text x="593.2" y="479">paketleri.</text>
+<text x="686.0" y="479">MCP</text>
+<text x="719.7" y="479">sunucuları</text>
+<text x="812.4" y="479">ve</text>
+<text x="79.0" y="500">hook'lar</text>
+<text x="154.9" y="500">çoğu</text>
+<text x="197.0" y="500">zaman</text>
+<text x="247.6" y="500">bu</text>
+<text x="272.9" y="500">tür</text>
+<text x="306.6" y="500">paketlerden</text>
+<text x="407.8" y="500">çalışır.</text>
+<text x="53.7" y="542" fill="#ff6b6b">✖</text>
+<text x="70.6" y="542">Buradaki</text>
+<text x="146.4" y="542">bir</text>
+<text x="180.2" y="542">şey,</text>
+<text x="222.3" y="542">zararlı</text>
+<text x="289.8" y="542">diye</text>
+<text x="331.9" y="542">kayıtlı</text>
+<text x="399.3" y="542">bir</text>
+<text x="433.1" y="542">paketi</text>
+<text x="492.1" y="542">çalıştırıyor</text>
+<text x="601.7" y="542">(güçlü)</text>
+<text x="70.6" y="563">~/.claude.json:</text>
+<text x="205.5" y="563">npm</text>
+<text x="239.2" y="563">chroe-devtools-mcp</text>
+<text x="399.3" y="563">(kullanan</text>
+<text x="483.6" y="563">MCP</text>
+<text x="517.4" y="563">sunucusu:</text>
+<text x="601.7" y="563">chrome)</text>
+<text x="70.6" y="584" fill="#7d9186">kaynak:</text>
+<text x="138.0" y="584" fill="#7d9186">https://osv.dev/list?ecosystem=npm&amp;q=chroe-devtools-mcp</text>
+<text x="53.7" y="626" font-weight="700">Ne</text>
+<text x="79.0" y="626" font-weight="700">yapmalısın</text>
+<text x="53.7" y="647">1.</text>
+<text x="79.0" y="647">Paketi</text>
+<text x="138.0" y="647">çalıştıran</text>
+<text x="230.8" y="647">MCP</text>
+<text x="264.5" y="647">sunucusunu,</text>
+<text x="365.6" y="647">hook'u</text>
+<text x="424.6" y="647">ya</text>
+<text x="449.9" y="647">da</text>
+<text x="475.2" y="647">skill'i</text>
+<text x="542.7" y="647">kapat.</text>
+<text x="601.7" y="647">Bunu</text>
+<text x="643.8" y="647">yapmadan</text>
+<text x="719.7" y="647">ajanı</text>
+<text x="770.3" y="647">başlatma.</text>
+<text x="53.7" y="668">2.</text>
+<text x="79.0" y="668">Kaynak</text>
+<text x="138.0" y="668">bağlantısını</text>
+<text x="247.6" y="668">aç</text>
+<text x="272.9" y="668">ve</text>
+<text x="298.2" y="668">kullandığın</text>
+<text x="399.3" y="668">sürümü</text>
+<text x="458.4" y="668">kayıtlı</text>
+<text x="525.8" y="668">sürümlerle</text>
+<text x="618.5" y="668">karşılaştır.</text>
+<text x="53.7" y="689">3.</text>
+<text x="79.0" y="689">Bir</text>
+<text x="112.7" y="689">kez</text>
+<text x="146.4" y="689">bile</text>
+<text x="188.6" y="689">çalıştıysa</text>
+<text x="281.3" y="689">bilgisayarı</text>
+<text x="382.5" y="689">ele</text>
+<text x="416.2" y="689">geçirilmiş</text>
+<text x="508.9" y="689">say:</text>
+<text x="551.1" y="689">erişebildiği</text>
+<text x="660.7" y="689">anahtarları</text>
+<text x="761.8" y="689">ve</text>
+<text x="787.1" y="689">şifreleri</text>
+<text x="79.0" y="710">temiz</text>
+<text x="129.6" y="710">bir</text>
+<text x="163.3" y="710">cihazdan</text>
+<text x="239.2" y="710">yenile.</text>
+</g></svg>

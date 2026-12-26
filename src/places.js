@@ -17,6 +17,7 @@ import path from 'node:path';
 /** Folders that agents read, inside a home folder or a project. */
 const AGENT_DIRS = [
   '.agents', '.claude', '.codex', '.cursor', '.gemini', '.opencode', '.config/opencode',
+  '.openclaw', '.openclaw/workspace',
 ];
 
 /** Subfolders of an agent folder and the kind of add-on each one holds. */
@@ -49,6 +50,16 @@ const ACCOUNT_FILES = ['.claude.json'];
 const GLOBAL_PACKAGE_DIRS = [
   '.npm/_npx/*/node_modules', 'AppData/Local/npm-cache/_npx/*/node_modules', 'AppData/Roaming/npm/node_modules',
   '.nvm/versions/node/*/lib/node_modules', '.npm-global/lib/node_modules', '.bun/install/global/node_modules',
+  '.config/yarn/global/node_modules', '.volta/tools/image/packages/*/lib/node_modules',
+  '.local/share/fnm/node_versions/*/installation/lib/node_modules', '.local/share/mise/installs/node/*/lib/node_modules',
+  '.asdf/installs/nodejs/*/lib/node_modules', '.local/share/pnpm/global/*/node_modules', 'Library/pnpm/global/*/node_modules',
+  'AppData/Local/pnpm/global/*/node_modules',
+];
+/** Where uv and pipx keep the programs they run. */
+const PYTHON_PACKAGE_DIRS = [
+  '.local/share/uv/tools/*/lib/*/site-packages', 'AppData/Roaming/uv/tools/*/Lib/site-packages',
+  '.cache/uv/archive-v0/*', '.cache/uv/archive-v0/*/lib/*/site-packages', 'AppData/Local/uv/cache/archive-v0/*',
+  '.local/share/pipx/venvs/*/lib/*/site-packages', '.local/pipx/venvs/*/lib/*/site-packages',
 ];
 const SYSTEM_PACKAGE_DIRS = ['/usr/local/lib/node_modules', '/opt/homebrew/lib/node_modules', '/usr/lib/node_modules'];
 
@@ -144,6 +155,10 @@ export function packageDirs(machine, projects) {
     ...projects.map((project) => path.join(project, 'node_modules')),
     ...machine.packageDirs,
   ];
+}
+
+export function pythonPackageDirs(machine) {
+  return inEveryBase(machine, [], PYTHON_PACKAGE_DIRS);
 }
 
 /** Command history files of the common shells, as patterns. */

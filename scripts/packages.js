@@ -28,8 +28,8 @@ function download(target) {
 
 function formula() {
   const choice = (block, target) => {
-    const { url, hash } = download(target);
-    return `    ${block} do\n      url "${url}"\n      sha256 "${hash}"\n    end`;
+    const file = download(target);
+    return `    ${block} do\n      url "${file.url}"\n      sha256 "${file.hash}"\n    end`;
   };
   return `class AmISmithed < Formula
   desc "${description}"

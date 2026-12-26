@@ -1,1 +1,190 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 687" role="img" aria-label="Sample output of am-i-smithed"><rect width="960" height="687" rx="12" fill="#0b1510"/><circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/><g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#d7e5dc" xml:space="preserve"><text x="20" y="58"><tspan fill="#3ddc84">$</tspan> am-i-smithed</text><text y="80"><tspan x="36.9" fill="#3ddc84">▚▞</tspan><tspan x="62.1" fill="#3ddc84">am-i-smithed</tspan><tspan x="180.2" fill="#7d9186">Is</tspan><tspan x="205.5" fill="#7d9186">my</tspan><tspan x="230.8" fill="#7d9186">AI</tspan><tspan x="256.0" fill="#7d9186">agent</tspan><tspan x="306.6" fill="#7d9186">compromised?</tspan></text><text y="101"></text><text y="122"><tspan x="36.9" fill="#ff6b6b" font-weight="700">TRACES</tspan><tspan x="95.9" fill="#ff6b6b" font-weight="700">FOUND.</tspan><tspan x="154.9" fill="#ff6b6b" font-weight="700">This</tspan><tspan x="197.0" fill="#ff6b6b" font-weight="700">computer</tspan><tspan x="272.9" fill="#ff6b6b" font-weight="700">or</tspan><tspan x="298.2" fill="#ff6b6b" font-weight="700">a</tspan><tspan x="315.1" fill="#ff6b6b" font-weight="700">project</tspan><tspan x="382.5" fill="#ff6b6b" font-weight="700">on</tspan><tspan x="407.8" fill="#ff6b6b" font-weight="700">it</tspan><tspan x="433.1" fill="#ff6b6b" font-weight="700">matches</tspan><tspan x="500.5" fill="#ff6b6b" font-weight="700">a</tspan><tspan x="517.4" fill="#ff6b6b" font-weight="700">known</tspan><tspan x="567.9" fill="#ff6b6b" font-weight="700">attack.</tspan></text><text y="143"></text><text y="164"><tspan x="36.9" font-weight="700">What</tspan><tspan x="79.0" font-weight="700">your</tspan><tspan x="121.2" font-weight="700">agents</tspan><tspan x="180.2" font-weight="700">use</tspan></text><text y="185"><tspan x="53.7" fill="#ff6b6b">✖</tspan><tspan x="70.6">skill:</tspan><tspan x="129.6" font-weight="700">frontend-design</tspan><tspan x="256.0">,</tspan><tspan x="272.9">matches</tspan><tspan x="340.3">a</tspan><tspan x="357.2">known</tspan><tspan x="407.8">malicious</tspan><tspan x="492.1">one</tspan></text><text y="206"><tspan x="53.7" fill="#ff6b6b">✖</tspan><tspan x="70.6">MCP</tspan><tspan x="104.3">server:</tspan><tspan x="171.7" font-weight="700">chrome</tspan><tspan x="222.3">,</tspan><tspan x="239.2">matches</tspan><tspan x="306.6">a</tspan><tspan x="323.5">known</tspan><tspan x="374.1">malicious</tspan><tspan x="458.4">one</tspan></text><text y="227"><tspan x="53.7" fill="#3ddc84">○</tspan><tspan x="70.6">skills</tspan><tspan x="129.6">(1):</tspan><tspan x="171.7">no</tspan><tspan x="197.0">known</tspan><tspan x="247.6">record</tspan></text><text y="248"><tspan x="70.6" fill="#7d9186">pdf-tools</tspan></text><text y="269"><tspan x="53.7" fill="#3ddc84">○</tspan><tspan x="70.6">agents</tspan><tspan x="129.6">(1):</tspan><tspan x="171.7">no</tspan><tspan x="197.0">known</tspan><tspan x="247.6">record</tspan></text><text y="290"><tspan x="70.6" fill="#7d9186">code-reviewer</tspan></text><text y="311"><tspan x="53.7" fill="#3ddc84">○</tspan><tspan x="70.6">MCP</tspan><tspan x="104.3">servers</tspan><tspan x="171.7">(3):</tspan><tspan x="213.9">no</tspan><tspan x="239.2">known</tspan><tspan x="289.8">record</tspan></text><text y="332"><tspan x="70.6" fill="#7d9186">github,</tspan><tspan x="138.0" fill="#7d9186">git,</tspan><tspan x="180.2" fill="#7d9186">sentry</tspan></text><text y="353"></text><text y="374"><tspan x="36.9" fill="#ff6b6b">●</tspan><tspan x="53.7" font-weight="700">Malicious</tspan><tspan x="138.0" font-weight="700">packages</tspan></text><text y="395"><tspan x="53.7">npm</tspan><tspan x="87.4">and</tspan><tspan x="121.2">PyPI</tspan><tspan x="163.3">packages</tspan><tspan x="239.2">recorded</tspan><tspan x="315.1">as</tspan><tspan x="340.3">malicious</tspan><tspan x="424.6">in</tspan><tspan x="449.9">the</tspan><tspan x="483.6">public</tspan><tspan x="542.7">OSV</tspan><tspan x="576.4">database.</tspan><tspan x="660.7">MCP</tspan><tspan x="694.4">servers</tspan><tspan x="761.8">and</tspan><tspan x="795.6">hooks</tspan><tspan x="846.1">are</tspan></text><text y="416"><tspan x="79.0">often</tspan><tspan x="129.6">started</tspan><tspan x="197.0">from</tspan><tspan x="239.2">such</tspan><tspan x="281.3">packages.</tspan></text><text y="437"></text><text y="458"><tspan x="53.7" fill="#ff6b6b">✖</tspan><tspan x="70.6">Something</tspan><tspan x="154.9">here</tspan><tspan x="197.0">runs</tspan><tspan x="239.2">a</tspan><tspan x="256.0">package</tspan><tspan x="323.5">recorded</tspan><tspan x="399.3">as</tspan><tspan x="424.6">malicious</tspan><tspan x="508.9">(strong)</tspan></text><text y="479"><tspan x="70.6">~/.claude.json:</tspan><tspan x="205.5">npm</tspan><tspan x="239.2">chroe-devtools-mcp</tspan><tspan x="399.3">(used</tspan><tspan x="449.9">by</tspan><tspan x="475.2">MCP</tspan><tspan x="508.9">server:</tspan><tspan x="576.4">chrome)</tspan></text><text y="500"><tspan x="70.6" fill="#7d9186">source:</tspan><tspan x="138.0" fill="#7d9186">https://osv.dev/list?ecosystem=npm&amp;q=chroe-devtools-mcp</tspan></text><text y="521"></text><text y="542"><tspan x="53.7" font-weight="700">What</tspan><tspan x="95.9" font-weight="700">to</tspan><tspan x="121.2" font-weight="700">do</tspan></text><text y="563"><tspan x="53.7">1.</tspan><tspan x="79.0">Turn</tspan><tspan x="121.2">off</tspan><tspan x="154.9">the</tspan><tspan x="188.6">MCP</tspan><tspan x="222.3">server,</tspan><tspan x="289.8">hook</tspan><tspan x="331.9">or</tspan><tspan x="357.2">skill</tspan><tspan x="407.8">that</tspan><tspan x="449.9">runs</tspan><tspan x="492.1">the</tspan><tspan x="525.8">package,</tspan><tspan x="601.7">and</tspan><tspan x="635.4">do</tspan><tspan x="660.7">not</tspan><tspan x="694.4">start</tspan><tspan x="745.0">the</tspan><tspan x="778.7">agent</tspan><tspan x="829.3">before</tspan></text><text y="584"><tspan x="79.0">that.</tspan></text><text y="605"><tspan x="53.7">2.</tspan><tspan x="79.0">Open</tspan><tspan x="121.2">the</tspan><tspan x="154.9">source</tspan><tspan x="213.9">link</tspan><tspan x="256.0">and</tspan><tspan x="289.8">compare</tspan><tspan x="357.2">the</tspan><tspan x="390.9">version</tspan><tspan x="458.4">you</tspan><tspan x="492.1">used</tspan><tspan x="534.2">with</tspan><tspan x="576.4">the</tspan><tspan x="610.1">recorded</tspan><tspan x="686.0">ones.</tspan></text><text y="626"><tspan x="53.7">3.</tspan><tspan x="79.0">If</tspan><tspan x="104.3">it</tspan><tspan x="129.6">ever</tspan><tspan x="171.7">ran,</tspan><tspan x="213.9">treat</tspan><tspan x="264.5">this</tspan><tspan x="306.6">computer</tspan><tspan x="382.5">as</tspan><tspan x="407.8">compromised:</tspan><tspan x="517.4">from</tspan><tspan x="559.5">a</tspan><tspan x="576.4">clean</tspan><tspan x="627.0">device,</tspan><tspan x="694.4">replace</tspan><tspan x="761.8">the</tspan><tspan x="795.6">keys</tspan><tspan x="837.7">and</tspan></text><text y="647"><tspan x="79.0">passwords</tspan><tspan x="163.3">it</tspan><tspan x="188.6">could</tspan><tspan x="239.2">reach.</tspan></text><text y="668"></text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 771" role="img" aria-label="Sample output of am-i-smithed">
+<rect width="960" height="771" rx="12" fill="#0b1510"/><circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#d7e5dc">
+<text x="20" y="58"><tspan fill="#3ddc84">$</tspan> am-i-smithed</text>
+<text x="36.9" y="80" fill="#3ddc84">▚▞</text>
+<text x="62.1" y="80" fill="#3ddc84">am-i-smithed</text>
+<text x="180.2" y="80" fill="#7d9186">Is</text>
+<text x="205.5" y="80" fill="#7d9186">my</text>
+<text x="230.8" y="80" fill="#7d9186">AI</text>
+<text x="256.0" y="80" fill="#7d9186">agent</text>
+<text x="306.6" y="80" fill="#7d9186">compromised?</text>
+<text x="36.9" y="122" fill="#ff6b6b" font-weight="700">TRACES</text>
+<text x="95.9" y="122" fill="#ff6b6b" font-weight="700">FOUND.</text>
+<text x="154.9" y="122" fill="#ff6b6b" font-weight="700">This</text>
+<text x="197.0" y="122" fill="#ff6b6b" font-weight="700">computer</text>
+<text x="272.9" y="122" fill="#ff6b6b" font-weight="700">or</text>
+<text x="298.2" y="122" fill="#ff6b6b" font-weight="700">a</text>
+<text x="315.1" y="122" fill="#ff6b6b" font-weight="700">project</text>
+<text x="382.5" y="122" fill="#ff6b6b" font-weight="700">on</text>
+<text x="407.8" y="122" fill="#ff6b6b" font-weight="700">it</text>
+<text x="433.1" y="122" fill="#ff6b6b" font-weight="700">matches</text>
+<text x="500.5" y="122" fill="#ff6b6b" font-weight="700">a</text>
+<text x="517.4" y="122" fill="#ff6b6b" font-weight="700">known</text>
+<text x="567.9" y="122" fill="#ff6b6b" font-weight="700">attack.</text>
+<text x="36.9" y="164" font-weight="700">What</text>
+<text x="79.0" y="164" font-weight="700">your</text>
+<text x="121.2" y="164" font-weight="700">agents</text>
+<text x="180.2" y="164" font-weight="700">use</text>
+<text x="53.7" y="185" fill="#ff6b6b">✖</text>
+<text x="70.6" y="185">skill:</text>
+<text x="129.6" y="185" font-weight="700">frontend-design</text>
+<text x="256.0" y="185">,</text>
+<text x="272.9" y="185">matches</text>
+<text x="340.3" y="185">a</text>
+<text x="357.2" y="185">known</text>
+<text x="407.8" y="185">malicious</text>
+<text x="492.1" y="185">one</text>
+<text x="53.7" y="206" fill="#ff6b6b">✖</text>
+<text x="70.6" y="206">MCP</text>
+<text x="104.3" y="206">server:</text>
+<text x="171.7" y="206" font-weight="700">chrome</text>
+<text x="222.3" y="206">,</text>
+<text x="239.2" y="206">matches</text>
+<text x="306.6" y="206">a</text>
+<text x="323.5" y="206">known</text>
+<text x="374.1" y="206">malicious</text>
+<text x="458.4" y="206">one</text>
+<text x="53.7" y="227" fill="#3ddc84">○</text>
+<text x="70.6" y="227">skills</text>
+<text x="129.6" y="227">(1):</text>
+<text x="171.7" y="227">no</text>
+<text x="197.0" y="227">known</text>
+<text x="247.6" y="227">record</text>
+<text x="70.6" y="248" fill="#7d9186">pdf-tools</text>
+<text x="53.7" y="269" fill="#3ddc84">○</text>
+<text x="70.6" y="269">agents</text>
+<text x="129.6" y="269">(1):</text>
+<text x="171.7" y="269">no</text>
+<text x="197.0" y="269">known</text>
+<text x="247.6" y="269">record</text>
+<text x="70.6" y="290" fill="#7d9186">code-reviewer</text>
+<text x="53.7" y="311" fill="#3ddc84">○</text>
+<text x="70.6" y="311">MCP</text>
+<text x="104.3" y="311">servers</text>
+<text x="171.7" y="311">(1):</text>
+<text x="213.9" y="311">no</text>
+<text x="239.2" y="311">known</text>
+<text x="289.8" y="311">record</text>
+<text x="70.6" y="332" fill="#7d9186">github</text>
+<text x="53.7" y="353" fill="#3ddc84">○</text>
+<text x="70.6" y="353">hooks</text>
+<text x="121.2" y="353">(1):</text>
+<text x="163.3" y="353">no</text>
+<text x="188.6" y="353">known</text>
+<text x="239.2" y="353">record</text>
+<text x="70.6" y="374" fill="#7d9186">Stop</text>
+<text x="53.7" y="395" fill="#ffd166">?</text>
+<text x="70.6" y="395">MCP</text>
+<text x="104.3" y="395">servers</text>
+<text x="171.7" y="395">(1):</text>
+<text x="213.9" y="395">not</text>
+<text x="247.6" y="395">checked</text>
+<text x="70.6" y="416" fill="#7d9186">sentry</text>
+<text x="36.9" y="458" fill="#ff6b6b">●</text>
+<text x="53.7" y="458" font-weight="700">Malicious</text>
+<text x="138.0" y="458" font-weight="700">packages</text>
+<text x="53.7" y="479">npm</text>
+<text x="87.4" y="479">and</text>
+<text x="121.2" y="479">PyPI</text>
+<text x="163.3" y="479">packages</text>
+<text x="239.2" y="479">recorded</text>
+<text x="315.1" y="479">as</text>
+<text x="340.3" y="479">malicious</text>
+<text x="424.6" y="479">in</text>
+<text x="449.9" y="479">the</text>
+<text x="483.6" y="479">public</text>
+<text x="542.7" y="479">OSV</text>
+<text x="576.4" y="479">database.</text>
+<text x="660.7" y="479">MCP</text>
+<text x="694.4" y="479">servers</text>
+<text x="761.8" y="479">and</text>
+<text x="795.6" y="479">hooks</text>
+<text x="846.1" y="479">are</text>
+<text x="79.0" y="500">often</text>
+<text x="129.6" y="500">started</text>
+<text x="197.0" y="500">from</text>
+<text x="239.2" y="500">such</text>
+<text x="281.3" y="500">packages.</text>
+<text x="53.7" y="542" fill="#ff6b6b">✖</text>
+<text x="70.6" y="542">Something</text>
+<text x="154.9" y="542">here</text>
+<text x="197.0" y="542">runs</text>
+<text x="239.2" y="542">a</text>
+<text x="256.0" y="542">package</text>
+<text x="323.5" y="542">recorded</text>
+<text x="399.3" y="542">as</text>
+<text x="424.6" y="542">malicious</text>
+<text x="508.9" y="542">(strong)</text>
+<text x="70.6" y="563">~/.claude.json:</text>
+<text x="205.5" y="563">npm</text>
+<text x="239.2" y="563">chroe-devtools-mcp</text>
+<text x="399.3" y="563">(used</text>
+<text x="449.9" y="563">by</text>
+<text x="475.2" y="563">MCP</text>
+<text x="508.9" y="563">server:</text>
+<text x="576.4" y="563">chrome)</text>
+<text x="70.6" y="584" fill="#7d9186">source:</text>
+<text x="138.0" y="584" fill="#7d9186">https://osv.dev/list?ecosystem=npm&amp;q=chroe-devtools-mcp</text>
+<text x="53.7" y="626" font-weight="700">What</text>
+<text x="95.9" y="626" font-weight="700">to</text>
+<text x="121.2" y="626" font-weight="700">do</text>
+<text x="53.7" y="647">1.</text>
+<text x="79.0" y="647">Turn</text>
+<text x="121.2" y="647">off</text>
+<text x="154.9" y="647">the</text>
+<text x="188.6" y="647">MCP</text>
+<text x="222.3" y="647">server,</text>
+<text x="289.8" y="647">hook</text>
+<text x="331.9" y="647">or</text>
+<text x="357.2" y="647">skill</text>
+<text x="407.8" y="647">that</text>
+<text x="449.9" y="647">runs</text>
+<text x="492.1" y="647">the</text>
+<text x="525.8" y="647">package,</text>
+<text x="601.7" y="647">and</text>
+<text x="635.4" y="647">do</text>
+<text x="660.7" y="647">not</text>
+<text x="694.4" y="647">start</text>
+<text x="745.0" y="647">the</text>
+<text x="778.7" y="647">agent</text>
+<text x="829.3" y="647">before</text>
+<text x="79.0" y="668">that.</text>
+<text x="53.7" y="689">2.</text>
+<text x="79.0" y="689">Open</text>
+<text x="121.2" y="689">the</text>
+<text x="154.9" y="689">source</text>
+<text x="213.9" y="689">link</text>
+<text x="256.0" y="689">and</text>
+<text x="289.8" y="689">compare</text>
+<text x="357.2" y="689">the</text>
+<text x="390.9" y="689">version</text>
+<text x="458.4" y="689">you</text>
+<text x="492.1" y="689">used</text>
+<text x="534.2" y="689">with</text>
+<text x="576.4" y="689">the</text>
+<text x="610.1" y="689">recorded</text>
+<text x="686.0" y="689">ones.</text>
+<text x="53.7" y="710">3.</text>
+<text x="79.0" y="710">If</text>
+<text x="104.3" y="710">it</text>
+<text x="129.6" y="710">ever</text>
+<text x="171.7" y="710">ran,</text>
+<text x="213.9" y="710">treat</text>
+<text x="264.5" y="710">this</text>
+<text x="306.6" y="710">computer</text>
+<text x="382.5" y="710">as</text>
+<text x="407.8" y="710">compromised:</text>
+<text x="517.4" y="710">from</text>
+<text x="559.5" y="710">a</text>
+<text x="576.4" y="710">clean</text>
+<text x="627.0" y="710">device,</text>
+<text x="694.4" y="710">replace</text>
+<text x="761.8" y="710">the</text>
+<text x="795.6" y="710">keys</text>
+<text x="837.7" y="710">and</text>
+<text x="79.0" y="731">passwords</text>
+<text x="163.3" y="731">it</text>
+<text x="188.6" y="731">could</text>
+<text x="239.2" y="731">reach.</text>
+</g></svg>

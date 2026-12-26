@@ -5,81 +5,109 @@ const CODES = { bold: 1, dim: 2, red: 31, green: 32, yellow: 33 };
 const VERDICT_COLOR = { found: 'red', suspicious: 'yellow', look: 'yellow', none: 'green' };
 const MARK = { strong: ['✖', 'red'], medium: ['▲', 'yellow'], weak: ['•', 'dim'] };
 const MAX_SHOWN = 8;
+const DAY = 24 * 60 * 60 * 1000;
+const MAX_LIST_AGE = 30;
 
 /** File names can come from an attacker, so control characters never reach the terminal. */
 export const printable = (text) => String(text).replace(/[\p{Cc}\p{Cf}]/gu, '?');
 
-export function render(report, { lang, color, home, showLimits }) {
+export function render(report, { lang, color, home, details, now = Date.now() }) {
   const t = TEXT[lang];
   const paint = (style, text) => (color ? `\u001b[${CODES[style]}m${text}\u001b[0m` : text);
   const show = (file) => printable(file.startsWith(home) ? `~${file.slice(home.length)}` : file);
-  const out = ['', `  ${paint('green', '▚▞ am-i-smithed')}  ${paint('dim', t.tagline)}`, ''];
-
-  out.push(`  ${paint('bold', paint(VERDICT_COLOR[report.verdict], t.verdict[report.verdict]))}`, '');
-
-  out.push(...renderInventory(report.items, { t, paint, showAll: showLimits }), '');
-
-  for (const { campaign, findings } of report.results) {
-    if (findings.length === 0) {
-      out.push(`  ${paint('green', '○')} ${campaign.name}  ${paint('dim', t.clean)}`);
-      continue;
-    }
-    out.push('', `  ${paint('red', '●')} ${paint('bold', campaign.name)}`, `    ${campaign.summary[lang]}`, '');
-    const serious = findings.some((finding) => finding.strength !== 'weak');
-    if (campaign.warning && serious) out.push(`    ${paint('bold', paint('red', `! ${campaign.warning[lang]}`))}`, '');
-
-    for (const finding of findings.slice(0, MAX_SHOWN)) {
-      const [mark, style] = MARK[finding.strength];
-      const line = finding.line ? `, ${t.line} ${finding.line}` : '';
-      const detail = finding.detail ? `: ${printable(finding.detail)}` : '';
-      const user = finding.item ? ` (${t.usedBy} ${t.kind[finding.item.kind]}: ${printable(finding.item.name)})` : '';
-      out.push(`    ${paint(style, mark)} ${finding.about[lang]} (${t.strength[finding.strength]})`);
-      out.push(`      ${show(finding.file)}${line}${detail}${user}`);
-      out.push(paint('dim', `      ${t.source}: ${finding.link ?? finding.source}`));
-    }
-    if (findings.length > MAX_SHOWN) out.push(`    ${t.more(findings.length - MAX_SHOWN)}`);
-
-    if (serious) {
-      out.push('', `    ${paint('bold', t.steps)}`);
-      stepsFor(campaign, findings)[lang].forEach((step, index) => out.push(`    ${index + 1}. ${step}`));
-    }
-    out.push('');
-  }
-
-  const coverage = { ...report.coverage, folders: report.coverage.folders.map(show) };
-  out.push('', `  ${paint('bold', t.coverage)}`, ...t.counts(coverage).map((text) => `    ${text}`));
-  if (coverage.skipped.length > 0) {
-    out.push(paint('yellow', `    ${t.skipped(coverage.skipped.length)}`));
-    for (const { file, reason } of coverage.skipped.slice(0, 3)) out.push(paint('dim', `      ${show(file)} (${reason})`));
-    if (coverage.skipped.length > 3) out.push(paint('dim', `      ${t.more(coverage.skipped.length - 3)}`));
-  }
-
-  out.push('', `  ${paint('bold', t.limits)}`, ...t.generalLimits.map((text) => `    ${text}`));
-  for (const { campaign, findings } of report.results) {
-    if (!showLimits && findings.length > 0) continue;
-    for (const limit of campaign.limits[lang]) out.push(`    ${campaign.name}: ${limit}`);
-  }
-  return `${out.join('\n')}\n`;
+  const tools = { t, paint, show, lang, details };
+  return `${[
+    '', `  ${paint('green', '▚▞ am-i-smithed')}  ${paint('dim', t.tagline)}`, '',
+    `  ${paint('bold', paint(VERDICT_COLOR[report.verdict], t.verdict[report.verdict]))}`, '',
+    ...renderInventory(report.items, tools), '',
+    ...report.results.flatMap((result) => renderCampaign(result, tools)), '',
+    ...renderCoverage(report, now, tools), '',
+    ...renderLimits(report.results, tools),
+  ].join('\n')}\n`;
 }
 
+function renderCampaign({ campaign, findings }, { t, paint, show, lang }) {
+  if (findings.length === 0) return [`  ${paint('green', '○')} ${campaign.name}  ${paint('dim', t.clean)}`];
+  const serious = findings.some((finding) => finding.strength !== 'weak');
+  const warning = campaign.warning && serious ? [`    ${paint('bold', paint('red', `! ${campaign.warning[lang]}`))}`, ''] : [];
+  const steps = serious ? stepsFor(campaign, findings)[lang].map((step, index) => `    ${index + 1}. ${step}`) : [];
+  return [
+    '', `  ${paint('red', '●')} ${paint('bold', campaign.name)}`, `    ${campaign.summary[lang]}`, '',
+    ...warning,
+    ...findings.slice(0, MAX_SHOWN).flatMap((finding) => renderFinding(finding, { t, paint, show, lang })),
+    ...(findings.length > MAX_SHOWN ? [`    ${t.more(findings.length - MAX_SHOWN)}`] : []),
+    ...(steps.length > 0 ? ['', `    ${paint('bold', t.steps)}`, ...steps] : []), '',
+  ];
+}
+
+function renderFinding(finding, { t, paint, show, lang }) {
+  const [mark, style] = MARK[finding.strength];
+  const line = finding.line ? `, ${t.line} ${finding.line}` : '';
+  const detail = finding.detail ? `: ${printable(finding.detail)}` : '';
+  const user = finding.item ? ` (${t.usedBy} ${t.kind[finding.item.kind]}: ${printable(finding.item.name)})` : '';
+  return [
+    `    ${paint(style, mark)} ${finding.about[lang]} (${t.strength[finding.strength]})`,
+    `      ${show(finding.file)}${line}${detail}${user}`,
+    paint('dim', `      ${t.source}: ${finding.link ?? finding.source}`),
+  ];
+}
+
+function renderCoverage({ coverage, packageList }, now, { t, paint, show }) {
+  const { skipped } = coverage;
+  const age = Math.floor((now - Date.parse(packageList.updated)) / DAY);
+  const counts = [...t.counts({ ...coverage, folders: coverage.folders.map(show) }), t.listDate(packageList)];
+  return [
+    `  ${paint('bold', t.coverage)}`, ...counts.map((text) => `    ${text}`),
+    ...(age > MAX_LIST_AGE ? [paint('yellow', `    ${t.listOld(age)}`)] : []),
+    ...(skipped.length > 0 ? [paint('yellow', `    ${t.skipped(skipped.length)}`)] : []),
+    ...skipped.slice(0, 3).map(({ file, reason }) => paint('dim', `      ${show(file)} (${reason})`)),
+    ...(skipped.length > 3 ? [paint('dim', `      ${t.more(skipped.length - 3)}`)] : []),
+  ];
+}
+
+function renderLimits(results, { t, paint, lang, details }) {
+  const relevant = results.filter(({ findings }) => details || findings.length > 0);
+  return [
+    `  ${paint('bold', t.limits)}`, ...t.generalLimits.map((text) => `    ${text}`),
+    ...relevant.flatMap(({ campaign }) => campaign.limits[lang].map((limit) => `    ${campaign.name}: ${limit}`)),
+  ];
+}
+
+const MARKS = { found: ['✖', 'red'], suspicious: ['✖', 'yellow'], look: ['✖', 'yellow'], none: ['○', 'green'], unchecked: ['?', 'yellow'] };
+
 /** Every add-on gets an answer. Matches come first, the rest is grouped by kind. */
-function renderInventory(items, { t, paint, showAll }) {
-  if (items.length === 0) return [`  ${paint('bold', t.inventory)}`, `    ${paint('dim', t.nothingUsed)}`];
-  const matches = items.filter((item) => VERDICT_COLOR[item.status] && item.status !== 'none')
-    .map((item) => `    ${paint(VERDICT_COLOR[item.status], '✖')} ${t.kind[item.kind]}: ${paint('bold', printable(item.name))}, ${t.status[item.status]}`);
-  const group = (kind, status, mark) => {
-    const names = [...new Set(items.filter((item) => item.kind === kind && item.status === status).map((item) => printable(item.name)))];
+function renderInventory(items, { t, paint, show, details }) {
+  const title = `  ${paint('bold', t.inventory)}`;
+  if (items.length === 0) return [title, `    ${paint('dim', t.nothingUsed)}`];
+  const mark = (status) => paint(MARKS[status][1], MARKS[status][0]);
+  const oneByOne = (item) => `    ${mark(item.status)} ${t.kind[item.kind]}: ${paint('bold', printable(item.name))}, ${t.status[item.status]}`;
+  if (details) {
+    return [title, ...items.flatMap((item) => [oneByOne(item), ...describe(item, { t, show }).map((text) => paint('dim', `      ${text}`))])];
+  }
+  const isMatch = (item) => !['none', 'unchecked'].includes(item.status);
+  const group = (kind, status) => {
+    const own = items.filter((item) => item.kind === kind && item.status === status);
+    const names = [...new Set(own.map((item) => printable(item.name)))];
     if (names.length === 0) return [];
-    const shown = showAll ? names : names.slice(0, MAX_SHOWN);
-    const rest = names.length > shown.length ? `, ${t.others(names.length - shown.length)}` : '';
-    return [`    ${mark} ${t.kinds[kind]} (${names.length}): ${t.status[status]}`, paint('dim', `      ${shown.join(', ')}${rest}`)];
+    const rest = names.length > MAX_SHOWN ? `, ${t.others(names.length - MAX_SHOWN)}` : '';
+    return [`    ${mark(status)} ${t.kinds[kind]} (${names.length}): ${t.status[status]}`, paint('dim', `      ${names.slice(0, MAX_SHOWN).join(', ')}${rest}`)];
   };
   const kinds = Object.keys(t.kinds);
-  const groups = [
-    ...kinds.flatMap((kind) => group(kind, 'none', paint('green', '○'))),
-    ...kinds.flatMap((kind) => group(kind, 'unchecked', paint('yellow', '?'))),
+  const partly = items.filter((item) => item.status === 'none' && item.notChecked.length > 0).length;
+  return [
+    title, ...items.filter(isMatch).map(oneByOne),
+    ...['none', 'unchecked'].flatMap((status) => kinds.flatMap((kind) => group(kind, status))),
+    ...(partly > 0 ? [paint('dim', `    ${t.partly(partly)}`)] : []),
   ];
-  return [`  ${paint('bold', t.inventory)}`, ...matches, ...groups];
+}
+
+/** The technical lines about one add-on: where it is, what was compared and what was not. */
+function describe(item, { t, show }) {
+  return [
+    show(item.path),
+    ...(item.filesCompared > 0 || item.packages.length > 0 ? [t.comparedFiles(item.filesCompared), printable(t.comparedPackages(item.packages))] : []),
+    ...item.notChecked.map((gap) => `${t.notChecked}: ${t.gaps[gap]}`),
+  ];
 }
 
 /** Picks the steps for the most serious stage: it ran, it was installed, or it is only present. */

@@ -6,11 +6,13 @@
  * @property {string} name
  * @property {string} path  the folder or file that defines it
  * @property {import('./commands.js').PackageUse[]} packages  what it downloads and runs
- * @property {boolean} [opaque]  only a name or an address is known, so nothing can be compared
+ * @property {string[]} files    the files of it that were read
+ * @property {string[]} gaps     why a part of it could not be checked
+ * @property {string} [command]  what a hook or an MCP server runs. Never reported, it can hold secrets
  */
 import path from 'node:path';
-import { packagesIn, splitCommand } from './commands.js';
 import { readConfig } from './config.js';
+import { examineCommand, examineFiles } from './examine.js';
 import { expandGlob, readFile, statPath, walk } from './files.js';
 import { accountFiles, addOnRoots, configFiles, pluginRecords } from './places.js';
 
@@ -19,7 +21,6 @@ const PLUGIN_PATH = /^(.*[\\/]plugins[\\/]cache[\\/]([^\\/]+)[\\/]([^\\/]+)[\\/]
 const PLUGIN_MANIFEST = /^(.*)[\\/]\.(?:claude|codex|cursor)-plugin[\\/]plugin\.json$/;
 /** Plugins that were turned on in a claude.ai account. */
 const SYNCED = /[\\/]plugins[\\/]synced[\\/]/;
-const PLUGIN_DOCUMENT = /[\\/](?:SKILL\.md|(?:agents|commands)[\\/](?:.*[\\/])?[^\\/]+\.md)$/;
 /** Copies of whole marketplaces, not add-ons in use. They are still searched for traces. */
 const NOT_IN_USE = /[\\/]plugins[\\/](?:marketplaces|\.trash|data)[\\/]/;
 
@@ -32,11 +33,11 @@ export function takeInventory({ machine, repos, coverage }) {
   const folders = pluginFolders(used, records, coverage);
   const items = [
     ...plugins(used, folders, coverage),
-    ...skills(used.filter((file) => !pluginOf(file, folders)), coverage),
+    ...skills(used.filter((file) => !folderOf(file, folders)), coverage),
     ...['agent', 'command'].flatMap((kind) => filesIn(existing(addOnRoots(kind, machine, repos), coverage), coverage)
       .filter((file) => /\.(md|mdc|toml)$/.test(file))
-      .map((file) => ({ kind, name: path.basename(file, path.extname(file)), path: file, packages: documentPackages(file, coverage) }))),
-    ...existing(configFiles(machine, repos), coverage).flatMap((file) => configItems(file, coverage)),
+      .map((file) => ({ kind, name: path.basename(file, path.extname(file)), path: file, ...examineFiles([file], coverage) }))),
+    ...existing(configFiles(machine, repos), coverage).flatMap((file) => configItems(file, { machine, coverage })),
     ...connectors(machine, coverage),
   ];
   return { items, skillFolders, skillFiles };
@@ -54,15 +55,28 @@ function filesIn(folders, coverage) {
   return [...files];
 }
 
+/** Groups files by the outermost of the given folders around them. */
+function groupByFolder(files, folders) {
+  const groups = new Map();
+  for (const file of files) {
+    const folder = folderOf(file, folders);
+    if (folder) groups.set(folder, [...(groups.get(folder) ?? []), file]);
+  }
+  return groups;
+}
+
+function folderOf(file, folders) {
+  let outermost;
+  for (let dir = path.dirname(file); dir !== path.dirname(dir); dir = path.dirname(dir)) {
+    if (folders.has(dir)) outermost = dir;
+  }
+  return outermost;
+}
+
 function skills(files, coverage) {
-  return files
-    .filter((file) => path.basename(file) === 'SKILL.md')
-    .map((file) => ({
-      kind: 'skill',
-      name: path.basename(path.dirname(file)),
-      path: path.dirname(file),
-      packages: documentPackages(file, coverage),
-    }));
+  const folders = new Set(files.filter((file) => path.basename(file) === 'SKILL.md').map((file) => path.dirname(file)));
+  return [...groupByFolder(files, folders)]
+    .map(([folder, own]) => ({ kind: 'skill', name: path.basename(folder), path: folder, ...examineFiles(own, coverage) }));
 }
 
 /**
@@ -85,27 +99,17 @@ function manifestName(file, folder, coverage) {
   return SYNCED.test(file) ? `${name}@synced` : String(name);
 }
 
-/** The outermost plugin folder around a file, if there is one. */
-function pluginOf(file, folders) {
-  let owner;
-  for (let dir = path.dirname(file); dir !== path.dirname(dir); dir = path.dirname(dir)) {
-    if (folders.has(dir)) owner = dir;
-  }
-  return owner;
-}
-
 /** A plugin is one item. Its skills, agents, commands, servers and hooks belong to it. */
 function plugins(files, folders, coverage) {
-  const found = new Map();
-  for (const file of files) {
-    const folder = pluginOf(file, folders);
-    if (!folder) continue;
-    if (!found.has(folder)) found.set(folder, { kind: 'plugin', name: folders.get(folder), path: folder, packages: [] });
-    const { packages } = found.get(folder);
-    if (PLUGIN_DOCUMENT.test(file)) packages.push(...documentPackages(file, coverage));
-    else if (PLUGIN_CONFIGS.has(path.basename(file))) packages.push(...configItems(file, coverage).flatMap((item) => item.packages));
-  }
-  return [...found.values()];
+  return [...groupByFolder(files, folders)].map(([folder, own]) => {
+    const parts = own.filter((file) => PLUGIN_CONFIGS.has(path.basename(file))).flatMap((file) => configItems(file, { root: folder, coverage }));
+    const inside = examineFiles(own, coverage);
+    return {
+      kind: 'plugin', name: folders.get(folder), path: folder, files: own,
+      packages: [...inside.packages, ...parts.flatMap((part) => part.packages)],
+      gaps: [...new Set([...inside.gaps, ...parts.flatMap((part) => part.gaps)])],
+    };
+  });
 }
 
 /** Claude Code records where it installed each plugin, which may be outside of its own folder. */
@@ -125,7 +129,7 @@ function connectors(machine, coverage) {
     const names = parseObject(readFile(file, coverage)).claudeAiMcpEverConnected;
     return (Array.isArray(names) ? names : [])
       .filter((name) => typeof name === 'string')
-      .map((name) => ({ kind: 'connector', name, path: file, packages: [], opaque: true }));
+      .map((name) => ({ kind: 'connector', name, path: file, packages: [], files: [], gaps: ['remote'] }));
   });
 }
 
@@ -137,7 +141,10 @@ function parseObject(data) {
   }
 }
 
-function configItems(file, coverage) {
+/**
+ * @param {string} [root]  the plugin folder, when the file belongs to a plugin
+ */
+function configItems(file, { machine, root, coverage }) {
   const text = readFile(file, coverage)?.toString('utf8');
   if (!text) return [];
   const entries = readConfig(text, file.endsWith('.toml'));
@@ -145,14 +152,20 @@ function configItems(file, coverage) {
     coverage.skip(file, 'not valid');
     return [];
   }
-  return entries.map(({ kind, name, words }) => ({ kind, name, path: file, packages: packagesIn(words), opaque: words.length === 0 }));
+  const project = root ?? projectOf(file);
+  const home = machine?.home ?? '~';
+  const variables = {
+    HOME: home, USERPROFILE: home, CLAUDE_PLUGIN_ROOT: project, CLAUDE_PROJECT_DIR: project, workspaceFolder: project, GEMINI_PROJECT_DIR: project,
+  };
+  const folders = [project, path.dirname(file)];
+  return entries.map(({ kind, name, words }) => ({
+    kind, name, path: file, command: words.filter((word) => typeof word === 'string').join(' '),
+    ...examineCommand(words, { folders, variables, coverage }),
+  }));
 }
 
-/**
- * Commands written in instructions. They are advice to the agent, so a match is
- * less certain than one in a settings file.
- */
-function documentPackages(file, coverage) {
-  const lines = readFile(file, coverage)?.toString('utf8').split(/\r?\n/) ?? [];
-  return lines.flatMap((line) => packagesIn(splitCommand(line))).map((use) => ({ ...use, advice: true }));
+/** Settings lie in the project itself or in a hidden folder such as .claude inside it. */
+function projectOf(file) {
+  const folder = path.dirname(file);
+  return path.basename(folder).startsWith('.') ? path.dirname(folder) : folder;
 }
