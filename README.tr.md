@@ -105,7 +105,7 @@ am-i-smithed --here         # ajanlarının hatırladığı projeler olmadan
 
 ## Katkı
 
-Her saldırı [`campaigns/`](campaigns) içinde bir JSON dosyasıdır, çoğu için kod gerekmez. Bkz. [CONTRIBUTING.md](CONTRIBUTING.md), [yol haritası](ROADMAP.md) ve [değişiklikler](CHANGELOG.md) (İngilizce).
+Sürekli yeni saldırılar ve ajanlar çıkıyor, bu yüzden her bildirim işe yarar ve çoğu için kod gerekmez: [eksik bir saldırı](../../issues/new?template=attack.yml), [yanlış bir sonuç](../../issues/new?template=wrong-result.yml) ya da [bulunamayan bir ajan](../../issues/new?template=agent.yml). Kurallar ve aracın nasıl güncel kaldığı [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında. Ayrıca bkz. [yol haritası](ROADMAP.md) ve [değişiklikler](CHANGELOG.md) (İngilizce).
 
 ## Lisans
 

@@ -105,7 +105,7 @@ Exit codes: `0` nothing or only weak traces, `1` traces found, `2` the check fai
 
 ## Contributing
 
-Each attack is one JSON file in [`campaigns/`](campaigns), and most need no code. See [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](ROADMAP.md) and the [changelog](CHANGELOG.md).
+New attacks and new agents keep appearing, so every report helps, and most need no code: [an attack that is missing](../../issues/new?template=attack.yml), [a wrong result](../../issues/new?template=wrong-result.yml) or [an agent that is not covered](../../issues/new?template=agent.yml). [CONTRIBUTING.md](CONTRIBUTING.md) has the rules and explains how the tool stays current. See also the [roadmap](ROADMAP.md) and the [changelog](CHANGELOG.md).
 
 ## License
 
