@@ -7,6 +7,8 @@
 - Added packages named in `package.json`, `pyproject.toml`, imports and the header of a Python script, and commands in YAML, JSON, Dockerfiles, notebooks and UTF-16 scripts.
 - Added archives, programs and bridges such as `mcp-remote` to what is named as not checked.
 - Fixed damaged settings and lockfiles, which could stop the whole check. They are now reported, and the rest is still checked.
+- Fixed folders more than 12 levels deep, which were reported as skipped. Real plugins have them.
+- Changed the skill so that every answer ends with how much was checked. It has now been tried in Codex too.
 - Fixed text that was made to keep the check busy, and links that lead out of a skill.
 - Fixed false alarms for the empty packages that npm leaves in place of removed ones, for built-in Node.js modules and for ordinary sentences.
 

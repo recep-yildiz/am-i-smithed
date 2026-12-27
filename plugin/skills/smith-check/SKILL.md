@@ -21,11 +21,14 @@ allowed-tools: Bash(npx --yes am-i-smithed@0.6.0 *)
    - The `steps` of those campaigns, in the given order and without leaving any out.
    - How many items of each kind have no known record.
    - Every item with the status `not_checked`, by name. The field `notChecked` of an item gives the reason: `remote` (runs on another computer), `container` (inside a container image), `download` (downloaded while it runs), `program` (not a readable script), `inline` (code inside the command), `missing` (script not found), `large` (text over 1 MB).
-   - How many items with no known record still have entries in `notChecked`, because those were checked only in part.
-   - The date in `packageList.updated`.
-   - From `coverage.projects`: how many projects were checked for each agent, and how many are `missing`.
-   - Anything in `coverage.skipped`, because it could not be read.
    - Plugins and connectors that you can see in this session but that are missing from `items`. Name them and say that the result does not cover them. Plugins built into the agent program are an example.
+
+3. End every answer with these four lines, also when nothing was found. Without them the user cannot tell how much was checked:
+
+   - **Checked only in part:** how many items with no known record still have entries in `notChecked`.
+   - **Projects:** from `coverage.projects`, how many were checked for each agent and how many are `missing`.
+   - **Could not be read:** everything in `coverage.skipped`, or "nothing".
+   - **Malicious package list:** the date in `packageList.updated`.
 
 ## Rules
 
