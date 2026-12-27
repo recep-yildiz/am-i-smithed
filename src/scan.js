@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CHECK_TYPES, findMentions } from './checks.js';
+import { findAgentFolders } from './discover.js';
 import { Coverage, expandGlob, findRepos } from './files.js';
 import { takeInventory } from './inventory.js';
 import { readPackageList } from './packages.js';
@@ -22,7 +23,8 @@ export function scan({ campaigns, machine, folders, here = false, loadPackages =
   const known = knownProjects(machine, coverage);
   const projects = here ? [] : known.found;
   const repos = distinct([...folders.flatMap((folder) => [folder, ...findRepos(folder, coverage)]), ...projects.map(({ folder }) => folder)]);
-  const { items, skillFolders, skillFiles } = takeInventory({ machine, repos, extraSkillFolders: known.skillFolders, coverage });
+  const agentFolders = findAgentFolders(machine, repos, coverage);
+  const { items, skillFolders, skillFiles } = takeInventory({ machine, repos, agentFolders, extraSkillFolders: known.skillFolders, coverage });
   const context = { machine, coverage, repos, skillFiles, items, packageList: once(loadPackages), hashes: new Map() };
   const sources = campaigns.flatMap((campaign) => campaign.checks.flatMap((check) => check.sources ?? []));
   context.mentions = once(() => findMentions(context, sources));
@@ -45,6 +47,7 @@ export function scan({ campaigns, machine, folders, here = false, loadPackages =
       folders,
       repos: repos.length,
       projects: here ? null : { byAgent: countByAgent(projects), missing: known.missing, folders: projects.map(({ folder }) => folder) },
+      agentFolders: namesOf(agentFolders),
       skillFolders,
       historyFiles: countHistoryFiles(machine, coverage),
       filesRead: coverage.filesRead.size,
@@ -61,6 +64,11 @@ function distinct(folders) {
     if (!byRealPath.has(real)) byRealPath.set(real, folder);
   }
   return [...byRealPath.values()];
+}
+
+/** ".claude" in a hundred projects is still one agent. */
+function namesOf(agentFolders) {
+  return [...new Set(agentFolders.map((folder) => path.basename(folder)))].sort();
 }
 
 function countByAgent(projects) {

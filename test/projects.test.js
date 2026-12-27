@@ -37,8 +37,11 @@ const RECORDS = {
   OpenCode: ['.local/share/opencode/storage/project/1.json', (folder) => JSON.stringify({ id: '1', worktree: folder })],
   'OpenCode, sessions': ['.local/share/opencode/storage/session/1/ses_1.json', (folder) => JSON.stringify({ directory: folder })],
   OpenClaw: ['.openclaw/openclaw.json', (folder) => `{ agents: { entries: { coder: { cwd: ${JSON.stringify(folder)} } } } }`],
+  'Kimi Code': ['.kimi-code/projects.json', (folder) => JSON.stringify({ schema_version: 2, projects: { wd_1: { root: folder, name: 'other' } } })],
+  'Qwen Code': ['.qwen/projects/-other/chats/1.cwd.json', (folder) => JSON.stringify({ version: 1, cwd: folder })],
   'VS Code': [`${SUPPORT}/Code/User/workspaceStorage/a1/workspace.json`, editor],
   Cursor: ['.config/Cursor/User/workspaceStorage/a1/workspace.json', editor],
+  'An editor that is made later': ['.config/An editor that is made later/User/workspaceStorage/a1/workspace.json', editor],
   Windsurf: ['AppData/Roaming/Windsurf/User/workspaceStorage/a1/workspace.json', editor],
 };
 

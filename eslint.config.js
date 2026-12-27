@@ -3,7 +3,7 @@ const readable = {
   eqeqeq: 'error', 'no-var': 'error', 'no-else-return': 'error', complexity: ['error', 18],
   'no-unused-expressions': 'error', 'no-control-regex': 'error', 'no-useless-escape': 'error',
 };
-const globals = Object.fromEntries(['process', 'console', 'Buffer', 'URL', 'fetch', 'Intl'].map((name) => [name, 'readonly']));
+const globals = Object.fromEntries(['process', 'console', 'Buffer', 'URL', 'fetch', 'Intl', 'Blob', 'DecompressionStream', 'TextDecoder', 'TextEncoder', 'atob', 'globalThis', 'setTimeout'].map((name) => [name, 'readonly']));
 
 export default [
   { ignores: ['dist/'] },

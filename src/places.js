@@ -15,10 +15,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-/** Folders that agents read, inside a home folder or a project. */
+/** Folders of agents, inside a home folder or a project. discover.js finds the ones that are not named here. */
 const AGENT_DIRS = [
   '.agents', '.claude', '.codex', '.cursor', '.gemini', '.opencode', '.config/opencode',
-  '.openclaw', '.openclaw/workspace',
+  '.openclaw', '.openclaw/workspace', '.kimi-code', '.qwen',
 ];
 
 /** Subfolders of an agent folder and the kind of add-on each one holds. */
@@ -36,8 +36,13 @@ const CONFIG_FILES = [
   '.config/opencode/opencode.jsonc', '.codeium/windsurf/mcp_config.json', '.openclaw/openclaw.json',
 ];
 
-/** The same for desktop apps, which keep their settings in a folder of the system. */
-const APP_CONFIG_FILES = ['Claude/claude_desktop_config.json', 'Code/User/mcp.json', 'Cursor/User/mcp.json'];
+/** Names that agents give to such files. Every agent folder is searched for all of them. */
+const COMMON_CONFIG_FILES = ['mcp.json', 'mcp_config.json', 'mcp-config.json', '.mcp.json', 'settings.json', 'settings.local.json', 'config.json', 'config.toml', 'hooks.json'];
+/** Settings that this tool cannot read, so they are named as a gap. */
+const YAML_CONFIG_FILES = ['config.yaml', 'config.yml', 'mcp.yaml', 'mcp.yml'];
+
+/** The same for desktop apps, which keep their settings in a folder of the system. "*" stands for any editor. */
+const APP_CONFIG_FILES = ['Claude/claude_desktop_config.json', '*/User/mcp.json', '*/User/globalStorage/*/settings/*mcp_settings.json'];
 const APP_DATA_DIRS = ['Library/Application Support', '.config', 'AppData/Roaming'];
 
 /** Records of where skills and plugins were installed from. */
@@ -56,11 +61,15 @@ const PROJECT_RECORDS = [
   ['OpenCode', 'database', '.local/share/opencode/opencode*.db', 'project.worktree'],
   ['OpenCode', 'database', '.local/share/opencode/opencode*.db', 'session.directory'],
   ['OpenClaw', 'openClaw', '.openclaw/openclaw.json'],
+  ['Kimi Code', 'anyFolders', '.kimi-code/projects.json'],
+  ['Kimi Code', 'kimiSettings', '.kimi-code/config.toml'],
+  ['Qwen Code', 'anyFolders', '.qwen/projects/*/chats/*.cwd.json'],
+  ['Qwen Code', 'geminiTrust', '.qwen/trustedFolders.json'],
 ];
-const EDITORS = { Code: 'VS Code', 'Code - Insiders': 'VS Code', VSCodium: 'VSCodium', Cursor: 'Cursor', Windsurf: 'Windsurf' };
+/** Editors made from VS Code keep the same records. The others are shown under the name of their folder. */
+const EDITORS = { Code: 'VS Code', 'Code - Insiders': 'VS Code' };
 
-/** What Claude Code remembers about installed plugins and about the account. */
-const PLUGIN_RECORDS = ['.claude/plugins/installed_plugins.json'];
+/** What Claude Code remembers about the account. */
 const ACCOUNT_FILES = ['.claude.json'];
 
 /** Where npm and npx keep packages outside of projects. */
@@ -104,6 +113,8 @@ export function movedFolders(env) {
     '.gemini': env.GEMINI_CLI_HOME && path.join(env.GEMINI_CLI_HOME, '.gemini'),
     '.openclaw': env.OPENCLAW_STATE_DIR,
     '.openclaw/workspace': env.OPENCLAW_WORKSPACE_DIR,
+    '.kimi-code': env.KIMI_CODE_HOME,
+    '.qwen': env.QWEN_HOME,
     '.config/opencode': env.XDG_CONFIG_HOME && path.join(env.XDG_CONFIG_HOME, 'opencode'),
     '.local/share/opencode': env.XDG_DATA_HOME && path.join(env.XDG_DATA_HOME, 'opencode'),
   };
@@ -172,9 +183,26 @@ function inEveryBase(machine, projects, names) {
   return [...inHomes(machine, names), ...projects.flatMap((project) => names.map((name) => path.join(project, name)))];
 }
 
-/** Folders that hold one kind of add-on, for the user and for each project. */
-export function addOnRoots(kind, machine, projects) {
-  return inEveryBase(machine, projects, AGENT_DIRS.flatMap((dir) => ADD_ON_DIRS[kind].map((sub) => `${dir}/${sub}`)));
+/** Folders that hold one kind of add-on, in every agent folder. */
+export function addOnRoots(kind, agentFolders) {
+  return agentFolders.flatMap((dir) => ADD_ON_DIRS[kind].map((sub) => path.join(dir, sub)));
+}
+
+/** The folders of the agents that this tool knows by name, for the user and for each project. */
+export function knownAgentFolders(machine, projects) {
+  return inEveryBase(machine, projects, AGENT_DIRS);
+}
+
+/** Where the folder of an agent nobody has heard of yet would be, as patterns. */
+export function possibleAgentFolders(machine, projects) {
+  return [...inHomes(machine, ['.*', '.config/*']), ...projects.map((project) => path.join(project, '.*'))];
+}
+
+/** What an agent folder holds. One of the first is enough to tell. The others count when they name an MCP server. */
+export const AGENT_SIGNS = { folders: ADD_ON_DIRS.skill.slice(0, 2), files: [...COMMON_CONFIG_FILES, ...YAML_CONFIG_FILES] };
+
+export function yamlConfigFiles(agentFolders) {
+  return agentFolders.flatMap((dir) => YAML_CONFIG_FILES.map((name) => path.join(dir, name)));
 }
 
 function inAppFolders(names) {
@@ -183,22 +211,32 @@ function inAppFolders(names) {
 
 /** @returns {{ agent: string, reader: string, pattern: string, column?: string }[]} */
 export function projectRecords(machine) {
-  const editors = Object.entries(EDITORS)
-    .flatMap(([folder, agent]) => inAppFolders([`${folder}/User/workspaceStorage/*/workspace.json`]).map((name) => [agent, 'editor', name]));
+  const editors = inAppFolders(['*/User/workspaceStorage/*/workspace.json']).map((name) => ['', 'editor', name]);
   return [...PROJECT_RECORDS, ...editors]
     .flatMap(([agent, reader, name, column]) => inHomes(machine, [name]).map((pattern) => ({ agent, reader, pattern, column })));
 }
 
-export function configFiles(machine, projects) {
-  return [...inEveryBase(machine, projects, CONFIG_FILES), ...inHomes(machine, inAppFolders(APP_CONFIG_FILES))];
+export function editorName(file) {
+  const folder = path.basename(path.resolve(file, '../../../..'));
+  return EDITORS[folder] ?? folder;
+}
+
+export function configFiles(machine, projects, agentFolders) {
+  return [...inEveryBase(machine, projects, CONFIG_FILES), ...agentFolders.flatMap((dir) => COMMON_CONFIG_FILES.map((name) => path.join(dir, name))), ...inHomes(machine, inAppFolders(APP_CONFIG_FILES))];
 }
 
 export function sourceFiles(machine, projects) {
   return inEveryBase(machine, projects, SOURCE_FILES);
 }
 
-export function pluginRecords(machine) {
-  return inHomes(machine, PLUGIN_RECORDS);
+/** Agents write down where they installed each plugin, which may be outside of their own folder. */
+export function pluginRecords(agentFolders) {
+  return agentFolders.flatMap((dir) => ['installed_plugins.json', 'installed.json'].map((name) => path.join(dir, 'plugins', name)));
+}
+
+/** Extensions of Gemini CLI and Qwen Code, by the file that describes each one. */
+export function extensionManifests(agentFolders) {
+  return agentFolders.map((dir) => path.join(dir, 'extensions', '*', '*-extension.json'));
 }
 
 export function accountFiles(machine) {

@@ -148,10 +148,13 @@ function findFile(word, bases, coverage) {
   return candidates.find((file) => statPath(file, coverage)?.isFile());
 }
 
+/** Each agent puts its own name in front of these, such as CLAUDE_PLUGIN_ROOT. */
+const AGENT_PREFIX = /^[A-Z]+(?:_CODE)?_(?=PLUGIN_ROOT$|PROJECT_DIR$)/;
+
 function expand(word, variables) {
   return word
     .replace(/^~(?=[\\/])/, () => variables.HOME)
-    .replace(/\$(?:env:)?\{?(\w+)\}?|%(\w+)%/g, (whole, name, percent) => variables[name ?? percent] ?? whole);
+    .replace(/\$(?:env:)?\{?(\w+)\}?|%(\w+)%/g, (whole, name, percent) => variables[(name ?? percent).replace(AGENT_PREFIX, '')] ?? whole);
 }
 
 function segments(words) {

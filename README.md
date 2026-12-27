@@ -32,7 +32,9 @@ There are no scores. `--details` prints a technical report: what was compared fo
 | Projects | `package.json`, `pyproject.toml`, lockfiles of npm, pnpm, Yarn, Bun, uv, Poetry and Pipenv, `requirements.txt`, and planted settings files |
 | This computer | Packages installed by npm, pnpm, uv and pipx, files left by known attacks, and command history |
 
-It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code and Windsurf, for your user and in every project your agents remember. It finds those through the records that Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, Cursor and Windsurf keep on the computer, and follows settings folders that were moved, such as `CLAUDE_CONFIG_DIR` and `CODEX_HOME`.
+It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Kimi Code, OpenClaw, OpenCode, Qwen Code, VS Code and Windsurf, for your user and in every project they remember. Settings folders that were moved, such as `CODEX_HOME`, are followed.
+
+**Agents that are not on this list work too.** Any hidden folder with skills or MCP servers in it counts as an agent, so a new one is covered from its first day. The model behind it makes no difference: Claude Code with DeepSeek is still Claude Code. The report names every agent folder that was checked. Projects of an unknown agent are only checked if you name their folder.
 
 The lists come from published sources:
 
@@ -64,6 +66,10 @@ They answer different questions, so they work well together.
 It needs [Node.js](https://nodejs.org) 16 or newer, or Bun. Yarn may refuse a version that is less than a day old. There is no "pipe this script into your shell" installer, because that is the habit these attacks rely on.
 
 In Claude Code you can also type `/am-i-smithed:smith-check` after [installing the plugin](docs/INSTALL.md), and Codex can run [the same skill](docs/INSTALL.md#codex). If you suspect the agent itself, use a terminal: a compromised agent can lie about the result.
+
+### Without a terminal
+
+For ChatGPT, Claude, Kimi and other chats in the browser there is a page that checks a skill, a plugin or MCP settings **before** you add them. It is a single file: build it with `npm run page` and open `dist/page/index.html`. Everything happens inside the page, and its security policy forbids every connection. It sees what you drop into it, not your computer. A chat in the browser cannot see your computer either, so the skill does not help there.
 
 ## Use
 

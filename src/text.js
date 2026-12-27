@@ -49,6 +49,7 @@ export const TEXT = {
     usedBy: 'used by',
     coverage: 'What was checked',
     counts: (c) => [
+      `agent folders: ${c.agentFolders.join(', ') || 0}`,
       `skill folders: ${c.skillFolders.length}`, `command history files: ${c.historyFiles}`,
       `project folders: ${c.repos} (${c.folders.join(', ')})`, `files read: ${c.filesRead}`,
     ],
@@ -129,6 +130,7 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     usedBy: 'kullanan',
     coverage: 'Nelere bakıldı',
     counts: (c) => [
+      `ajan klasörü: ${c.agentFolders.join(', ') || 0}`,
       `skill klasörü: ${c.skillFolders.length}`, `komut geçmişi dosyası: ${c.historyFiles}`,
       `proje klasörü: ${c.repos} (${c.folders.join(', ')})`, `okunan dosya: ${c.filesRead}`,
     ],

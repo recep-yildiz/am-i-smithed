@@ -1,5 +1,6 @@
 /** Reads MCP servers and hooks from the settings files of AI agents. */
 import { splitCommand } from './commands.js';
+import { parseToml } from './toml.js';
 
 const SERVER_KEYS = new Set(['mcpServers', 'mcp_servers', 'servers', 'context_servers', 'mcp']);
 const HOOK_KEYS = new Set(['hooks', 'statusLine']);
@@ -75,25 +76,4 @@ function fromJson5(text) {
     if (single !== undefined) return JSON.stringify(single.replace(/\\(['\\])/g, '$1'));
     return name ? `"${name}"` : whole;
   });
-}
-
-/** Reads only what Codex needs for MCP servers, hooks and projects: tables, strings and string lists. */
-export function parseToml(text) {
-  const root = {};
-  let table = root;
-  const line = /^[ \t]*\[{1,2}([^\]\n]+)\]|^[ \t]*([\w-]+)[ \t]*=[ \t]*("(?:[^"\\]|\\.)*"|'[^']*'|\[[^\]]*\])/gm;
-  for (const [, header, key, value] of text.matchAll(line)) {
-    if (header) {
-      table = root;
-      const path = [...header.matchAll(/"([^"]*)"|'([^']*)'|([\w-]+)/g)].map((part) => part[1] ?? part[2] ?? part[3]);
-      for (const part of path) {
-        if (!Object.hasOwn(table, part) || !isObject(table[part])) Object.defineProperty(table, part, { value: {}, enumerable: true, configurable: true, writable: true });
-        table = table[part];
-      }
-    } else {
-      const strings = [...value.matchAll(/"((?:[^"\\]|\\.)*)"|'([^']*)'/g)].map((part) => part[1] ?? part[2]);
-      Object.defineProperty(table, key, { value: value.startsWith('[') ? strings : strings[0], enumerable: true, configurable: true, writable: true });
-    }
-  }
-  return root;
 }

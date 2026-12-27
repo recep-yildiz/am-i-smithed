@@ -98,6 +98,19 @@ export function statPath(file, coverage) {
   }
 }
 
+/**
+ * Looks whether something is there, and stays silent when it cannot. This is only for
+ * places that may have nothing to do with agents, where an error is not a gap.
+ */
+export function isThere(file) {
+  try {
+    fs.statSync(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function listDir(dir, coverage) {
   try {
     return fs.readdirSync(dir, { withFileTypes: true });

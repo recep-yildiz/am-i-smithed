@@ -11,6 +11,8 @@ const ARGUMENTS = /(["'`])\s*,\s*["']?args["']?\s*:\s*\[\s*(?=["'`])/g;
 const LIST_SEPARATOR = /(["'`])\s*,\s*\[?\s*\1/g;
 /** Keeps the first word of a quoted text apart from the brackets and names in front of it. */
 const BEFORE_TEXT = /([:[{])[ \t]*(?=")/g;
+/** In YAML the arguments follow in the same block, in brackets or one on each line after a dash. */
+const YAML_COMMAND = /^([ \t-]*(?:command|cmd)[ \t]*:[ \t]*[^\s#][^\n]*)((?:\n[ \t]+(?!args[ \t]*:)[^\n]*){0,5})\n[ \t]*args[ \t]*:[ \t]*(\[[^\]]*\]|(?:\r?\n[ \t]*-[ \t][^\n]*)+)/gm;
 const LIST_END = /(["'`])\s*,?\s*\]/g;
 const ASSIGNMENT = /(?:^|;|&&)[ \t]*(?:export[ \t]+|set[ \t]+|const[ \t]+|let[ \t]+|\$(?:env:)?)?(\w+)[ \t]*=[ \t]*(["']?)([\w@./:-]+)\2(?=[ \t]*(?:;|&&|$))/gm;
 
@@ -30,9 +32,15 @@ export function withDecoded(text, depth = 3) {
   return parts.length > 0 ? `${text}\n${withDecoded(parts.join('\n'), depth - 1)}` : text;
 }
 
+function yamlCommand(whole, command, between, list) {
+  const words = list.startsWith('[') ? list.slice(1, -1).split(',') : list.split('\n').map((line) => line.replace(/^[ \t]*-[ \t]/, ''));
+  return `${command.trimEnd()} ${words.map((word) => word.trim()).join(' ')}${between}`;
+}
+
 /** One command on each line, with the simple variables of the script filled in. */
 export function commandLines(text) {
   const joined = withDecoded(text)
+    .replace(YAML_COMMAND, yamlCommand)
     .replace(NEXT_LINE, ' ')
     .replace(ARGUMENTS, '$1, [')
     .replace(LIST_SEPARATOR, ' ')

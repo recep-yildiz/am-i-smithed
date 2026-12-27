@@ -32,7 +32,9 @@ Puan yok. `--details` teknik bir rapor verir: her öğe için neyin karşılaşt
 | Projeler | `package.json`, `pyproject.toml`, npm, pnpm, Yarn, Bun, uv, Poetry ve Pipenv kilit dosyaları, `requirements.txt` ve yerleştirilmiş ayar dosyaları |
 | Bu bilgisayar | npm, pnpm, uv ve pipx ile kurulan paketler, bilinen saldırıların bıraktığı dosyalar ve komut geçmişi |
 
-Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code ve Windsurf klasörlerine hem kullanıcı klasöründe hem de ajanlarının hatırladığı bütün projelerde bakar. Projeleri Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, Cursor ve Windsurf'ün bilgisayarda tuttuğu kayıtlardan bulur. `CLAUDE_CONFIG_DIR` ve `CODEX_HOME` gibi ayarlarla taşınmış klasörleri de izler.
+Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Kimi Code, OpenClaw, OpenCode, Qwen Code, VS Code ve Windsurf klasörlerine hem kullanıcı klasöründe hem de hatırladıkları bütün projelerde bakar. `CODEX_HOME` gibi ayarlarla taşınmış klasörleri de izler.
+
+**Bu listede olmayan ajanlarda da çalışır.** İçinde skill ya da MCP sunucusu olan her gizli klasör ajan sayılır, yani yeni bir ajan ilk gününden kapsanır. Arkadaki model fark etmez: DeepSeek ile kullanılan Claude Code yine Claude Code'dur. Rapor, bakılan her ajan klasörünün adını yazar. Tanınmayan bir ajanın projelerine yalnızca klasörlerini sen verirsen bakılır.
 
 Listeler yayımlanmış kaynaklardan geliyor:
 
@@ -64,6 +66,10 @@ Farklı sorulara cevap verirler, birlikte kullanılabilirler.
 [Node.js](https://nodejs.org) 16 ya da üstü veya Bun gerekir. Yarn, bir günden yeni sürümleri reddedebilir. "Bu betiği kabuğuna yapıştır" türünde bir kurulum bilerek yok, çünkü bu saldırılar tam da bu alışkanlığa güveniyor.
 
 Claude Code'da [eklentiyi kurduktan](docs/INSTALL.md) sonra `/am-i-smithed:smith-check` de yazabilirsin. [Aynı beceri](docs/INSTALL.md#codex) Codex'te de çalışır. Ajanın kendisinden şüpheleniyorsan terminal kullan: ele geçirilmiş bir ajan sonuç hakkında yalan söyleyebilir.
+
+### Terminal olmadan
+
+ChatGPT, Claude, Kimi ve tarayıcıdaki diğer sohbetler için, bir skill'i, eklentiyi ya da MCP ayarını **eklemeden önce** kontrol eden bir sayfa var. Tek bir dosyadır: `npm run page` ile oluştur, `dist/page/index.html` dosyasını aç. Her şey sayfanın içinde olur, güvenlik kuralı bütün bağlantıları yasaklar. Bilgisayarını değil, içine bıraktığını görür. Tarayıcıdaki bir sohbet de bilgisayarını göremez, bu yüzden skill orada işe yaramaz.
 
 ## Kullanım
 
