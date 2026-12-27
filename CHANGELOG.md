@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.0 (not released yet)
+## 0.8.0 (2026-12-27)
 
 - Added agents that are not known by name. Every hidden folder with skills or MCP servers in it is checked, and the report names all of them.
 - Added Kimi Code and Qwen Code with their projects, plugins and extra skill folders, extensions of Gemini CLI, and the MCP settings of editor extensions such as Cline.
