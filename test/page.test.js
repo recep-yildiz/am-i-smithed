@@ -148,7 +148,7 @@ test('the page is one file that may not connect to anything', () => {
   const html = buildPage();
   const policy = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
   assert.match(policy, /^default-src 'none'; script-src 'sha256-[\w+/=]+'; style-src 'sha256-[\w+/=]+'; img-src data:; base-uri 'none'; form-action 'none'$/);
-  assert.doesNotMatch(html, /%(?:POLICY|STYLE|SCRIPT|VERSION|CAMPAIGNS|PACKAGES)%/);
+  assert.doesNotMatch(html, /%(?:POLICY|STYLE|SCRIPT|VERSION|SOURCE|CAMPAIGNS|PACKAGES)%/);
   assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ''), /\ssrc=|url\(|@import/);
   assert.doesNotMatch(bundle('web/page.js'), /\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|innerHTML|insertAdjacentHTML|\beval\(|document\.write/);
 });

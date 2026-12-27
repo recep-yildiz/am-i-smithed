@@ -63,9 +63,10 @@ export function buildPage(packageList = path.join(ROOT, 'data/malicious-packages
   if (script.includes('</script')) throw new Error('The script would end too early');
   const style = read('web/page.css');
   const policy = `default-src 'none'; script-src ${hashOf(script)}; style-src ${hashOf(style)}; img-src data:; base-uri 'none'; form-action 'none'`;
+  const { version, repository } = JSON.parse(read('package.json'));
   const parts = {
     POLICY: policy, STYLE: style, SCRIPT: script,
-    VERSION: JSON.parse(read('package.json')).version,
+    VERSION: version, SOURCE: repository.url.replace(/^git\+|\.git$/g, ''),
     CAMPAIGNS: asData(readCampaigns()),
     PACKAGES: fs.readFileSync(packageList).toString('base64'),
   };
