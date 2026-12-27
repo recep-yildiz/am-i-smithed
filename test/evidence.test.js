@@ -145,3 +145,22 @@ for (const [agent, { folder, settings }] of Object.entries(PLACES)) {
     assert.ok(fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes(agent));
   });
 }
+
+test('the documents only point to files and sections that exist', () => {
+  const root = new URL('../', import.meta.url);
+  for (const name of ['README.md', 'README.tr.md', 'CONTRIBUTING.md', 'SECURITY.md', 'ROADMAP.md', 'data/README.md', 'docs/INSTALL.md']) {
+    const text = fs.readFileSync(new URL(name, root), 'utf8');
+    for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (/^https?:/.test(target)) continue;
+      const form = /issues\/new\?template=(.+)$/.exec(target)?.[1];
+      const [file, section] = target.split('#');
+      const found = form ? new URL(`.github/ISSUE_TEMPLATE/${form}`, root) : new URL(file || path.basename(name), new URL(name, root));
+      assert.ok(fs.existsSync(found), `${name}: ${target}`);
+      if (!section) continue;
+      const sections = [...fs.readFileSync(found, 'utf8').matchAll(/^#+ (.+)$/gm)].map(([, title]) => title.toLowerCase().replace(/[^\w -]/g, '').replaceAll(' ', '-'));
+      assert.ok(sections.includes(section), `${name}: ${target}`);
+    }
+  }
+  const files = fs.readdirSync(new URL('src/', root)).filter((file) => !fs.readFileSync(new URL('CONTRIBUTING.md', root), 'utf8').includes(`src/${file}`));
+  assert.deepEqual(files, []);
+});

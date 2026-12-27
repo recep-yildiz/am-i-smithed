@@ -1,13 +1,42 @@
 # Contributing
 
-You do not need to write code to help. [Report an attack](../../issues/new?template=attack.yml) with a link to a public report, and somebody can turn it into a campaign file.
+A tool like this is only as good as what it knows. Most ways to help need no code:
+
+| You noticed | What to do |
+|---|---|
+| A published attack that is missing | [Report the attack](../../issues/new?template=attack.yml) with a link to a public report, or [add it yourself](#add-an-attack) |
+| Something harmless is reported, or something known is missed | [Report the result](../../issues/new?template=wrong-result.yml) |
+| An agent whose skills, servers or projects are not found | [Describe the agent](../../issues/new?template=agent.yml), or [add it yourself](#add-an-agent) |
+| A malicious npm or PyPI package | Report it to the [OpenSSF list](https://github.com/ossf/malicious-packages). The daily refresh brings it here |
+| A vulnerability in this tool | Report it [privately](SECURITY.md) |
+
+For a larger change, please open an issue first, so that nobody writes code that does not fit.
+
+## The rules
+
+1. **Read only, no network, no dependencies.** The tool never changes, starts or sends anything. Tests enforce this.
+2. **Never "safe".** The answers are a match, no known record, or not checked. There are no scores, and what could not be checked is always named.
+3. **Every trace has a public source.** A suspicion about a person or a project is not enough.
+4. **No malware samples**, not even in an issue. Tests use harmless text that carries the same marker.
+5. **Every claim has a test.** This includes the README.
+6. **A rule is better than a list of names.** Agents, for example, are recognised by what their folder holds, so the next one works without a change.
+
+## How it stays current
+
+| What gets old | How it is refreshed | Who |
+|---|---|---|
+| Malicious packages | A [daily job](data/README.md) rebuilds the list and refuses a broken one | Automatic |
+| The list inside the npm package | A new version. The output warns when the list is older than 30 days | Owner, about once a month |
+| Attacks | One file in `campaigns/` for each, from a public report | Everybody |
+| Agents | Unknown ones are found by their folder. A new way to store projects or settings needs a change | Everybody |
+| The page for the browser | Built from the same code and lists | Automatic, once it is turned on |
+
+GitHub [stops scheduled jobs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows) of a public repository after 60 days without activity. If the list has not changed for a few days, the owner turns the job on again under Actions.
 
 What happens to a pull request that adds a trace:
 
 1. Automatic checks: the file is complete, every trace names a public report, the report exists, no entry covers a host that honest projects share, and nothing else in the tool breaks.
 2. The owner of the repository reads the report and decides.
-
-A malicious npm or PyPI package does not need a campaign. Report it to the [OpenSSF list](https://github.com/ossf/malicious-packages), and the daily refresh brings it here.
 
 ## Add an attack
 
@@ -15,8 +44,6 @@ A malicious npm or PyPI package does not need a campaign. Report it to the [Open
 2. Add only traces that a named researcher or vendor has published, and link the page in `source`.
 3. Write every text in English and Turkish. If you know only one, open the pull request and ask for help with the other.
 4. Run `npm test`, and `node scripts/check-sources.js <id>` to compare the traces with the report.
-
-Never add malware samples. Tests use harmless text that carries the same marker.
 
 ### Campaign fields
 
@@ -54,15 +81,30 @@ Never add malware samples. Tests use harmless text that carries the same marker.
 
 Match complete names. A common suffix or a popular skill name also belongs to honest projects.
 
+## Add an agent
+
+First run `npx am-i-smithed --details`. An agent that keeps skills or MCP servers in a hidden folder is found without any change, and is listed under "agent folders". What can still be missing:
+
+| Missing | Where to add it |
+|---|---|
+| Its projects | `PROJECT_RECORDS` in `src/places.js`, and a reader in `src/projects.js` if the file has a new form |
+| An environment variable that moves its folder | `movedFolders` in `src/places.js` |
+| A folder or file with an unusual name | `AGENT_DIRS` or `CONFIG_FILES` in `src/places.js` |
+
+Take the form of the files from the real program, not from memory, and add it to the tables in `test/projects.test.js` and `test/evidence.test.js`.
+
 ## Change the code
 
 | File | Job |
 |---|---|
 | `src/cli.js` | Options and exit codes |
 | `src/scan.js` | Runs the checks and builds the report |
+| `src/campaigns.js` | Reads the campaign files |
 | `src/checks.js` | One function per check type |
 | `src/inventory.js` | Lists the skills, agents, commands, plugins, MCP servers and hooks in use |
+| `src/discover.js` | Recognises the folders of agents, also of unknown ones |
 | `src/config.js` | Reads MCP servers and hooks from settings files |
+| `src/toml.js` | Reads settings in TOML |
 | `src/examine.js` | What one add-on runs, and what of it cannot be checked |
 | `src/lockfiles.js` | Reads the lockfiles of package managers |
 | `src/commands.js` | Finds the packages that a command runs |
@@ -73,6 +115,7 @@ Match complete names. A common suffix or a popular skill name also belongs to ho
 | `src/places.js` | Where agents, shells and Windows keep their files |
 | `src/files.js` | Read-only disk access, and a record of what could not be read |
 | `src/render.js`, `src/text.js` | Output for people |
+| `web/`, `scripts/build-page.js` | The page for the browser, which runs the code in `src/` on files in memory |
 | `scripts/build.js` | Standalone programs for every system |
 | `scripts/update-packages.js` | Refreshes the malicious package list |
 | `scripts/check-sources.js` | Compares campaigns with the reports they name |
@@ -81,9 +124,7 @@ Match complete names. A common suffix or a popular skill name also belongs to ho
 | `scripts/pictures.js` | Draws the sample output in the README |
 | `scripts/packages.js` | Homebrew formula and Scoop manifest |
 
-Run `npm run lint` and `npm test` before you open a pull request. Every claim in the README needs a test in `test/evidence.test.js`.
-
-The rules: read only, no network, no dependencies, and never report "safe".
+Run `npm run lint` and `npm test` before you open a pull request. If you change `web/`, also run `npm run page` and try the page. New text for people is needed in English and Turkish. If you know only one, ask for help with the other in the pull request.
 
 ## Release
 

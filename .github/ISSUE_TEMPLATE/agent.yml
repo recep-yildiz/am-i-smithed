@@ -1,0 +1,26 @@
+name: An agent is not covered
+description: The tool does not find an agent, or misses its skills, servers, hooks or projects
+labels: [agent]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste your own settings, because they can hold keys. Names of folders and files are enough.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: Some Agent 1.2.0, macOS
+    validations:
+      required: true
+  - type: textarea
+    id: places
+    attributes:
+      label: Where it keeps skills, MCP servers, hooks or its list of projects
+      description: Folders and file names, such as ~/.some-agent/skills. A short made-up example of the file helps most.
+    validations:
+      required: true
+  - type: input
+    id: documentation
+    attributes:
+      label: Page in its documentation, if there is one
+      placeholder: https://
