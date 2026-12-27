@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.7.0 (not released yet)
+## 0.8.0 (not released yet)
+
+- Added agents that are not known by name. Every hidden folder with skills or MCP servers in it is checked, and the report names all of them.
+- Added Kimi Code and Qwen Code with their projects, plugins and extra skill folders, extensions of Gemini CLI, and the MCP settings of editor extensions such as Cline.
+- Added every editor made from VS Code, whatever its name is.
+- Added a page that checks a skill, a plugin or MCP settings in the browser. It is one file and may not connect to anything.
+- Added skills that are a single file, and commands in YAML settings. The rest of such settings is named as not read.
+- Fixed settings in TOML: only the last of several hooks was read, and servers in an inline table or with a dotted name were missed.
+- Changed `--json`: new field `coverage.agentFolders`.
+
+## 0.7.0 (not on npm, part of 0.8.0)
 
 - Added many more ways to start a package, such as `npm x`, `pnpm -g add`, `deno run npm:`, `npm create`, `pip download` and `uv run --with`, and commands that are split over lines, use a variable or are encoded in Base64.
 - Added known addresses that are written as a subdomain, as one number or in encoded text.

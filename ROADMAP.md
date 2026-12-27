@@ -28,7 +28,15 @@ Each version is released when its list is done and every new claim has a test. T
 - Damaged and hostile files, which must never stop or trap the check
 - A comparison with thousands of real skills and servers from npm, to find false alarms
 
-## 0.8: install without Node.js
+## 0.8: every agent, also the ones that come later (done)
+
+- Agents recognised by what their folder holds, and not by a list of names
+- Kimi Code and Qwen Code, extensions of Gemini CLI, and editors made from VS Code
+- A page that checks a skill or MCP settings in the browser, with the same code and without a connection
+
+## 0.9: install without Node.js
+
+- The page on the web, rebuilt with every new package list
 
 - Programs for Windows, macOS and Linux on the release page
 - Homebrew and Scoop

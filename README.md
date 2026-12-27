@@ -67,6 +67,10 @@ It needs [Node.js](https://nodejs.org) 16 or newer, or Bun. Yarn may refuse a ve
 
 In Claude Code you can also type `/am-i-smithed:smith-check` after [installing the plugin](docs/INSTALL.md), and Codex can run [the same skill](docs/INSTALL.md#codex). If you suspect the agent itself, use a terminal: a compromised agent can lie about the result.
 
+### Without a terminal
+
+For ChatGPT, Claude, Kimi and other chats in the browser there is a page that checks a skill, a plugin or MCP settings **before** you add them. It is a single file: build it with `npm run page` and open `dist/page/index.html`. Everything happens inside the page, and its security policy forbids every connection. It sees what you drop into it, not your computer. A chat in the browser cannot see your computer either, so the skill does not help there.
+
 ## Use
 
 ```sh

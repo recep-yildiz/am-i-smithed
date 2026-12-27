@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: 24
       - run: npm run lint
+      - run: npm run page
 
   # A trace needs a public report. This opens the reports of changed campaigns.
   sources:

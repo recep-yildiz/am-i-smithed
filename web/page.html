@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%POLICY%">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>am-i-smithed</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b1510'/%3E%3Cpath d='M3 5h4v3H3zM9 5h4v3H9zM5 11h6v1H5z' fill='%233ddc84'/%3E%3C/svg%3E">
+<style>%STYLE%</style>
+</head>
+<body>
+<header><span class="name">am-i-smithed</span><button id="language" class="quiet" type="button"></button></header>
+<main>
+<h1 data-text="title"></h1>
+<p class="lead" data-text="lead"></p>
+<section id="drop">
+<p class="big" data-text="drop"></p>
+<p><label class="button"><span data-text="files"></span><input id="files" type="file" multiple></label>
+<label class="button"><span data-text="folder"></span><input id="folder" type="file" webkitdirectory></label></p>
+</section>
+<label for="paste" class="or" data-text="paste"></label>
+<textarea id="paste" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<button id="check" type="button" data-text="check"></button>
+<p class="privacy" data-text="privacy"></p>
+<section id="result" aria-live="polite"></section>
+</main>
+<footer><p data-text="limits"></p><p id="lists"></p><p><a href="https://github.com/recep-yildiz/am-i-smithed" rel="noreferrer" data-text="source"></a>, %VERSION%</p></footer>
+<script id="campaigns" type="application/json">%CAMPAIGNS%</script>
+<script id="packages" type="text/plain">%PACKAGES%</script>
+<script>%SCRIPT%</script>
+</body>
+</html>

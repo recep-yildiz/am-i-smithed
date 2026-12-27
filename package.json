@@ -1,6 +1,6 @@
 {
   "name": "am-i-smithed",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Is my AI agent compromised? Checks your skills, agents, MCP servers, hooks and plugins against known malicious ones. Read-only, offline, no dependencies.",
   "type": "module",
   "bin": { "am-i-smithed": "bin/am-i-smithed.js" },
@@ -10,6 +10,7 @@
     "test": "node --test",
     "lint": "npx --yes eslint@10.17.0 .",
     "build": "node scripts/build.js",
+    "page": "node scripts/build-page.js",
     "pictures": "node scripts/pictures.js"
   },
   "repository": { "type": "git", "url": "git+https://github.com/recep-yildiz/am-i-smithed.git" },
