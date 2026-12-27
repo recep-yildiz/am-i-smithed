@@ -99,6 +99,7 @@ Take the form of the files from the real program, not from memory, and add it to
 |---|---|
 | `src/cli.js` | Options and exit codes |
 | `src/scan.js` | Runs the checks and builds the report |
+| `src/campaigns.js` | Reads the campaign files |
 | `src/checks.js` | One function per check type |
 | `src/inventory.js` | Lists the skills, agents, commands, plugins, MCP servers and hooks in use |
 | `src/discover.js` | Recognises the folders of agents, also of unknown ones |
