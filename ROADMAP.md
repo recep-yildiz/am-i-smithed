@@ -32,7 +32,7 @@ Each version is released when its list is done and every new claim has a test. T
 
 - Programs for Windows, macOS and Linux on the release page
 - Homebrew and Scoop
-- Try the skill inside other agents than Claude Code, and document the ones that work
+- Try the skill inside other agents than Claude Code and Codex, and document the ones that work
 - Tests by hand on real Windows and Linux computers
 
 ## 1.0

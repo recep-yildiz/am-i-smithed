@@ -63,7 +63,7 @@ They answer different questions, so they work well together.
 
 It needs [Node.js](https://nodejs.org) 16 or newer, or Bun. Yarn may refuse a version that is less than a day old. There is no "pipe this script into your shell" installer, because that is the habit these attacks rely on.
 
-In Claude Code you can also type `/am-i-smithed:smith-check` after [installing the plugin](docs/INSTALL.md). If you suspect the agent itself, use a terminal: a compromised agent can lie about the result.
+In Claude Code you can also type `/am-i-smithed:smith-check` after [installing the plugin](docs/INSTALL.md), and Codex can run [the same skill](docs/INSTALL.md#codex). If you suspect the agent itself, use a terminal: a compromised agent can lie about the result.
 
 ## Use
 

@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const MAX_FILE_BYTES = 32 * 1024 * 1024;
-const MAX_DEPTH = 12;
+/** Real plugins with sample projects go deeper than 12. Links cannot loop, so this only stops folders made to exhaust the check. */
+const MAX_DEPTH = 64;
 const MISSING = new Set(['ENOENT', 'ENOTDIR']);
 
 /** Records what was read and what could not be, so the report never hides a gap. */

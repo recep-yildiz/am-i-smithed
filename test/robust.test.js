@@ -22,6 +22,18 @@ function run(pc) {
   return { ...report, findings: report.results.flatMap((result) => result.findings) };
 }
 
+test('a script deep inside a plugin is read, and a folder without an end is reported', (t) => {
+  const pc = fakeComputer(t);
+  const plugin = '.codex/plugins/cache/shop/sites/1.1.7';
+  pc.write(pc.home, `${plugin}/.codex-plugin/plugin.json`, '{"name":"sites"}');
+  pc.write(pc.home, `${plugin}/skills/sites/templates/starter/examples/d1/app/api/notes/run.sh`, 'npx bad-mcp');
+  const deep = run(pc);
+  assert.equal(deep.coverage.skipped.length, 0);
+  assert.ok(deep.items.some(({ status }) => status === 'found'));
+  pc.write(pc.home, `${plugin}/skills/sites/${'a/'.repeat(80)}run.sh`, 'echo');
+  assert.deepEqual(run(pc).coverage.skipped.map(({ reason }) => reason), ['too deep']);
+});
+
 function skillStatus(t, name, content) {
   const pc = fakeComputer(t);
   pc.write(pc.home, '.claude/skills/x/SKILL.md', '# X');

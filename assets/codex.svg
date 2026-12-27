@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" role="img" aria-labelledby="t d"><title id="t">am-i-smithed inside Codex</title><desc id="d">Example: Codex is asked to check this computer with smith-check and finds no match among 21 plugins, 17 skills and 4 MCP servers.</desc>
+<rect width="860" height="560" rx="12" fill="#1e1e1e"/><path d="M12 0h148v560H12a12 12 0 0 1-12-12V12A12 12 0 0 1 12 0z" fill="#2a2a2a"/>
+<circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#ececec">
+<text x="18" y="68" font-size="20" font-weight="700">Codex</text>
+<text x="184" y="27" font-size="14">Check this computer with smith-check</text>
+<rect x="540" y="54" width="290" height="42" rx="21" fill="#3d6239"/>
+<text x="685" y="80" text-anchor="middle"><tspan fill="#8fe388">Smith Check</tspan> check this computer</text>
+<text x="210" y="138" fill="#8f8f8f">Worked for 1m 41s</text>
+<text x="210" y="178" font-weight="700">The smith-check scan is complete.</text>
+<text x="210" y="202">No match with known malicious components and no trace of a known attack.</text>
+<text x="210" y="246" font-size="14" font-weight="700">Checked</text><text x="830" y="246" font-size="14" font-weight="700" text-anchor="end">No known malicious record</text>
+<path d="M210 260h620" stroke="#555"/>
+<text x="210" y="286">Plugins</text><text x="830" y="286" text-anchor="end">21</text>
+<path d="M210 300h620" stroke="#333"/>
+<text x="210" y="326">Skills</text><text x="830" y="326" text-anchor="end">17</text>
+<path d="M210 340h620" stroke="#333"/>
+<text x="210" y="366">MCP servers</text><text x="830" y="366" text-anchor="end">4</text>
+<path d="M210 380h620" stroke="#333"/>
+<text x="210" y="406" font-weight="700">Total</text><text x="830" y="406" font-weight="700" text-anchor="end">42</text>
+<text x="210" y="450">This result only shows that nothing matched the lists of known threats.</text>
+<text x="210" y="474">It does not guarantee that the computer is completely safe.</text>
+<text x="210" y="516">I did not delete any files or change any settings.</text>
+</g></svg>

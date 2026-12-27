@@ -63,7 +63,7 @@ Farklı sorulara cevap verirler, birlikte kullanılabilirler.
 
 [Node.js](https://nodejs.org) 16 ya da üstü veya Bun gerekir. Yarn, bir günden yeni sürümleri reddedebilir. "Bu betiği kabuğuna yapıştır" türünde bir kurulum bilerek yok, çünkü bu saldırılar tam da bu alışkanlığa güveniyor.
 
-Claude Code'da [eklentiyi kurduktan](docs/INSTALL.md) sonra `/am-i-smithed:smith-check` de yazabilirsin. Ajanın kendisinden şüpheleniyorsan terminal kullan: ele geçirilmiş bir ajan sonuç hakkında yalan söyleyebilir.
+Claude Code'da [eklentiyi kurduktan](docs/INSTALL.md) sonra `/am-i-smithed:smith-check` de yazabilirsin. [Aynı beceri](docs/INSTALL.md#codex) Codex'te de çalışır. Ajanın kendisinden şüpheleniyorsan terminal kullan: ele geçirilmiş bir ajan sonuç hakkında yalan söyleyebilir.
 
 ## Kullanım
 
