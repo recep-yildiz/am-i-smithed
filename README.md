@@ -32,7 +32,9 @@ There are no scores. `--details` prints a technical report: what was compared fo
 | Projects | `package.json`, `pyproject.toml`, lockfiles of npm, pnpm, Yarn, Bun, uv, Poetry and Pipenv, `requirements.txt`, and planted settings files |
 | This computer | Packages installed by npm, pnpm, uv and pipx, files left by known attacks, and command history |
 
-It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, VS Code and Windsurf, for your user and in every project your agents remember. It finds those through the records that Claude Code, Codex, Gemini CLI, OpenCode, OpenClaw, VS Code, Cursor and Windsurf keep on the computer, and follows settings folders that were moved, such as `CLAUDE_CONFIG_DIR` and `CODEX_HOME`.
+It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Kimi Code, OpenClaw, OpenCode, Qwen Code, VS Code and Windsurf, for your user and in every project they remember. Settings folders that were moved, such as `CODEX_HOME`, are followed.
+
+**Agents that are not on this list work too.** Any hidden folder with skills or MCP servers in it counts as an agent, so a new one is covered from its first day. The model behind it makes no difference: Claude Code with DeepSeek is still Claude Code. The report names every agent folder that was checked. Projects of an unknown agent are only checked if you name their folder.
 
 The lists come from published sources:
 

@@ -127,6 +127,8 @@ const PLACES = {
   'Gemini CLI': { folder: '.gemini/skills', settings: '.gemini/settings.json' },
   OpenCode: { folder: '.config/opencode/skill', settings: '.config/opencode/opencode.json' },
   OpenClaw: { folder: '.openclaw/skills' },
+  'Kimi Code': { folder: '.kimi-code/skills', settings: '.kimi-code/mcp.json' },
+  'Qwen Code': { folder: '.qwen/skills', settings: '.qwen/settings.json' },
   'Claude Desktop': { settings: 'Library/Application Support/Claude/claude_desktop_config.json' },
   'VS Code': { settings: 'Library/Application Support/Code/User/mcp.json' },
   Windsurf: { settings: '.codeium/windsurf/mcp_config.json' },

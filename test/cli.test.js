@@ -55,7 +55,7 @@ test('the tool only reads: no network, no programs, no writes', () => {
 test('the report says how old the package list is and warns when it is out of date', () => {
   const report = {
     verdict: 'none', items: [], results: [], packageList: { updated: '2026-01-01', npm: 1, pypi: 1 },
-    coverage: { folders: [], repos: 0, skillFolders: [], historyFiles: 0, filesRead: 0, skipped: [] },
+    coverage: { folders: [], repos: 0, agentFolders: [], skillFolders: [], historyFiles: 0, filesRead: 0, skipped: [] },
   };
   const on = (day) => render(report, { lang: 'en', home: '/home', now: Date.parse(day) });
   assert.match(on('2026-01-20'), /malicious package list: 2026-01-01/);

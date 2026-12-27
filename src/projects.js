@@ -5,15 +5,16 @@
  * @typedef {object} KnownProjects
  * @property {{ folder: string, agents: string[] }[]} found
  * @property {number} missing        recorded folders that are deleted or on another computer
- * @property {string[]} skillFolders  extra skill folders named in the settings of OpenClaw
+ * @property {string[]} skillFolders  extra skill folders named in the settings of OpenClaw and Kimi Code
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseJson, parseToml } from './config.js';
+import { parseJson } from './config.js';
 import { expandGlob, readFile, statPath, understand } from './files.js';
-import { homes, projectRecords } from './places.js';
+import { editorName, homes, projectRecords } from './places.js';
 import { readColumn } from './sqlite.js';
+import { parseToml } from './toml.js';
 
 const WINDOWS_PATH = /^([a-z]):[\\/](.*)$/i;
 
@@ -44,15 +45,32 @@ function openClawAgents({ agents }) {
 /** How to get the folders out of each kind of record. The files are listed in places.js. */
 const READERS = {
   claude: (record) => keysOf(record.projects),
-  // TOML writes a backslash in a quoted key as two.
-  codex: (record) => keysOf(record.projects).map((folder) => folder.replaceAll('\\\\', '\\')),
+  codex: (record) => keysOf(record.projects),
   geminiProjects: (record) => keysOf(record.projects),
   geminiTrust: (record) => keysOf(record),
   openCodeProject: ({ worktree }) => [worktree],
   openCodeSession: ({ directory }) => [directory],
   openClaw: (record) => openClawAgents(record).flatMap((agent) => [agent?.workspace, agent?.cwd]),
   editor: editorFolders,
+  anyFolders,
+  kimiSettings: () => [],
 };
+
+/** Settings that name more folders with skills. */
+const SKILL_FOLDERS = {
+  openClaw: openClawSkillFolders,
+  kimiSettings: (record, machine) => valuesOf(record.extra_skill_dirs).map((folder) => localFolder(folder, machine)).filter(Boolean),
+};
+
+/** Agents name this field differently from version to version, so any of the usual names will do. */
+const FOLDER_FIELDS = new Set(['root', 'path', 'cwd', 'folder', 'directory', 'worktree', 'workDir', 'projectRoot', 'workspace']);
+
+function anyFolders(record) {
+  return Object.entries(record).flatMap(([key, value]) => {
+    if (value && typeof value === 'object') return [...(path.isAbsolute(key) ? [key] : []), ...anyFolders(value)];
+    return FOLDER_FIELDS.has(key) ? [value] : [];
+  });
+}
 
 /** @returns {KnownProjects} */
 export function knownProjects(machine, coverage) {
@@ -69,10 +87,10 @@ export function knownProjects(machine, coverage) {
         const folder = localFolder(recorded, machine);
         if (!folder || isTooWide(folder, places)) continue;
         const real = realFolder(folder, coverage);
-        if (real) agentsByFolder.set(real, (agentsByFolder.get(real) ?? new Set()).add(agent));
+        if (real) agentsByFolder.set(real, (agentsByFolder.get(real) ?? new Set()).add(agent || editorName(file)));
         else missing.add(folder);
       }
-      if (reader === 'openClaw') understand(file, coverage, () => openClawSkillFolders(record, machine), []).forEach((folder) => skillFolders.add(folder));
+      if (SKILL_FOLDERS[reader]) understand(file, coverage, () => SKILL_FOLDERS[reader](record, machine), []).forEach((folder) => skillFolders.add(folder));
     }
   }
   return {

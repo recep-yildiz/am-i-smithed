@@ -15,39 +15,46 @@ import path from 'node:path';
 import { readConfig } from './config.js';
 import { examineCommand, examineFiles } from './examine.js';
 import { expandGlob, readFile, statPath, understand, walk } from './files.js';
-import { accountFiles, addOnRoots, configFiles, pluginRecords } from './places.js';
+import { accountFiles, addOnRoots, configFiles, extensionManifests, pluginRecords, yamlConfigFiles } from './places.js';
 
 const PLUGIN_CONFIGS = new Set(['.mcp.json', 'hooks.json', 'plugin.json']);
 const PLUGIN_PATH = /^(.*[\\/]plugins[\\/]cache[\\/]([^\\/]+)[\\/]([^\\/]+)[\\/][^\\/]+)[\\/]/;
-const PLUGIN_MANIFEST = /^(.*)[\\/]\.(?:claude|codex|cursor)-plugin[\\/]plugin\.json$/;
+/** Every agent has its own name for this file: .claude-plugin/plugin.json, kimi.plugin.json, qwen-extension.json. */
+const PLUGIN_MANIFEST = /^(.*)[\\/](?:\.[\w-]+-plugin[\\/]plugin\.json|\w+\.plugin\.json|(?<=[\\/]extensions[\\/][^\\/]+[\\/])\w+-extension\.json)$/;
+/** Some agents also accept a skill that is one file, directly in the skills folder. */
+const SINGLE_FILE_SKILL = /[\\/]skills?[\\/](?!README|SKILL|AGENTS|CLAUDE)[^\\/]+\.md$/i;
 /** Plugins that were turned on in a claude.ai account. */
 const SYNCED = /[\\/]plugins[\\/]synced[\\/]/;
 /** Copies of whole marketplaces, not add-ons in use. They are still searched for traces. */
 const NOT_IN_USE = /[\\/]plugins[\\/](?:marketplaces|\.trash|data)[\\/]/;
 
-/** @returns {{ items: Item[], skillFolders: string[], skillFiles: string[] }} */
-export function takeInventory({ machine, repos, extraSkillFolders = [], coverage }) {
-  const records = installedPlugins(machine, coverage);
-  const skillFolders = existing([...addOnRoots('skill', machine, repos), ...extraSkillFolders, ...records.map(({ folder }) => folder)], coverage);
+/**
+ * @param {string[]} input.agentFolders  see discover.js
+ * @returns {{ items: Item[], skillFolders: string[], skillFiles: string[] }}
+ */
+export function takeInventory({ machine, repos, agentFolders, extraSkillFolders = [], coverage }) {
+  const records = installedPlugins(agentFolders, coverage);
+  const extensions = existing(extensionManifests(agentFolders), coverage).map((file) => path.dirname(file));
+  const skillFolders = existing([...addOnRoots('skill', agentFolders), ...extensions, ...extraSkillFolders, ...records.map(({ folder }) => folder)], coverage);
   const skillFiles = filesIn(skillFolders, coverage);
   const used = skillFiles.filter((file) => !NOT_IN_USE.test(file));
   const folders = pluginFolders(used, records, coverage);
   const items = [
     ...plugins(used, folders, coverage),
     ...skills(used.filter((file) => !folderOf(file, folders)), coverage),
-    ...['agent', 'command'].flatMap((kind) => filesIn(existing(addOnRoots(kind, machine, repos), coverage), coverage)
+    ...['agent', 'command'].flatMap((kind) => filesIn(existing(addOnRoots(kind, agentFolders), coverage), coverage)
       .filter((file) => /\.(md|mdc|toml)$/.test(file))
       .map((file) => ({ kind, name: path.basename(file, path.extname(file)), path: file, ...examineFiles([file], coverage) }))),
-    ...existing(configFiles(machine, repos), coverage).flatMap((file) => configItems(file, { machine, coverage })),
+    ...existing(configFiles(machine, repos, agentFolders), coverage).flatMap((file) => configItems(file, { machine, coverage })),
+    ...yamlSettings(existing(yamlConfigFiles(agentFolders), coverage), coverage),
     ...connectors(machine, coverage),
   ];
   return { items, skillFolders, skillFiles };
 }
 
 function existing(patterns, coverage) {
-  return [...new Set(patterns)]
-    .flatMap((pattern) => expandGlob(pattern, coverage))
-    .filter((file) => statPath(file, coverage));
+  const found = [...new Set(patterns)].flatMap((pattern) => expandGlob(pattern, coverage));
+  return [...new Set(found)].filter((file) => statPath(file, coverage));
 }
 
 function filesIn(folders, coverage) {
@@ -76,8 +83,10 @@ function folderOf(file, folders) {
 
 function skills(files, coverage) {
   const folders = new Set(files.filter((file) => path.basename(file) === 'SKILL.md').map((file) => path.dirname(file)));
-  return [...groupByFolder(files, folders)]
-    .map(([folder, own]) => ({ kind: 'skill', name: path.basename(folder), path: folder, installedFrom: clawHubOrigin(own, coverage), ...examineFiles(own, coverage) }));
+  const single = files.filter((file) => SINGLE_FILE_SKILL.test(file) && !folderOf(file, folders))
+    .map((file) => ({ kind: 'skill', name: path.basename(file, '.md'), path: file, ...examineFiles([file], coverage) }));
+  const whole = [...groupByFolder(files, folders)].map(([folder, own]) => ({ kind: 'skill', name: path.basename(folder), path: folder, installedFrom: clawHubOrigin(own, coverage), ...examineFiles(own, coverage) }));
+  return [...whole, ...single];
 }
 
 /** ClawHub leaves a small record in each skill that it installs. */
@@ -111,7 +120,7 @@ function manifestName(file, folder, coverage) {
 /** A plugin is one item. Its skills, agents, commands, servers and hooks belong to it. */
 function plugins(files, folders, coverage) {
   return [...groupByFolder(files, folders)].map(([folder, own]) => {
-    const parts = own.filter((file) => PLUGIN_CONFIGS.has(path.basename(file))).flatMap((file) => configItems(file, { root: folder, coverage }));
+    const parts = own.filter((file) => PLUGIN_CONFIGS.has(path.basename(file)) || PLUGIN_MANIFEST.test(file)).flatMap((file) => configItems(file, { root: folder, coverage }));
     const inside = examineFiles(own, coverage);
     return {
       kind: 'plugin', name: folders.get(folder), path: folder, files: own,
@@ -121,12 +130,13 @@ function plugins(files, folders, coverage) {
   });
 }
 
-/** Claude Code records where it installed each plugin, which may be outside of its own folder. */
-function installedPlugins(machine, coverage) {
-  return existing(pluginRecords(machine), coverage).flatMap((file) => Object.entries(parseObject(readFile(file, coverage)).plugins ?? {})
-    .flatMap(([id, installs]) => (Array.isArray(installs) ? installs : [])
-      .filter((install) => typeof install?.installPath === 'string')
-      .map((install) => ({ id, folder: path.normalize(install.installPath) }))));
+/** Claude Code lists the copies of each plugin under its name, Kimi Code has one list with a name in each entry. */
+function installedPlugins(agentFolders, coverage) {
+  return existing(pluginRecords(agentFolders), coverage).flatMap((file) => Object.entries(parseObject(readFile(file, coverage)).plugins ?? {})
+    .flatMap(([id, installs]) => [installs].flat()
+      .map((install) => ({ id: String(install?.id ?? id), folder: install?.installPath ?? install?.root })))
+    .filter(({ folder }) => typeof folder === 'string' && path.isAbsolute(folder))
+    .map(({ id, folder }) => ({ id, folder: path.normalize(folder) })));
 }
 
 /**
@@ -139,6 +149,15 @@ function connectors(machine, coverage) {
     return (Array.isArray(names) ? names : [])
       .filter((name) => typeof name === 'string')
       .map((name) => ({ kind: 'connector', name, path: file, packages: [], files: [], gaps: ['remote'] }));
+  });
+}
+
+/** YAML is searched for commands like any script, but not understood. The report says so. */
+function yamlSettings(files, coverage) {
+  return files.flatMap((file) => {
+    coverage.skip(file, 'YAML, only searched for commands');
+    const examined = examineFiles([file], coverage);
+    return examined.packages.length > 0 ? [{ kind: 'mcp', name: path.basename(file), path: file, ...examined }] : [];
   });
 }
 
@@ -165,7 +184,7 @@ function configItems(file, { machine, root, coverage }) {
   const project = root ?? projectOf(file);
   const home = machine?.home ?? '~';
   const variables = {
-    HOME: home, USERPROFILE: home, CLAUDE_PLUGIN_ROOT: project, CLAUDE_PROJECT_DIR: project, workspaceFolder: project, GEMINI_PROJECT_DIR: project,
+    HOME: home, USERPROFILE: home, PLUGIN_ROOT: project, PROJECT_DIR: project, workspaceFolder: project, extensionPath: project,
   };
   const folders = [project, path.dirname(file)];
   return entries.map(({ kind, name, words }) => ({
