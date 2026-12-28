@@ -36,8 +36,7 @@ Each version is released when its list is done and every new claim has a test. T
 
 ## 0.9: install without Node.js
 
-- The page on the web, rebuilt with every new package list
-
+- The page on the web, rebuilt with every new package list (done)
 - Programs for Windows, macOS and Linux on the release page
 - Homebrew and Scoop
 - Try the skill inside other agents than Claude Code and Codex, and document the ones that work

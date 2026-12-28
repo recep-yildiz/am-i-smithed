@@ -69,7 +69,7 @@ Claude Code'da [eklentiyi kurduktan](docs/INSTALL.md) sonra `/am-i-smithed:smith
 
 ### Terminal olmadan
 
-ChatGPT, Claude, Kimi ve tarayıcıdaki diğer sohbetler için, bir skill'i, eklentiyi ya da MCP ayarını **eklemeden önce** kontrol eden bir sayfa var. Tek bir dosyadır: `npm run page` ile oluştur, `dist/page/index.html` dosyasını aç. Her şey sayfanın içinde olur, güvenlik kuralı bütün bağlantıları yasaklar. Bilgisayarını değil, içine bıraktığını görür. Tarayıcıdaki bir sohbet de bilgisayarını göremez, bu yüzden skill orada işe yaramaz.
+ChatGPT, Claude, Kimi ve tarayıcıdaki diğer sohbetler için, bir skill'i, eklentiyi ya da MCP ayarını **eklemeden önce** kontrol eden [bir sayfa](https://recep-yildiz.github.io/am-i-smithed/) var. Tek bir dosyadır. Çevrimdışı kullanmak için kaydet ya da `npm run page` ile oluşturup `dist/page/index.html` dosyasını aç. Her şey sayfanın içinde olur, güvenlik kuralı bütün bağlantıları yasaklar. Bilgisayarını değil, içine bıraktığını görür. Tarayıcıdaki bir sohbet de bilgisayarını göremez, bu yüzden skill orada işe yaramaz.
 
 ## Kullanım
 
