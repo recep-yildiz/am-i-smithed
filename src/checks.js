@@ -116,6 +116,7 @@ function checkInstallRecords(check, { machine, repos, coverage }) {
  * Compares the packages that add-ons and past commands run with the recorded ones.
  * Popular packages had a few bad versions, so a command or instruction that names one
  * without a version says nothing. Only settings that start it now are worth a look.
+ * It is different when the newest versions are recorded, as with postmark-mcp.
  */
 function checkPackageUse(check, context) {
   const uses = [
@@ -126,7 +127,7 @@ function checkPackageUse(check, context) {
   return uses.flatMap(({ use, past, ...place }) => {
     const match = matchPackage(context.packageList(), use);
     if (!match || (match === 'weak' && (past || use.advice))) return [];
-    const strength = match === 'strong' && use.advice ? 'medium' : match;
+    const strength = { strong: use.advice ? 'medium' : 'strong', medium: past ? 'weak' : 'medium' }[match] ?? match;
     return [{ ...place, ...describePackage(use), strength }];
   });
 }

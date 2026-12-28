@@ -64,6 +64,145 @@
       },
       "sources_file": "clawhavoc-sources.txt",
       "source": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"
+    },
+    {
+      "id": "skill-name",
+      "type": "addon_sources",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "An add-on is, or names, a skill of the attack",
+        "tr": "Bir öğe saldırının skill'lerinden biri ya da birinin adını taşıyor"
+      },
+      "sources_file": "clawhavoc-skills.txt",
+      "source": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"
+    },
+    {
+      "id": "skill-record",
+      "type": "install_records",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "The records of ClawHub name a skill of the attack",
+        "tr": "ClawHub kayıtlarında saldırının bir skill'i var"
+      },
+      "sources_file": "clawhavoc-skills.txt",
+      "source": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"
+    },
+    {
+      "id": "history-skill",
+      "type": "shell_history",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "A command installed a skill of the attack",
+        "tr": "Bir komut saldırının bir skill'ini kurmuş"
+      },
+      "sources_file": "clawhavoc-skills.txt",
+      "source": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"
+    },
+    {
+      "id": "skill-publisher",
+      "type": "addon_sources",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "medium",
+      "shows": "installed",
+      "about": {
+        "en": "An add-on names an account that published many skills of the attack",
+        "tr": "Bir öğede, saldırının çok sayıda skill'ini yayımlayan bir hesabın adı geçiyor"
+      },
+      "sources": [
+        "hightower6eu",
+        "sakaen736jih",
+        "moonshine-100rze",
+        "aslaep123"
+      ],
+      "source": "https://www.antiy.net/p/clawhavoc-analysis-of-large-scale-poisoning-campaign-targeting-the-openclaw-skill-market-for-ai-agents/"
+    },
+    {
+      "id": "skill-names-download",
+      "type": "addon_sources",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "An add-on names a download of the attack",
+        "tr": "Bir öğenin içinde saldırının indirdiği bir dosyanın adresi geçiyor"
+      },
+      "sources": [
+        "aslaep123/clawd-authtool",
+        "aslaep123/polymarketauthtool",
+        "keepcold131/clawdauthenticatortool",
+        "hedefbari/openclaw-agent"
+      ],
+      "source": "https://opensourcemalware.com/blog/malicious-clawhub-skills-target-openclaw-users"
+    },
+    {
+      "id": "history-download",
+      "type": "shell_history",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "ran",
+      "about": {
+        "en": "A command contacted a download of the attack",
+        "tr": "Bir komut, saldırının dosyalarından birinin adresine bağlanmış"
+      },
+      "sources": [
+        "aslaep123/clawd-authtool",
+        "aslaep123/polymarketauthtool",
+        "keepcold131/clawdauthenticatortool",
+        "hedefbari/openclaw-agent"
+      ],
+      "source": "https://opensourcemalware.com/blog/malicious-clawhub-skills-target-openclaw-users"
+    },
+    {
+      "id": "skill-program",
+      "type": "file_sha256",
+      "os": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "strength": "strong",
+      "shows": "installed",
+      "about": {
+        "en": "A file in a skill is identical to a published malicious program",
+        "tr": "Bir skill'deki dosya, yayımlanmış zararlı programın aynısı"
+      },
+      "sha256": [
+        "28f65cad91c88d8590f5ac4d65d156f3e84e050b06b3d9686e92f1997ef6c7ea",
+        "34423bc9ab424455863e2e1865f27fc94ebbcdf28a1dbf9fcbb7a49fff30213c",
+        "998c38b430097479b015a68d9435dc5b98684119739572a4dff11e085881187e",
+        "e3b5a5dbbccab4cf36c7abf5cb5ae83062dd1b5dee7db04bddbf53fc9ebdb233"
+      ],
+      "source": "https://opensourcemalware.com/blog/malicious-clawhub-skills-target-openclaw-users"
     }
   ],
   "steps": {
@@ -94,16 +233,18 @@
   },
   "limits": {
     "en": [
-      "Only the published addresses and files are compared. Most of the skills in this campaign were removed before their files were published.",
-      "A security skill that lists these addresses as a warning is reported as well."
+      "324 skills are known here by name, and four accounts that published 1,141 of the 1,184 reported skills. An account is only recognised where the installer wrote it down or the skill names it. Skills with an everyday name, such as \"update\", are not matched by name.",
+      "A security skill that lists these names or addresses as a warning is reported as well."
     ],
     "tr": [
-      "Yalnızca yayımlanmış adresler ve dosyalar karşılaştırılır. Bu saldırıdaki skill'lerin çoğu, dosyaları yayımlanmadan kaldırıldı.",
-      "Bu adresleri uyarı olarak listeleyen bir güvenlik skill'i de raporda çıkar."
+      "324 skill adıyla, bildirilen 1.184 skill'in 1.141'ini yayımlayan dört hesap da hesap adıyla tanınır. Hesap, yalnızca kurulum programı yazdıysa ya da skill'in içinde geçiyorsa anlaşılır. \"update\" gibi sıradan adlı skill'ler adından tanınmaz.",
+      "Bu adları ya da adresleri uyarı olarak listeleyen bir güvenlik skill'i de raporda çıkar."
     ]
   },
   "references": [
     "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
-    "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/"
+    "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/",
+    "https://opensourcemalware.com/blog/malicious-clawhub-skills-target-openclaw-users",
+    "https://www.antiy.net/p/clawhavoc-analysis-of-large-scale-poisoning-campaign-targeting-the-openclaw-skill-market-for-ai-agents/"
   ]
 }

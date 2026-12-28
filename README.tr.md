@@ -2,15 +2,15 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
-Çatlak robot maskesinin arkasındaki kırmızı gözlü Knockoff'la tanış. Biri kontrol edene kadar seninkilerden biri gibi görünür. Yapay zekâ ajanlarına yapılan saldırılar da buna benziyor: işe yarar görünen bir skill ya da indirdiğin projedeki bir ayar dosyası, sonra kendi ajanın başkası için çalışıyor.
-
-**am-i-smithed** kullandığın skill, ajan, MCP sunucusu, hook ve eklentileri bilinen zararlılarla karşılaştırır, bilinen saldırıların bıraktığı izleri arar. Yalnızca dosya okur, başka bir şey yapmaz.
+**Yapay zekâ ajanlarından biri başkası için mi çalışıyor?** am-i-smithed kullandığın skill, ajan, MCP sunucusu, hook ve eklentileri bilinen zararlılarla karşılaştırır, bilinen saldırıların bilgisayarda bıraktığı izleri arar. Yalnızca dosya okur, hesap istemez, hiçbir yere bir şey göndermez.
 
 ```sh
 npx am-i-smithed
 ```
 
 <p align="center"><img src="assets/demo-tr.svg" alt="Örnek çıktı: kullanılanlar arasında zararlı bir skill ve zararlı bir MCP sunucusu" width="100%"></p>
+
+Banner'daki kırmızı gözlünün adı Knockoff. Biri kontrol edene kadar seninkilerden biri gibi görünür. Bu saldırılar da öyle: işe yarar görünen bir skill ya da indirdiğin projedeki bir ayar dosyası.
 
 ## Üç cevap
 
@@ -39,7 +39,15 @@ Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Kimi Code, OpenClaw, Ope
 Listeler yayımlanmış kaynaklardan geliyor:
 
 - **Paketler:** [OSV](https://osv.dev) kayıtlarından yaklaşık 226.000 npm ve 12.000 PyPI paketi. Liste aracın içinde gelir, sonraki sürüm için her gün yenilenir, çıktıda tarihi yazar.
-- **Saldırılar:** [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/), [AI-Hulud](https://www.air.security/blog-posts/ai-hulud) ([ek kaynak](https://blog.gitguardian.com/ai-hulud-reused-github-accounts/)), [testmetest](https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/), [Cursor'daki sahte Claude Code eklentisi](https://www.stepsecurity.io/blog/claude-code-extension-trojanized) ve [ClawHavoc](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/).
+- **Saldırılar:** yapay zekâ ajanlarını hedef alan beş saldırı, herkese açık raporlarıyla:
+
+| Saldırı | Burada tanınan |
+|---|---|
+| [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) | Rapordaki 33 sitenin ve 488 deponun tamamı. Bunlarda yaklaşık 10.000 sahte skill vardı |
+| [ClawHavoc](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/) | 1.184 skill'in 324'ü adıyla, 1.141'ini yayımlayan dört hesap, saldırının adresleri ve dosyaları |
+| [AI-Hulud](https://www.air.security/blog-posts/ai-hulud) ([ek kaynak](https://blog.gitguardian.com/ai-hulud-reused-github-accounts/)) | Projelere yerleştirilen ayarlar ve betikler, bilgisayarda kalan dosyalar |
+| [testmetest](https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/) | Bilgisayarda ve projelerde kalan dosyalar |
+| [Cursor'daki sahte Claude Code eklentisi](https://www.stepsecurity.io/blog/claude-code-extension-trojanized) | Eklenti, bıraktığı dosyalar ve saldırganın SSH anahtarı |
 
 ## Benzer araçlardan farkı
 

@@ -87,11 +87,11 @@
   "limits": {
     "en": [
       "The package list is as old as this version of the tool.",
-      "A weak match means that only some versions were malicious, and the version you use is not known."
+      "Medium and weak matches: only some versions are recorded, and the version you use is not known. It is medium when the newest versions are among them."
     ],
     "tr": [
       "Paket listesi, aracın bu sürümü kadar güncel.",
-      "Zayıf eşleşme, yalnızca bazı sürümlerin zararlı olduğu ve senin sürümünün bilinmediği anlamına gelir."
+      "Orta ve zayıf eşleşme: yalnızca bazı sürümler kayıtlı ve senin sürümün bilinmiyor. En yeni sürümler de kayıtlıysa eşleşme ortadır."
     ]
   },
   "references": [

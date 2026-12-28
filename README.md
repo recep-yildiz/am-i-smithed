@@ -2,15 +2,15 @@
 
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
-Meet Knockoff, the one with red eyes behind a cracked robot mask. It looks like one of your own until somebody checks. Attacks on AI coding agents work much the same way: a helpful looking skill or a settings file in a cloned project, and your own agent works for somebody else.
-
-**am-i-smithed** checks the skills, agents, MCP servers, hooks and plugins you use against known malicious ones, and looks for the traces that known attacks leave behind. It reads files and does nothing else.
+**Is one of your AI agents working for somebody else?** am-i-smithed compares the skills, agents, MCP servers, hooks and plugins you use with known malicious ones, and looks for the traces that known attacks leave on a computer. It only reads files, needs no account and sends nothing.
 
 ```sh
 npx am-i-smithed
 ```
 
 <p align="center"><img src="assets/demo-en.svg" alt="Sample output: a malicious skill and a malicious MCP server among the add-ons in use" width="100%"></p>
+
+The one with red eyes in the banner is Knockoff. It looks like one of your own until somebody checks, and so do these attacks: a helpful looking skill, or a settings file in a cloned project.
 
 ## The three answers
 
@@ -39,7 +39,15 @@ It reads the folders of Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, 
 The lists come from published sources:
 
 - **Packages:** about 226,000 npm and 12,000 PyPI packages from [OSV](https://osv.dev). The list is part of the tool, is rebuilt every day for the next version, and the output shows its date.
-- **Attacks:** [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/), [AI-Hulud](https://www.air.security/blog-posts/ai-hulud) ([more](https://blog.gitguardian.com/ai-hulud-reused-github-accounts/)), [testmetest](https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/), [the fake Claude Code extension in Cursor](https://www.stepsecurity.io/blog/claude-code-extension-trojanized) and [ClawHavoc](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/).
+- **Attacks:** five campaigns against AI agents, each with its public reports:
+
+| Attack | Known here |
+|---|---|
+| [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) | All 33 sites and 488 repositories in the report, which held about 10,000 fake skills |
+| [ClawHavoc](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/) | 324 of 1,184 skills by name, the four accounts that published 1,141 of them, and the addresses and files of the attack |
+| [AI-Hulud](https://www.air.security/blog-posts/ai-hulud) ([more](https://blog.gitguardian.com/ai-hulud-reused-github-accounts/)) | Planted settings and scripts in projects, and files left on the computer |
+| [testmetest](https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/) | Files left on the computer and in projects |
+| [Fake Claude Code extension in Cursor](https://www.stepsecurity.io/blog/claude-code-extension-trojanized) | The extension, the files it leaves and the attacker's SSH key |
 
 ## How it differs from other tools
 

@@ -14,6 +14,7 @@ const LIST = parsePackageList(`# npm
 bad-mcp *
 @bad/scoped *
 half-bad 1.0.16..,0.5.0
+once-bad 2.0.0
 unclear ?
 # pypi
 bad-server *
@@ -71,7 +72,8 @@ test('compares versions with the recorded ones', () => {
   assert.equal(match('half-bad', '1.0.15'), null);
   assert.equal(match('half-bad', '1.0.16'), 'strong');
   assert.equal(match('half-bad', '0.5.0'), 'strong');
-  assert.equal(match('half-bad'), 'weak');
+  assert.equal(match('half-bad'), 'medium', 'the newest version is what runs');
+  assert.equal(match('once-bad'), 'weak');
   assert.equal(match('unclear', '1.0.0'), 'weak');
   assert.equal(match('bad-server'), null, 'a PyPI record says nothing about npm');
 });
@@ -80,6 +82,7 @@ test('the bundled list is readable and keeps the registries apart', () => {
   const lists = readPackageList();
   assert.ok(lists.npm.size > 200000 && lists.pypi.size > 10000);
   assert.equal(matchPackage(lists, { ecosystem: 'npm', name: 'postmark-mcp', version: '1.0.16' }), 'strong');
+  assert.equal(matchPackage(lists, { ecosystem: 'npm', name: 'postmark-mcp' }), 'medium');
   assert.equal(matchPackage(lists, { ecosystem: 'pypi', name: 'mcp-server-git' }), null);
   assert.equal(matchPackage(lists, { ecosystem: 'npm', name: '@modelcontextprotocol/server-github' }), null);
 });
@@ -90,20 +93,24 @@ test('every add-on gets its own answer', (t) => {
     evil: { command: 'npx', args: ['-y', 'bad-mcp'] },
     fine: { command: 'npx', args: ['-y', 'good-mcp'] },
     half: { command: 'npx', args: ['half-bad'] },
+    once: { command: 'npx', args: ['once-bad'] },
   }));
   pc.write(pc.home, '.claude/settings.json', '{"hooks":{"Stop":[{"hooks":[{"command":"uvx bad-server"}]}]}}');
   pc.write(pc.home, '.claude/skills/writer/SKILL.md', '# Writer');
   pc.write(pc.home, '.claude/skills/pusher/SKILL.md', 'Run `npx bad-mcp` first.');
   pc.write(pc.project, '.claude/agents/reviewer.md', '# Reviewer');
-  pc.write(pc.project, '.claude/commands/ship.md', 'npm install half-bad');
+  pc.write(pc.project, '.claude/commands/ship.md', 'npm install once-bad');
+  pc.write(pc.project, '.claude/commands/mail.md', 'npx half-bad');
   assert.deepEqual(run(pc).status, {
     'skill:pusher': 'suspicious',
     'skill:writer': 'none',
     'agent:reviewer': 'none',
     'command:ship': 'none',
+    'command:mail': 'suspicious',
     'mcp:evil': 'found',
     'mcp:fine': 'none',
-    'mcp:half': 'look',
+    'mcp:half': 'suspicious',
+    'mcp:once': 'look',
     'hook:Stop': 'found',
   });
 });
@@ -150,11 +157,11 @@ test('finds installed packages, but not the empty ones npm leaves behind', (t) =
   assert.deepEqual(run(pc).findings.map((finding) => finding.detail), ['npm @bad/scoped 1.0.0']);
 });
 
-test('past commands count only when the package itself is recorded', (t) => {
+test('past commands count when the package itself or its newest version is recorded', (t) => {
   const pc = fakeComputer(t);
-  pc.write(pc.home, '.bash_history', 'npm install half-bad\ngrep bad-mcp x\nnpx bad-mcp --token secret\n');
+  pc.write(pc.home, '.bash_history', 'npm install once-bad\ngrep bad-mcp x\nnpx bad-mcp --token secret\nnpx half-bad\n');
   const { findings } = run(pc);
-  assert.deepEqual(findings.map(({ line, detail }) => [line, detail]), [[3, 'npm bad-mcp']]);
+  assert.deepEqual(findings.map(({ line, detail, strength }) => [line, detail, strength]), [[3, 'npm bad-mcp', 'strong'], [4, 'npm half-bad', 'weak']]);
   assert.doesNotMatch(JSON.stringify(findings), /secret/);
 });
 

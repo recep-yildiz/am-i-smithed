@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added 324 skills of ClawHavoc by name, the accounts that published most of the others, and four more of its download addresses and programs.
+- Changed the answer for a package without a version when its newest versions are recorded as malicious, for example `postmark-mcp`: it is now a medium match and no longer a weak one.
+
 ## 0.8.0 (2026-12-27)
 
 - Added agents that are not known by name. Every hidden folder with skills or MCP servers in it is checked, and the report names all of them.

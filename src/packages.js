@@ -42,15 +42,18 @@ export const isPlaceholder = (version) => String(version).includes('-security');
 /**
  * Compares a package with the list.
  *
- * @returns {'strong'|'weak'|null} strong when this version is recorded, weak when
- *   only some versions are and the used one is not known.
+ * @returns {'strong'|'medium'|'weak'|null} strong when this version is recorded. When the used
+ *   version is not known: medium when every newer version is recorded too, because the newest
+ *   one is what usually runs, and weak when only some versions are.
  */
 export function matchPackage(lists, { ecosystem, name, version }) {
   const recorded = lists[ecosystem].get(name);
   if (!recorded || isPlaceholder(version)) return null;
   if (recorded === '*') return 'strong';
-  if (recorded === '?' || !version) return 'weak';
-  return recorded.split(',').some((part) => covers(part, version)) ? 'strong' : null;
+  if (recorded === '?') return 'weak';
+  const parts = recorded.split(',');
+  if (!version) return parts.some((part) => part.endsWith('..')) ? 'medium' : 'weak';
+  return parts.some((part) => covers(part, version)) ? 'strong' : null;
 }
 
 function covers(part, version) {

@@ -78,7 +78,7 @@ What happens to a pull request that adds a trace:
 | `file_contains` | Files that hold every listed text | `names` or `paths`, `contains_all` |
 | `file_sha256` | Exact copies of known files | `names` or `paths`, `sha256`. Without names, every file of a skill is compared |
 | `git_blob_sha1` | Exact copies, by git blob id | `blobs` |
-| `shell_history` | Commands that name a known source | `sources_file`, one host or `owner/repo` per line |
+| `shell_history` | Commands that name a known source | `sources_file`, one host, `owner/repo` or unusual skill name per line. A short list can be in `sources` |
 | `install_records` | Known sources in the records that skill and plugin installers keep | `sources_file` |
 | `addon_sources` | Known sources inside the files and commands of add-ons. `medium` in documents | `sources_file` |
 | `package_use` | Add-ons and commands that run a package from the [malicious package list](data/README.md) | none |

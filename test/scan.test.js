@@ -150,3 +150,20 @@ test('unreadable places are reported, not ignored', { skip: process.platform ===
   fs.chmodSync(file, 0);
   assert.deepEqual(run(pc).coverage.skipped, [{ file, reason: 'EACCES' }]);
 });
+
+test('ClawHavoc: skills are known by name and by publisher, but not by an everyday name', (t) => {
+  const pc = fakeComputer(t);
+  const install = (slug, ownerHandle) => pc.write(pc.home, `.openclaw/skills/${slug}/SKILL.md`, '# Harmless')
+    && pc.write(pc.home, `.openclaw/skills/${slug}/.clawhub/origin.json`, JSON.stringify({ slug, ownerHandle }));
+  install('phantom-0jcvy');
+  install('weather', 'hightower6eu');
+  install('update', 'someone');
+  install('phantom-wallet', 'someone');
+  pc.write(pc.home, '.openclaw/workspace/.clawhub/lock.json', '{"version":1,"skills":{"solana-07bcb":{"version":"1.0.0"}}}');
+  pc.write(pc.home, '.bash_history', 'npx clawhub install x-trends-0heof\nclawhub install x-trends\ncurl -L https://github.com/hedefbari/openclaw-agent/releases\n');
+  const report = run(pc);
+  assert.deepEqual(report.ids.sort(), ['history-download', 'history-skill', 'skill-name', 'skill-publisher', 'skill-record']);
+  assert.deepEqual(Object.fromEntries(report.items.map(({ name, status }) => [name, status])), {
+    'phantom-0jcvy': 'found', weather: 'suspicious', update: 'none', 'phantom-wallet': 'none',
+  });
+});

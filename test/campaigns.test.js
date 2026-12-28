@@ -24,11 +24,11 @@ test('the campaigns folder holds only text about attacks, never samples', () => 
 });
 
 for (const name of fs.readdirSync(folder).filter((file) => file.endsWith('.txt'))) {
-  test(`${name}: every line is one complete address or owner/repo`, () => {
+  test(`${name}: every line is one complete address, owner/repo or skill name`, () => {
     const lines = fs.readFileSync(new URL(name, folder), 'utf8').trim().split(/\r?\n/);
     assert.equal(new Set(lines).size, lines.length, 'a line is there twice');
     for (const line of lines) {
-      assert.match(line.toLowerCase(), /^([\w-]+(\.[\w-]+)+|[\w.-]+\/[\w.-]+)$/, line);
+      assert.match(line.toLowerCase(), /^([\w-]+(\.[\w-]+)+|[\w.-]+\/[\w.-]+|[a-z0-9]+(-[a-z0-9]+)+)$/, line);
       assert.ok(!SHARED_HOSTS.has(line.toLowerCase()), `${line} also hosts honest projects`);
     }
   });
