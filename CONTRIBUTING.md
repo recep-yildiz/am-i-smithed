@@ -139,7 +139,8 @@ Run `npm run lint` and `npm test` before you open a pull request. If you change 
 2. Set the new version in `package.json` and its date in `CHANGELOG.md`, and merge it.
 3. Publish a release with a matching new tag, for example `v0.6.0`, or push the tag yourself.
 4. Publish the package on npm: run `npm publish`, or approve the version there if GitHub offers it (see below).
-5. Set the same version in `plugin/.claude-plugin/plugin.json` and the skill, and update the skill for what is new. A test fails if the plugin names a version without a release date, because people get the plugin from `main`.
+5. Merge the branch `packages`, which holds the new Homebrew formula and Scoop manifest.
+6. Set the same version in `plugin/.claude-plugin/plugin.json` and the skill, and update the skill for what is new. A test fails if the plugin names a version without a release date, because people get the plugin from `main`.
 
 The `release` workflow builds every program, tries them on Linux, Alpine, macOS and Windows, installs them with Homebrew and Scoop, and only then adds them to the release. Do not edit `Formula/` and `bucket/` by hand.
 
