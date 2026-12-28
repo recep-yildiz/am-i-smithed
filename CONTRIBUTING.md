@@ -20,6 +20,12 @@ For a larger change, please open an issue first, so that nobody writes code that
 4. **No malware samples**, not even in an issue. Tests use harmless text that carries the same marker.
 5. **Every claim has a test.** This includes the README.
 6. **A rule is better than a list of names.** Agents, for example, are recognised by what their folder holds, so the next one works without a change.
+7. **Plain text, nothing personal.** This holds for files, commits, and the title and text of a pull request:
+   - no signature or advertising lines that a tool adds, and no links to private sessions
+   - no long dashes, curly quotes, ellipsis characters or arrows. Use `-`, `"`, `'` and `...`
+   - no e-mail addresses, user names in paths, keys or private project names. Commit with the [noreply address](https://github.com/settings/emails) of your GitHub account
+
+An automatic check refuses most of rule 7. Try it with `node scripts/check-text.js main..HEAD`.
 
 ## How it stays current
 
@@ -120,6 +126,7 @@ Take the form of the files from the real program, not from memory, and add it to
 | `scripts/update-packages.js` | Refreshes the malicious package list |
 | `scripts/check-sources.js` | Compares campaigns with the reports they name |
 | `scripts/check-release.js` | Stops a release that is not ready |
+| `scripts/check-text.js` | Checks the text of files, commits and pull requests, see rule 7 |
 | `plugin/` | The skill that runs the tool from inside an agent |
 | `scripts/pictures.js` | Draws the sample output in the README |
 | `scripts/packages.js` | Homebrew formula and Scoop manifest |
