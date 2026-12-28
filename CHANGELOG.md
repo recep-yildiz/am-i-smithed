@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.1 (2026-12-28)
 
 - Added 324 skills of ClawHavoc by name, the accounts that published most of the others, and four more of its download addresses and programs.
 - Changed the answer for a package without a version when its newest versions are recorded as malicious, for example `postmark-mcp`: it is now a medium match and no longer a weak one.
