@@ -34,7 +34,12 @@ Each version is released when its list is done and every new claim has a test. T
 - Kimi Code and Qwen Code, extensions of Gemini CLI, and editors made from VS Code
 - A page that checks a skill or MCP settings in the browser, with the same code and without a connection
 
-## 0.9: install without Node.js
+## 0.9: keep watching
+
+- Only what is new since the last report, for checks that run every week
+- A skill that sets up such a check in agents with scheduled tasks
+
+## 0.10: install without Node.js
 
 - The page on the web, rebuilt with every new package list (done)
 - Programs for Windows, macOS and Linux on the release page

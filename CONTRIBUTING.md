@@ -120,6 +120,7 @@ Take the form of the files from the real program, not from memory, and add it to
 | `src/sqlite.js` | Reads the project lists that agents keep in a database |
 | `src/places.js` | Where agents, shells and Windows keep their files |
 | `src/files.js` | Read-only disk access, and a record of what could not be read |
+| `src/changes.js` | Compares a report with an earlier one |
 | `src/render.js`, `src/text.js` | Output for people |
 | `web/`, `scripts/build-page.js` | The page for the browser, which runs the code in `src/` on files in memory |
 | `scripts/build.js` | Standalone programs for every system |

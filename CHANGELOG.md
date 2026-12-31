@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 (not published yet)
+
+- Added `--since <report>`: only what is new since an earlier report. It names add-ons that were added, removed or changed, and new matches. See [Check regularly](docs/WATCH.md).
+- Added the scheduled tasks of Claude Code, which an attack can use to come back.
+- Changed `--json`: new fields `created` and, for each add-on, `fingerprint`. The new kind `task` is a scheduled task.
+
 ## 0.8.1 (2026-12-28)
 
 - Added 324 skills of ClawHavoc by name, the accounts that published most of the others, and four more of its download addresses and programs.

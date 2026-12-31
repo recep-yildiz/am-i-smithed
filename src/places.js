@@ -23,7 +23,7 @@ const AGENT_DIRS = [
 
 /** Subfolders of an agent folder and the kind of add-on each one holds. */
 const ADD_ON_DIRS = {
-  skill: ['skills', 'skill', 'plugins'],
+  skill: ['skills', 'skill', 'plugins', 'scheduled-tasks'],
   agent: ['agents', 'agent'],
   command: ['commands', 'command', 'prompts'],
 };

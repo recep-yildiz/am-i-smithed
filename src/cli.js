@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readCampaigns } from './campaigns.js';
+import { compareReports, parseReport } from './changes.js';
 import { readPackageList } from './packages.js';
 import { currentMachine } from './places.js';
-import { render, stepsFor } from './render.js';
+import { render, renderChanges, stepsFor } from './render.js';
 import { scan } from './scan.js';
 import { LANGUAGES, TEXT, detectLanguage } from './text.js';
 
@@ -21,6 +22,9 @@ function parse(args) {
     } else if (arg === '--package-list') {
       options.packageList = args[++i];
       if (!options.packageList) throw new Error(TEXT[options.lang].noList);
+    } else if (arg === '--since') {
+      options.since = args[++i];
+      if (!options.since) throw new Error(TEXT[options.lang].noReport);
     } else if (arg.startsWith('-')) throw new Error(TEXT[options.lang].unknown(arg));
     else options.folders.push(path.resolve(arg));
   }
@@ -37,6 +41,7 @@ const ITEM_STATUS = { found: 'match', suspicious: 'suspicious', look: 'weak_matc
 function toJson(report, version) {
   return {
     version,
+    created: new Date().toISOString(),
     verdict: report.verdict,
     packageList: report.packageList,
     items: report.items.map((item) => ({ ...item, status: ITEM_STATUS[item.status] })),
@@ -53,6 +58,29 @@ function toJson(report, version) {
 /** An agent that reads this output has no need for the names of all projects. */
 function withoutFolders(projects) {
   return projects && { byAgent: projects.byAgent, missing: projects.missing };
+}
+
+/** Returns the earlier report. The first run of a regular check has none yet, which is not a mistake. */
+function readEarlierReport({ since, lang }) {
+  if (!since || !fs.existsSync(since)) return null;
+  try {
+    return parseReport(fs.readFileSync(since, 'utf8'));
+  } catch {
+    throw new Error(TEXT[lang].badReport(since));
+  }
+}
+
+/** Prints the report, or only what is new in it when there is an earlier one. */
+function print(report, { stdout, version, home, options }) {
+  const before = readEarlierReport(options);
+  const json = toJson(report, version);
+  const changes = before && compareReports(before, json);
+  if (options.json) {
+    stdout.write(`${JSON.stringify(options.since ? { ...json, changes } : json, null, 2)}\n`);
+    return;
+  }
+  const look = { ...options, color: options.color ?? (Boolean(stdout.isTTY) && !process.env.NO_COLOR), home };
+  stdout.write(changes ? renderChanges(report, changes, look) : render(report, look));
 }
 
 function describeCampaigns(campaigns, lang) {
@@ -94,12 +122,7 @@ export function main(args, {
       return 0;
     }
     const report = scan({ campaigns, machine, folders: options.folders, here: options.here, loadPackages: () => loadPackages(options.packageList) });
-    if (options.json) {
-      stdout.write(`${JSON.stringify(toJson(report, version()), null, 2)}\n`);
-    } else {
-      const color = options.color ?? (Boolean(stdout.isTTY) && !process.env.NO_COLOR);
-      stdout.write(render(report, { ...options, color, home: machine.home }));
-    }
+    print(report, { stdout, version: version(), home: machine.home, options });
     return report.verdict === 'found' || report.verdict === 'suspicious' ? 1 : 0;
   } catch (error) {
     stderr.write(`am-i-smithed: ${error.message}\n`);

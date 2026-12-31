@@ -26,7 +26,7 @@ There are no scores. `--details` prints a technical report: what was compared fo
 
 | Add-on | Compared |
 |---|---|
-| Skills, plugins | Every file with known malicious files, every text file with known addresses, and the packages named in instructions, scripts and dependency files, also when they are split over lines or encoded in Base64 |
+| Skills, plugins, scheduled tasks of Claude Code | Every file with known malicious files, every text file with known addresses, and the packages named in instructions, scripts and dependency files, also when they are split over lines or encoded in Base64 |
 | Hooks, MCP servers | The package they start, the local script they run, and the addresses in both |
 | Agents, commands | Known addresses, and the packages they tell the agent to run |
 | Projects | `package.json`, `pyproject.toml`, lockfiles of npm, pnpm, Yarn, Bun, uv, Poetry and Pipenv, `requirements.txt`, and planted settings files |
@@ -93,6 +93,7 @@ am-i-smithed --here         # without the projects your agents remember
 | `--json` | The same report for scripts |
 | `--lang en` or `--lang tr` | The language. It follows your system by default. |
 | `--package-list <file>` | A [newer package list](data/README.md) than the bundled one |
+| `--since <report>` | Only what is new since an earlier `--json` report, see [Check regularly](docs/WATCH.md) |
 | `--list` | The known attacks |
 
 Exit codes: `0` nothing or only weak traces, `1` traces found, `2` the check failed.

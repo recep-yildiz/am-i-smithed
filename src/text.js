@@ -21,8 +21,8 @@ export const TEXT = {
     line: 'line',
     clean: 'no known traces',
     inventory: 'What your agents use',
-    kind: { skill: 'skill', agent: 'agent', command: 'command', plugin: 'plugin', mcp: 'MCP server', connector: 'claude.ai connector', hook: 'hook' },
-    kinds: { skill: 'skills', agent: 'agents', command: 'commands', plugin: 'plugins', mcp: 'MCP servers', connector: 'claude.ai connectors', hook: 'hooks' },
+    kind: { skill: 'skill', task: 'scheduled task', agent: 'agent', command: 'command', plugin: 'plugin', mcp: 'MCP server', connector: 'claude.ai connector', hook: 'hook' },
+    kinds: { skill: 'skills', task: 'scheduled tasks', agent: 'agents', command: 'commands', plugin: 'plugins', mcp: 'MCP servers', connector: 'claude.ai connectors', hook: 'hooks' },
     status: { found: 'matches a known malicious one', suspicious: 'resembles a known malicious one', look: 'weak match, take a look', none: 'no known record', unchecked: 'not checked' },
     gaps: {
       remote: 'it runs on another computer, only its name or address is here',
@@ -55,6 +55,11 @@ export const TEXT = {
     ],
     skipped: (n) => `could not be read, so not checked: ${n}`,
     more: (n) => `and ${n} more (use --json to see all)`,
+    since: (date) => `Since the last report (${date})`,
+    change: { added: 'new', changed: 'its files or packages have changed', removed: 'gone' },
+    nothingNew: 'nothing new',
+    knownBefore: (n) => `Matches from before that are still there: ${n}. Run it without --since to see them.`,
+    sinceLimits: 'Not noticed: an MCP server or hook of which only the address or an option changed.',
     limits: 'What this cannot tell you',
     generalLimits: ['Only the attacks listed above are known to this tool. New ones will be missed.',
       'Skills your agent installed by itself may not appear in command history.',
@@ -77,6 +82,7 @@ Options:
   --here            leave out the projects your agents remember
   --package-list <file>
                     use a newer malicious package list than the bundled one
+  --since <report>  show only what is new since an earlier --json report
   --list            list the known attacks
   --no-color        plain text
   -v, --version     show the version
@@ -86,6 +92,8 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     unknown: (arg) => `Unknown option: ${arg}`,
     badLang: 'Choose --lang en or --lang tr',
     noList: 'Name the file after --package-list',
+    noReport: 'Name the earlier report after --since',
+    badReport: (file) => `Not a report that --json of this version prints: ${file}`,
     notFolder: (dir) => `Not a folder: ${dir}`,
   },
   tr: {
@@ -102,8 +110,8 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     line: 'satır',
     clean: 'bilinen iz yok',
     inventory: 'Ajanlarının kullandıkları',
-    kind: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', connector: 'claude.ai bağlayıcısı', hook: 'hook' },
-    kinds: { skill: 'skill', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', connector: 'claude.ai bağlayıcısı', hook: 'hook' },
+    kind: { skill: 'skill', task: 'zamanlanmış görev', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', connector: 'claude.ai bağlayıcısı', hook: 'hook' },
+    kinds: { skill: 'skill', task: 'zamanlanmış görev', agent: 'ajan', command: 'komut', plugin: 'eklenti', mcp: 'MCP sunucusu', connector: 'claude.ai bağlayıcısı', hook: 'hook' },
     status: { found: 'bilinen bir zararlıyla eşleşiyor', suspicious: 'bilinen bir zararlıya benziyor', look: 'zayıf eşleşme, bir bak', none: 'bilinen kayıt yok', unchecked: 'kontrol edilemedi' },
     gaps: {
       remote: 'başka bir bilgisayarda çalışıyor, burada yalnızca adı ya da adresi var',
@@ -136,6 +144,11 @@ Exit codes: 0 nothing or only weak traces, 1 traces found, 2 the check failed`,
     ],
     skipped: (n) => `okunamadığı için kontrol edilemeyen: ${n}`,
     more: (n) => `ve ${n} tane daha (tümü için --json)`,
+    since: (date) => `Son rapordan bu yana (${date})`,
+    change: { added: 'yeni', changed: 'dosyaları ya da paketleri değişmiş', removed: 'artık yok' },
+    nothingNew: 'yeni bir şey yok',
+    knownBefore: (n) => `Önceden bulunan ve hâlâ duran eşleşme: ${n}. Görmek için --since olmadan çalıştır.`,
+    sinceLimits: 'Fark edilmeyen: yalnızca adresi ya da bir seçeneği değişen MCP sunucusu veya hook.',
     limits: 'Bu araç neyi bilemez',
     generalLimits: ['Araç yalnızca yukarıdaki saldırıları tanır. Yenilerini kaçırır.',
       'Ajanının kendi kendine kurduğu skill\'ler komut geçmişinde görünmeyebilir.',
@@ -158,6 +171,7 @@ Seçenekler:
   --here            ajanlarının hatırladığı projeleri atla
   --package-list <dosya>
                     araçla gelenden daha yeni bir zararlı paket listesi kullan
+  --since <rapor>   yalnızca eski bir --json raporundan bu yana yeni olanı göster
   --list            bilinen saldırıları listele
   --no-color        renksiz çıktı
   -v, --version     sürümü göster
@@ -167,6 +181,8 @@ Seçenekler:
     unknown: (arg) => `Bilinmeyen seçenek: ${arg}`,
     badLang: '--lang en ya da --lang tr seç',
     noList: '--package-list seçeneğinden sonra dosyayı yaz',
+    noReport: '--since seçeneğinden sonra eski raporu yaz',
+    badReport: (file) => `Bu sürümün --json çıktısı değil: ${file}`,
     notFolder: (dir) => `Klasör değil: ${dir}`,
   },
 };

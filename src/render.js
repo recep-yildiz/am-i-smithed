@@ -11,18 +11,54 @@ const MAX_LIST_AGE = 30;
 /** File names can come from an attacker, so control characters never reach the terminal. */
 export const printable = (text) => String(text).replace(/[\p{Cc}\p{Cf}]/gu, '?');
 
-export function render(report, { lang, color, home, details, now = Date.now() }) {
-  const t = TEXT[lang];
-  const paint = (style, text) => (color ? `\u001b[${CODES[style]}m${text}\u001b[0m` : text);
-  const show = (file) => printable(file.startsWith(home) ? `~${file.slice(home.length)}` : file);
-  const tools = { t, paint, show, lang, details };
-  return `${[
+function toolsFor({ lang, color, home, details }) {
+  return {
+    t: TEXT[lang], lang, details,
+    paint: (style, text) => (color ? `\u001b[${CODES[style]}m${text}\u001b[0m` : text),
+    show: (file) => printable(file.startsWith(home) ? `~${file.slice(home.length)}` : file),
+  };
+}
+
+function renderVerdict({ verdict }, { t, paint }) {
+  return [
     '', `  ${paint('green', '▚▞ am-i-smithed')}  ${paint('dim', t.tagline)}`, '',
-    `  ${paint('bold', paint(VERDICT_COLOR[report.verdict], t.verdict[report.verdict]))}`, '',
+    `  ${paint('bold', paint(VERDICT_COLOR[verdict], t.verdict[verdict]))}`, '',
+  ];
+}
+
+/** Says how old the package list is, with a warning when it is out of date. */
+function renderListAge(packageList, now, { t, paint }) {
+  const age = Math.floor((now - Date.parse(packageList.updated)) / DAY);
+  return [`    ${t.listDate(packageList)}`, ...(age > MAX_LIST_AGE ? [paint('yellow', `    ${t.listOld(age)}`)] : [])];
+}
+
+export function render(report, { lang, color, home, details, now = Date.now() }) {
+  const tools = toolsFor({ lang, color, home, details });
+  return `${[
+    ...renderVerdict(report, tools),
     ...renderInventory(report.items, tools), '',
     ...report.results.flatMap((result) => renderCampaign(result, tools)), '',
     ...renderCoverage(report, now, tools), '',
     ...renderLimits(report.results, tools),
+  ].join('\n')}\n`;
+}
+
+/** The short form: only what is new since an earlier report, and a reminder of what is still there. */
+export function renderChanges(report, changes, { lang, color, home, now = Date.now() }) {
+  const tools = toolsFor({ lang, color, home });
+  const { t, paint, show } = tools;
+  const items = ['added', 'changed', 'removed'].flatMap((change) => changes[change].flatMap((item) => [
+    `    ${{ added: '+', changed: '~', removed: '-' }[change]} ${t.kind[item.kind]}: ${paint('bold', printable(item.name))}, ${t.change[change]}`,
+    paint('dim', `      ${show(item.path)}`),
+  ]));
+  const fresh = changes.campaigns.flatMap(({ id, findings }) => renderCampaign({ campaign: report.results.find(({ campaign }) => campaign.id === id).campaign, findings }, tools));
+  return `${[
+    ...renderVerdict(report, tools),
+    `  ${paint('bold', t.since(changes.since.slice(0, 10)))}`,
+    ...(items.length + fresh.length > 0 ? [...items, ...fresh] : [`    ${t.nothingNew}`]),
+    ...(changes.known > 0 ? ['', paint('yellow', `  ${t.knownBefore(changes.known)}`)] : []), '',
+    ...renderListAge(report.packageList, now, tools).map((text) => text.slice(2)),
+    paint('dim', `  ${t.sinceLimits}`),
   ].join('\n')}\n`;
 }
 
@@ -54,12 +90,11 @@ function renderFinding(finding, { t, paint, show, lang }) {
 
 function renderCoverage({ coverage, packageList }, now, { t, paint, show, details }) {
   const { skipped } = coverage;
-  const age = Math.floor((now - Date.parse(packageList.updated)) / DAY);
   const { projects } = coverage;
-  const counts = [...t.counts({ ...coverage, folders: coverage.folders.map(show) }), ...describeProjects(projects, { t, show, details }), t.listDate(packageList)];
+  const counts = [...t.counts({ ...coverage, folders: coverage.folders.map(show) }), ...describeProjects(projects, { t, show, details })];
   return [
     `  ${paint('bold', t.coverage)}`, ...counts.map((text) => `    ${text}`),
-    ...(age > MAX_LIST_AGE ? [paint('yellow', `    ${t.listOld(age)}`)] : []),
+    ...renderListAge(packageList, now, { t, paint }),
     ...(skipped.length > 0 ? [paint('yellow', `    ${t.skipped(skipped.length)}`)] : []),
     ...skipped.slice(0, 3).map(({ file, reason }) => paint('dim', `      ${show(file)} (${reason})`)),
     ...(skipped.length > 3 ? [paint('dim', `      ${t.more(skipped.length - 3)}`)] : []),

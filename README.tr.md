@@ -26,7 +26,7 @@ Puan yok. `--details` teknik bir rapor verir: her öğe için neyin karşılaşt
 
 | Öğe | Karşılaştırılan |
 |---|---|
-| Skill'ler, eklentiler | Bütün dosyalar bilinen zararlı dosyalarla, bütün metin dosyaları bilinen adreslerle. Ayrıca talimatlarda, betiklerde ve bağımlılık dosyalarında adı geçen paketler (satırlara bölünmüş ya da Base64 ile gizlenmiş olsa da) |
+| Skill'ler, eklentiler, Claude Code'un zamanlanmış görevleri | Bütün dosyalar bilinen zararlı dosyalarla, bütün metin dosyaları bilinen adreslerle. Ayrıca talimatlarda, betiklerde ve bağımlılık dosyalarında adı geçen paketler (satırlara bölünmüş ya da Base64 ile gizlenmiş olsa da) |
 | Hook'lar, MCP sunucuları | Başlattıkları paket, çalıştırdıkları yerel betik ve ikisinin içindeki adresler |
 | Ajanlar, komutlar | Bilinen adresler ve ajana çalıştırmasını söyledikleri paketler |
 | Projeler | `package.json`, `pyproject.toml`, npm, pnpm, Yarn, Bun, uv, Poetry ve Pipenv kilit dosyaları, `requirements.txt` ve yerleştirilmiş ayar dosyaları |
@@ -93,6 +93,7 @@ am-i-smithed --here         # ajanlarının hatırladığı projeler olmadan
 | `--json` | Aynı rapor, betikler için |
 | `--lang en` ya da `--lang tr` | Dil. Varsayılan, sistem dilidir. |
 | `--package-list <dosya>` | Araçla gelenden [daha yeni bir paket listesi](data/README.md) |
+| `--since <rapor>` | Yalnızca eski bir `--json` raporundan bu yana yeni olan, bkz. [düzenli kontrol](docs/WATCH.md) |
 | `--list` | Bilinen saldırılar |
 
 Çıkış kodları: `0` iz yok ya da yalnızca zayıf iz, `1` iz bulundu, `2` kontrol yapılamadı.

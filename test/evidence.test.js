@@ -148,7 +148,7 @@ for (const [agent, { folder, settings }] of Object.entries(PLACES)) {
 
 test('the documents only point to files and sections that exist', () => {
   const root = new URL('../', import.meta.url);
-  for (const name of ['README.md', 'README.tr.md', 'CONTRIBUTING.md', 'SECURITY.md', 'ROADMAP.md', 'data/README.md', 'docs/INSTALL.md']) {
+  for (const name of ['README.md', 'README.tr.md', 'CONTRIBUTING.md', 'SECURITY.md', 'ROADMAP.md', 'data/README.md', 'docs/INSTALL.md', 'docs/WATCH.md']) {
     const text = fs.readFileSync(new URL(name, root), 'utf8');
     for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
       if (/^https?:/.test(target)) continue;

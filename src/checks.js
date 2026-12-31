@@ -209,6 +209,15 @@ function hashOf(file, data, { hashes }) {
   return hashes.get(file);
 }
 
+/** Tells whether the files of an add-on are still the same as in an earlier report. */
+export function fingerprintOf(files, context) {
+  const lines = [...files].sort().flatMap((file) => {
+    const data = context.hashes.has(file) ? null : readFile(file, context.coverage);
+    return data || context.hashes.has(file) ? [`${file}\0${hashOf(file, data, context)}\n`] : [];
+  });
+  return lines.length > 0 ? sha256(lines.join('')) : null;
+}
+
 function checkGitBlobs(check, { repos, coverage }) {
   return Object.entries(check.blobs).flatMap(([name, id]) => inRepos(repos, [name])
     .filter((file) => {

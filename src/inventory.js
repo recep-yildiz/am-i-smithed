@@ -2,7 +2,7 @@
  * Lists the add-ons that agents on this computer use.
  *
  * @typedef {object} Item
- * @property {'skill'|'agent'|'command'|'plugin'|'mcp'|'connector'|'hook'} kind
+ * @property {'skill'|'task'|'agent'|'command'|'plugin'|'mcp'|'connector'|'hook'} kind
  * @property {string} name
  * @property {string} [installedFrom]  the registry entry it came from, if its installer wrote that down
  * @property {string} path  the folder or file that defines it
@@ -25,6 +25,8 @@ const PLUGIN_MANIFEST = /^(.*)[\\/](?:\.[\w-]+-plugin[\\/]plugin\.json|\w+\.plug
 const SINGLE_FILE_SKILL = /[\\/]skills?[\\/](?!README|SKILL|AGENTS|CLAUDE)[^\\/]+\.md$/i;
 /** Plugins that were turned on in a claude.ai account. */
 const SYNCED = /[\\/]plugins[\\/]synced[\\/]/;
+/** Claude Code keeps each task that it runs on a schedule in the form of a skill. */
+const SCHEDULED = /[\\/]scheduled-tasks[\\/]/;
 /** Copies of whole marketplaces, not add-ons in use. They are still searched for traces. */
 const NOT_IN_USE = /[\\/]plugins[\\/](?:marketplaces|\.trash|data)[\\/]/;
 
@@ -85,7 +87,7 @@ function skills(files, coverage) {
   const folders = new Set(files.filter((file) => path.basename(file) === 'SKILL.md').map((file) => path.dirname(file)));
   const single = files.filter((file) => SINGLE_FILE_SKILL.test(file) && !folderOf(file, folders))
     .map((file) => ({ kind: 'skill', name: path.basename(file, '.md'), path: file, ...examineFiles([file], coverage) }));
-  const whole = [...groupByFolder(files, folders)].map(([folder, own]) => ({ kind: 'skill', name: path.basename(folder), path: folder, installedFrom: clawHubOrigin(own, coverage), ...examineFiles(own, coverage) }));
+  const whole = [...groupByFolder(files, folders)].map(([folder, own]) => ({ kind: SCHEDULED.test(folder) ? 'task' : 'skill', name: path.basename(folder), path: folder, installedFrom: clawHubOrigin(own, coverage), ...examineFiles(own, coverage) }));
   return [...whole, ...single];
 }
 

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { CHECK_TYPES, findMentions } from './checks.js';
+import { CHECK_TYPES, findMentions, fingerprintOf } from './checks.js';
 import { findAgentFolders } from './discover.js';
 import { Coverage, expandGlob, findRepos } from './files.js';
 import { takeInventory } from './inventory.js';
@@ -40,7 +40,7 @@ export function scan({ campaigns, machine, folders, here = false, loadPackages =
 
   return {
     results,
-    items: items.map((item) => describeItem(item, item, findings)),
+    items: items.map((item) => ({ ...describeItem(item, item, findings), fingerprint: fingerprintOf(item.files, context) })),
     verdict: verdictOf(findings),
     packageList: { updated: context.packageList().updated, npm: context.packageList().npm.size, pypi: context.packageList().pypi.size },
     coverage: {
